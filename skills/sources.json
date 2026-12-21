@@ -1,0 +1,831 @@
+{
+  "scope": "Public branch snapshots reviewed, not executed; branch URLs can change. SHA256 identifies inspected bytes.",
+  "sources": [
+    {
+      "snapshot": "15-addons_mail_models_mail_activity_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/addons/mail/models/mail_activity_mixin.py",
+      "sha256": "960093049c36b3964aff5bb073dfda42b7388cf5d88c7a9042dec728350a67cb",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-addons_web_static_lib_owl_owl.js",
+      "url": "https://github.com/odoo/odoo/blob/15.0/addons/web/static/lib/owl/owl.js",
+      "sha256": "3df8c81125cc90b3b2e24f3b31a1043b75d26feed1d3471f49752182ec0965bb",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_addons_base_models_image_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/models/image_mixin.py",
+      "sha256": "775f00736debba14d32086bd014b760e8ecdde5b6e1a559cf7e3ec7adb63d76c",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_addons_base_models_ir_actions_report.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/models/ir_actions_report.py",
+      "sha256": "8229445ee47dd0b4116b5725a2f3b98bba709422e6ca1760bda63ea884fece9a",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_addons_base_models_ir_cron.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/models/ir_cron.py",
+      "sha256": "ece04c1510cdc16d8a4abe2e3e6cfbcd76a8283dfe67e8ed1f9809afec7f11c9",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_fields.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/fields.py",
+      "sha256": "e509ed4211baf7af8240a9828342ffe52ecbccfc80b978847c912bac5a300c88",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_http.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/http.py",
+      "sha256": "f6764357846ec8e21e49782e86f3fc6506178721901455609d646493c4125c87",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_models.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/models.py",
+      "sha256": "98930249a3b65f6eab484ecc2254624bd5a45dd68af64ff0512e6b34fa39a1d3",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_modules_loading.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/modules/loading.py",
+      "sha256": "a3abc087b6e7a4466091bbd7095c9e4923737caad3f478ff4287a7314c1f59e1",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_sql_db.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/sql_db.py",
+      "sha256": "f2f38f2315c847ae830bcada0e145ae93fac96997f0567c127681ee1c6c79324",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_tests___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/tests/__init__.py",
+      "sha256": "9f3271f37c85855ab5d1cb60a0940d3fd1d046686a44af32890738532c4b467a",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_tests_common.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/tests/common.py",
+      "sha256": "5c04516fbd8d4c47881d3ae4363f8c75bc9a565080c8567b73739333a4ea9a3d",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_tools_config.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/tools/config.py",
+      "sha256": "e4b804a416164896d5b29bc8e34262a2748612940dac5109c05e8d9879a81646",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "15-odoo_tools_profiler.py",
+      "url": "https://github.com/odoo/odoo/blob/15.0/odoo/tools/profiler.py",
+      "sha256": "207c00b4fe170c8624b080f77e8584b5cf34f27ccc61d5b2cc88537493482b05",
+      "reviewed_on": "2026-12-10",
+      "version": 15
+    },
+    {
+      "snapshot": "16-addons_mail_models_mail_activity_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/addons/mail/models/mail_activity_mixin.py",
+      "sha256": "79ac13463ae0c03383d59455717d1716c21af7fada11cc23d80019ea42348eb2",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-addons_web_static_lib_owl_owl.js",
+      "url": "https://github.com/odoo/odoo/blob/16.0/addons/web/static/lib/owl/owl.js",
+      "sha256": "284adc93a9d044e338897b73e1e57250829f1dce4fb97842bb59b28b5c4d4b4e",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_addons_base_models_image_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/addons/base/models/image_mixin.py",
+      "sha256": "775f00736debba14d32086bd014b760e8ecdde5b6e1a559cf7e3ec7adb63d76c",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_addons_base_models_ir_actions_report.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/addons/base/models/ir_actions_report.py",
+      "sha256": "3ae153491095a996d2c00b130ff33438a1a4370a67370b232bb6551e58a1105a",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_addons_base_models_ir_cron.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/addons/base/models/ir_cron.py",
+      "sha256": "32a6fd1aaff99ab0688f1f5c47a0777aee2a9feb85739a6be9202aa8d8fd0552",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_fields.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/fields.py",
+      "sha256": "d68d880b7b62438a2958002d9057fabcd4f36d0679d74614e9460260b27a5718",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_http.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/http.py",
+      "sha256": "f01ce805f82497ead65495b230914cf410421f16de63947eacf45b50c36b27ba",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_models.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/models.py",
+      "sha256": "b7e02e06d51e666923832da1e20a672881b0b40b36427364b5cadd1f5ddd8a61",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_modules_loading.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/modules/loading.py",
+      "sha256": "b62d40e840103b483e33fe939af9f7f0f0353ff7c5ffea49c26ea579abe1d208",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_sql_db.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/sql_db.py",
+      "sha256": "4cde88560e7a0180f27f94202245159e9f169b73cda8945e1bac28e4f2566fdf",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_tests___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/tests/__init__.py",
+      "sha256": "e4a4cbddc97811971845e80ca4f78e0a9ff0e018f4582ece335199daaf4baf53",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_tests_common.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/tests/common.py",
+      "sha256": "22519ffba02d587de53a39061a74f87894d803eaaf17d834c88f6fd015e0797f",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "16-odoo_tools_config.py",
+      "url": "https://github.com/odoo/odoo/blob/16.0/odoo/tools/config.py",
+      "sha256": "0caf64058e1e6a7728d11813bf6938e32ef2b86510a0dbdee2c5e0977b2521e3",
+      "reviewed_on": "2026-12-10",
+      "version": 16
+    },
+    {
+      "snapshot": "17-addons_mail_models_mail_activity_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/addons/mail/models/mail_activity_mixin.py",
+      "sha256": "e368d374118f93802cc2cbcc0018d31e4771edc3296e1bf52d27c6bcbc3a03d1",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-addons_portal_models_portal_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/addons/portal/models/portal_mixin.py",
+      "sha256": "831d7df3789c56d8ddf70076ae73e25c10686d0e7b59d56efd4bdae630e91b69",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-addons_web_static_lib_owl_owl.js",
+      "url": "https://github.com/odoo/odoo/blob/17.0/addons/web/static/lib/owl/owl.js",
+      "sha256": "284adc93a9d044e338897b73e1e57250829f1dce4fb97842bb59b28b5c4d4b4e",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-addons_web_static_src_core_network_rpc_service.js",
+      "url": "https://github.com/odoo/odoo/blob/17.0/addons/web/static/src/core/network/rpc_service.js",
+      "sha256": "2b428034745f71a7934d43c7b37c727ad0bc5df1e68e7cdbecb7c7f038b660e1",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-addons_web_static_src_views_kanban_kanban_compiler.js",
+      "url": "https://github.com/odoo/odoo/blob/17.0/addons/web/static/src/views/kanban/kanban_compiler.js",
+      "sha256": "0dc0b8f974d72c6dd8e8eff6d464f59addd7d53cb2f8979769787f985902f5f1",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_addons_base_models_image_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/addons/base/models/image_mixin.py",
+      "sha256": "775f00736debba14d32086bd014b760e8ecdde5b6e1a559cf7e3ec7adb63d76c",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_addons_base_models_ir_actions_report.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/addons/base/models/ir_actions_report.py",
+      "sha256": "60168b920b478b0875c9fe074a71e545775212b50cb4ebcab2420a528e8d0fd8",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_addons_base_models_ir_cron.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/addons/base/models/ir_cron.py",
+      "sha256": "a09a788a0d387b4e4937c32a8b04b46f35b974d01e92af6d12b5ee02284d2ad6",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_fields.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/fields.py",
+      "sha256": "227de3fb4a5ca999defab4c25e6d4c85c03aed7da48486f550144b194fbd0f46",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_http.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/http.py",
+      "sha256": "f54926bcf1964ebba7f7e4e15b79b8e203383befd720ac533ff87e926fd38a13",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_models.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/models.py",
+      "sha256": "117a8855d71afafad529dae82c9b531b0a9ec9252e068a114d8a37dd04b8da14",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_modules_loading.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/modules/loading.py",
+      "sha256": "5fefa05ce5f28b9b898c911a69d679e79ee8326a6b4da35d91a3a1cee0adb650",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_sql_db.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/sql_db.py",
+      "sha256": "be640e36fa07003ae1a628800d7568516fc97629374bf1bdcd45bfeef48685d1",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_tests___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/tests/__init__.py",
+      "sha256": "1ec4dbf75d444dc05b20e7b4f2ac6c45a55d341445e86b216773d5e1da4c546a",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_tests_common.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/tests/common.py",
+      "sha256": "afd750849a3906c8fe3e8ff3134ada696212edc4fed6e57c12e044fa87d5e5d9",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_tests_form.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/tests/form.py",
+      "sha256": "27102378fc0c40e3562365028eccf6205281c8605f092ffcbad09e03fb1ad8c6",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_tools_config.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/tools/config.py",
+      "sha256": "f18f4c17c73a5638e01ca7c40793e70c5e1b7380dc5df494e0f6cd55a669fd53",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "17-odoo_tools_profiler.py",
+      "url": "https://github.com/odoo/odoo/blob/17.0/odoo/tools/profiler.py",
+      "sha256": "a95607d1cc4217ac5930c67305bc6c8ea4460dda72a7e67bd2d08b3f71d2f206",
+      "reviewed_on": "2026-12-10",
+      "version": 17
+    },
+    {
+      "snapshot": "18-addons_mail_models_mail_activity_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/addons/mail/models/mail_activity_mixin.py",
+      "sha256": "39a3bfab40fca8a377766408a70dda5100147477bc9b37dd990c6e8671c6c63a",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-addons_web_static_lib_owl_owl.js",
+      "url": "https://github.com/odoo/odoo/blob/18.0/addons/web/static/lib/owl/owl.js",
+      "sha256": "284adc93a9d044e338897b73e1e57250829f1dce4fb97842bb59b28b5c4d4b4e",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-addons_web_static_src_core_orm_service.js",
+      "url": "https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/core/orm_service.js",
+      "sha256": "6a9531e45ea75cdcd1fd5dc5d786f562c9bfe973b8b3c02b4fea8604b3d62e31",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-addons_web_static_src_views_kanban_kanban_compiler.js",
+      "url": "https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/views/kanban/kanban_compiler.js",
+      "sha256": "d7ea4f6ac4c86023170ee997d1f54c6c14c9c9bfd2a36db8171ef0f4e26465c3",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_addons_base_models_image_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/addons/base/models/image_mixin.py",
+      "sha256": "775f00736debba14d32086bd014b760e8ecdde5b6e1a559cf7e3ec7adb63d76c",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_addons_base_models_ir_actions_report.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/addons/base/models/ir_actions_report.py",
+      "sha256": "9d8f083859a8be5f721a3d2d578b206683761b0d6e550b27abc894705dc0475e",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_addons_base_models_ir_cron.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/addons/base/models/ir_cron.py",
+      "sha256": "146b06302267020e75491cc2107620603f9e0f163173ff621ed3064fa06aaffc",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_addons_base_models_res_users.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/addons/base/models/res_users.py",
+      "sha256": "4d4658f8aff4fa67e07024825c51952f72403abef6431cee10f08ce9fd1d1497",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_fields.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/fields.py",
+      "sha256": "d00dee1d12fb1d62cb07dafe6fde0df14b091d7d753e8e9b9d2c3a1c08fbbbdc",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_http.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/http.py",
+      "sha256": "bc0072f6ffa51260abf8238b46e2a421058e686f9557b1cca26b89626bae62ae",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_models.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/models.py",
+      "sha256": "178a4c287cdbc9a24033fdfbe86758ddcf1331787aab75e3976f08c5132652af",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_modules_loading.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/modules/loading.py",
+      "sha256": "ad81ab911360ac33eac17aa6e1e742e34a63322d5e77088ab170b3df66825faf",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_sql_db.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/sql_db.py",
+      "sha256": "336db1ae7eca70ecda6d49ff3b5eb0b3c1e88ccc35b89680594b2c1fdcf1a13f",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_tests___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/tests/__init__.py",
+      "sha256": "1ec4dbf75d444dc05b20e7b4f2ac6c45a55d341445e86b216773d5e1da4c546a",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_tests_common.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/tests/common.py",
+      "sha256": "ed82a7dc466a72127902e45252c8ef39ca324a0ed72c61d3a2a2688644062f7b",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_tests_form.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/tests/form.py",
+      "sha256": "39064346896dfa3c1d085f819c3d3fe79ce58fccd51d4d69d7c24d3afac68577",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-odoo_tools_config.py",
+      "url": "https://github.com/odoo/odoo/blob/18.0/odoo/tools/config.py",
+      "sha256": "4b751846c9ba0a3e2aeb1708cea25e2151a20469baf6d11613f7a48ba54f4bf1",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "18-report_xlsx_report_report_abstract_xlsx.py",
+      "url": "https://github.com/OCA/reporting-engine/blob/18.0/report_xlsx/report/report_abstract_xlsx.py",
+      "sha256": "e3084228e8476e38fadf264405285630b435c816f9a966175d2c743190204b27",
+      "reviewed_on": "2026-12-10",
+      "version": 18
+    },
+    {
+      "snapshot": "19-addons_mail_models_mail_activity_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/addons/mail/models/mail_activity_mixin.py",
+      "sha256": "75b0da5de36c9b1889f7071640c1b526c7d034e5f88da38dbcf1f129137f9893",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-addons_web_static_lib_owl_owl.js",
+      "url": "https://github.com/odoo/odoo/blob/19.0/addons/web/static/lib/owl/owl.js",
+      "sha256": "284adc93a9d044e338897b73e1e57250829f1dce4fb97842bb59b28b5c4d4b4e",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-addons_web_static_src_core_network_rpc.js",
+      "url": "https://github.com/odoo/odoo/blob/19.0/addons/web/static/src/core/network/rpc.js",
+      "sha256": "80b936b536b1d1fb3d3e6eeaf2a14289d08055b06cf709c6e0b44944d8e31617",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_addons_base_models_image_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/image_mixin.py",
+      "sha256": "775f00736debba14d32086bd014b760e8ecdde5b6e1a559cf7e3ec7adb63d76c",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_addons_base_models_ir_actions_report.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_actions_report.py",
+      "sha256": "a8cf8b8e0ae7ab6f48a7b01e5b26000b219816f55b74db07fd837dd63591293c",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_addons_base_models_ir_cron.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_cron.py",
+      "sha256": "ee4b0a79704e1dc9ff914ff44347ff62f8de99555434398725e24c494fea783c",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_addons_base_models_res_groups.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/res_groups.py",
+      "sha256": "50cbd6d8b63f9df6b26386a0ae3e92005086377b71d2f69cf9e910cbd8f5654a",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_addons_base_models_res_groups_privilege.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/res_groups_privilege.py",
+      "sha256": "30706b8327be6d93311bb185cc14e50e5f930eeeb0f97d0c6e36b26e04a52b49",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_http.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/http.py",
+      "sha256": "b26ac891442ddd42dbfc0d8858b07d12afef318f9e2233999f9045efa10cb33a",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_modules_loading.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/modules/loading.py",
+      "sha256": "5f769439e33e6b2392054f365b145bdcf28edda772bf1be686b3bac40c430fa9",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_orm_fields.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields.py",
+      "sha256": "a21483829a42fe958faff5a8ee6118f0a2946a031604ec4df055c0a74174ed14",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_orm_fields_misc.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields_misc.py",
+      "sha256": "f529c1ef2d1b799d70d73808d6b7882c319d61c70e4d06da9048eaf0576e0f32",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_orm_fields_properties.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields_properties.py",
+      "sha256": "e60e2c98d23a41beb63a2fba6365b006b106077d96ec934ef3c86d7a20d401eb",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_orm_models.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py",
+      "sha256": "6ab1737680d60c2b06f573777f0144e756fedab9e0192605afa346ddee07709b",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_orm_table_objects.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/orm/table_objects.py",
+      "sha256": "901d0442fa0e7c80f0625211c8b086292047dca0e91fb7e27da693b88058cf08",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_sql_db.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/sql_db.py",
+      "sha256": "3dcd0f3b231619b511cc6e65119b1fa36d4043a289f966dee35b4bd2fb9e35fd",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_tests___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/tests/__init__.py",
+      "sha256": "1ec4dbf75d444dc05b20e7b4f2ac6c45a55d341445e86b216773d5e1da4c546a",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_tests_common.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/tests/common.py",
+      "sha256": "ca7965b86bda1cdc2d7a4dcee7476f26f2561b71fa6234308c8ea545b7405103",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_tests_form.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/tests/form.py",
+      "sha256": "2f04de46d32e6242598ef9e16ef7c6dc83bc2a463fbc5387faa8cd3bb4c2c688",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_tools_config.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/tools/config.py",
+      "sha256": "5b73759219600f12ee96e15a1629779c45293985f1af5ca41d1d3768ba31febe",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "19-odoo_tools_profiler.py",
+      "url": "https://github.com/odoo/odoo/blob/19.0/odoo/tools/profiler.py",
+      "sha256": "f1c398d55ff42aaa17b062a0d8e551e1ece8048fa21222b02ac49c861c3b50d8",
+      "reviewed_on": "2026-12-10",
+      "version": 19
+    },
+    {
+      "snapshot": "odoo20-odoo_release.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/release.py",
+      "sha256": "35c63174c5ffefa2693d4e6b6fd018d651179031d432513074ed06d6d6d494bb",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_orm_models.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/models.py",
+      "sha256": "4bc984e1fc226141a9b03fed17d4b5a4af80dcc5af021ef6ed30c42b299e4862",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_orm_model_classes.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/model_classes.py",
+      "sha256": "c5d1f08d2edf0be0cc6933c75887b6c778aa9f68c7364e3e717901cac834392b",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_orm_fields.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/fields.py",
+      "sha256": "990bc91296bba15e52a63dad0dda583a537f5acf08cd6a2c91403fa852929dac",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_orm_domains.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/domains.py",
+      "sha256": "b112b2690dcde7eeb546d301b1aff42bf51b3f18e26f9a5f8c9e541caa8680fd",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_orm_environments.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/environments.py",
+      "sha256": "810258e6566cac9861c0e293dafd5bafca11683ae9821717d1e9a68ba0b6ee63",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_orm_table_objects.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/table_objects.py",
+      "sha256": "23a9c603efd16cd4bae080ff88c02bd0f05df193dc473c9e6886051e5eb7d7a1",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_fields___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/fields/__init__.py",
+      "sha256": "994379343ab0e1762a58cba4f51ac7befb15ee4d3286df1d193dd2b1944f11d7",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_http___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/http/__init__.py",
+      "sha256": "d4793295bfbf94dd1562c338c6ad471a97f61935d981a743935700e62587668a",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_http_dispatcher.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/http/dispatcher.py",
+      "sha256": "e16d745c6b592e4a5be80f6e08f83e8e208448d48791b7db1b580b546cc29528",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_http_routing_map.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/http/routing_map.py",
+      "sha256": "b29b9dbffe10b3e47b452fea15b6b9c6bf0301ad82259549bc60a694c5dc4473",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_ir_cron.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/ir_cron.py",
+      "sha256": "032ad7fa1f6f8f4c018ee2a8db1650a261c938dc2dc7e6f013ca9e748162c679",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_ir_model.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/ir_model.py",
+      "sha256": "f1c8cf35ace895fad7b6c250c36b30c6ea0252f48cd305a8cec04c7d1fbbe5f3",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_ir_access.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/ir_access.py",
+      "sha256": "e144d6d7fe1700e5937158cedd23c97b1a3b5f6a40821b863e33226198f24a51",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_ir_ui_view.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/ir_ui_view.py",
+      "sha256": "2d8780d9d7747c33e568c81325329b97f50fa7294a7e4d55fb7e1461b3783798",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_res_groups.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/res_groups.py",
+      "sha256": "ee3ccf5d20213b38583952ca08d063285a4e6b4bf10740d9ad68a4f9ff90c3fd",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_res_groups_privilege.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/res_groups_privilege.py",
+      "sha256": "cf9d5ff45901f1e7b4b30713bb0bb48d27d3d53fd6e9354294333a67f60162b8",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_addons_base_models_ir_sequence.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/ir_sequence.py",
+      "sha256": "bd5ae82b5047d0304838183e3b0fff8f18b20e228beb51a605032dba57e6bddd",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_modules_loading.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/modules/loading.py",
+      "sha256": "87758ad06cd28b24b2c67eb85ff0aa3b47f699c93cb91c60a9981af20547525c",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_tests___init__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/tests/__init__.py",
+      "sha256": "1ec4dbf75d444dc05b20e7b4f2ac6c45a55d341445e86b216773d5e1da4c546a",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_tests_common.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/tests/common.py",
+      "sha256": "40628d46a40582e882d68d8a71ae31f3c47aa506942dc7e683a0101db7ad5d45",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_tools_convert.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/tools/convert.py",
+      "sha256": "318fb8c02cb6f846b3736242f69ddf860790a1896c795539298c6556a5c51aad",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-odoo_tools_sql.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/tools/sql.py",
+      "sha256": "5a18931cc07bbf9bd76d45efe48beccfa379f8115995b160c3aabef608a88d28",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_sale___manifest__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/sale/__manifest__.py",
+      "sha256": "6d5ef0d7b79ca0be7cb3349b5730c048772a01cb9ffc5fd4d9d3807c5aaeae5b",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_sale_security_ir.access.csv",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/sale/security/ir.access.csv",
+      "sha256": "643ee4b9c680f1cf6d144fb33ff2aeea854863c4af59acf5ec68c4804f9afd1f",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_sale_views_sale_order_views.xml",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/sale/views/sale_order_views.xml",
+      "sha256": "a63f97165320e9385623dd6b1c9511c6570af1ee8d9f4bf1bb45464fd3208710",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_crm_views_crm_lead_views.xml",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/crm/views/crm_lead_views.xml",
+      "sha256": "0d043a45b1e31be3f162914b643007dc64b50b672c7dda8645b089f9ab2a7193",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_web___manifest__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/web/__manifest__.py",
+      "sha256": "8a78d282bcdd20d649bfa00c6c1180fa242dbc033f92c4d0d78d651068f00856",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_web_static_lib_owl_owl.js",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/web/static/lib/owl/owl.js",
+      "sha256": "241245f0964407d2d6ed71faf7d0b0fae4ce0df1ee21d262811420619b7284b7",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_web_static_src_webclient_actions_client_actions.js",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/web/static/src/webclient/actions/client_actions.js",
+      "sha256": "3b83e1ce292f1ebce97cceb6473472b766f9e547e06a7ddbbc9d0b09ad73e372",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_mail___manifest__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/mail/__manifest__.py",
+      "sha256": "d4b1aa60e0887d5348b37cdc351ca06db26d0dac6546fb01afbd90359e5c2d37",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_mail_models_mail_thread.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/mail/models/mail_thread.py",
+      "sha256": "3a6e8000de333d9768bba8b34c580872eff65d13662469920b62ca153f6d7eff",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_mail_models_mail_activity_mixin.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/mail/models/mail_activity_mixin.py",
+      "sha256": "112b0619439711dd40c3f3bc5cb72fde7e22bd1ab11d5e2253ddedacb2016553",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    },
+    {
+      "snapshot": "odoo20-addons_base_import___manifest__.py",
+      "url": "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/base_import/__manifest__.py",
+      "sha256": "d66d16c849db1a82e98d2fa8391854473ddc3c098fef11241e5a7094e07a00b8",
+      "reviewed_on": "2026-12-15",
+      "version": 20
+    }
+  ]
+}

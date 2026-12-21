@@ -1,0 +1,25 @@
+{
+  "reviewed_on": "2026-12-15",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "d02b3d4c8c0e2d600c3e79cc548319433c4124f71cceae077f9aba7883d24cf6",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/change-impact.md": {
+      "sha256": "9d6e3d96a2fc8073a86afe7376f3de8c21d78172bd65b1fadf2d793ac6540cdf",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/19.0/developer/reference/backend/module.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/addons/testing.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_records.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/frontend/qweb.html",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_actions_report.py"
+      ],
+      "note": "Procedimiento del proyecto. La demostración usa HTML en Odoo 19 con dos addons sintéticos."
+    }
+  }
+}

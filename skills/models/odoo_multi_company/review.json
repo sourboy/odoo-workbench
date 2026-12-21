@@ -1,0 +1,24 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "b4fac3e880761992e33873fea900b657d41e66a3abed0b55eda4ac183b49fd68",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/15.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py"
+      ],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

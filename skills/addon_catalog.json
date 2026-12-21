@@ -1,0 +1,1079 @@
+{
+  "reviewed_on": "2026-12-15",
+  "addons": [
+    {
+      "addon": "base_import",
+      "repository": "odoo/odoo",
+      "path": "addons/base_import",
+      "terms": [
+        "importar csv",
+        "importacion csv",
+        "importacion de csv",
+        "importacion masiva",
+        "csv import",
+        "bulk import"
+      ],
+      "purpose": "Importación interactiva nativa.",
+      "fit_check": "Comprobar si basta la importación estándar; para fondo, idempotencia o reanudación evaluar cada requisito por separado.",
+      "series": {
+        "15.0": {
+          "commit": "3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+          "version": "2.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "ae59a07646423ab4a8e8f5ab98131df8d70b3cbf6dae7650e36f46f90d904834"
+        },
+        "16.0": {
+          "commit": "dc0b1cbc4d5366419d803bc2e2633d24934a7dbb",
+          "version": "2.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "a49bed7a8c04d1405d1e5a78a1827452bc2eb53d95f6366a438229c635bda681"
+        },
+        "17.0": {
+          "commit": "b9020653d376329e7be9ffd2ba7c2a6618ec978c",
+          "version": "2.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "c5980c7a4d3c51a9438f6c3ad01b21938391996d17f3d0989252542f45e81b9d"
+        },
+        "18.0": {
+          "commit": "3ac378c5ca963470ef7623021c90a59693f37a61",
+          "version": "2.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "c5980c7a4d3c51a9438f6c3ad01b21938391996d17f3d0989252542f45e81b9d"
+        },
+        "19.0": {
+          "commit": "15142bb03afd64117882e4e2dea485ea3ea5bc83",
+          "version": "2.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "4af989c1e8d6dc8aaace9032d140876347e1e63220dc8ca96209221d4f2e2059"
+        },
+        "20.0": {
+          "commit": "3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f",
+          "version": "2.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "d66d16c849db1a82e98d2fa8391854473ddc3c098fef11241e5a7094e07a00b8"
+        }
+      }
+    },
+    {
+      "addon": "stock_picking_batch",
+      "repository": "odoo/odoo",
+      "path": "addons/stock_picking_batch",
+      "terms": [
+        "lotes de transferencias",
+        "agrupar transferencias",
+        "batch picking",
+        "batch transfers",
+        "picking por lotes"
+      ],
+      "purpose": "Agrupa transferencias de inventario en lotes.",
+      "fit_check": "Verificar tipos de operación, almacenes y permisos. Un lote de transferencias es un concepto de inventario.",
+      "series": {
+        "15.0": {
+          "commit": "3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+          "version": "1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "71f1c398a0a13c650c32fe7a1f2742779f3cdc50fd273c830ff4fafb019d55dc"
+        },
+        "16.0": {
+          "commit": "dc0b1cbc4d5366419d803bc2e2633d24934a7dbb",
+          "version": "1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "47f17383f8188b56c2a3038fac7eb79ae542e5b43b3f893ee41e08f1762f8e98"
+        },
+        "17.0": {
+          "commit": "b9020653d376329e7be9ffd2ba7c2a6618ec978c",
+          "version": "1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "9432ea1dc315a1920527dc8cad7d13ec79bc773a594002ec286f312a383e185f"
+        },
+        "18.0": {
+          "commit": "3ac378c5ca963470ef7623021c90a59693f37a61",
+          "version": "1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "0240ea00128b745a762fae00653b8b2815516f1f701005978b8aae045b9f5286"
+        },
+        "19.0": {
+          "commit": "15142bb03afd64117882e4e2dea485ea3ea5bc83",
+          "version": "1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "07ecf0f14bd4c361bf5d203c49abf76d52136acfcda25807a32bf24305804749"
+        }
+      }
+    },
+    {
+      "addon": "queue_job",
+      "repository": "OCA/queue",
+      "path": "queue_job",
+      "terms": [
+        "cola de trabajos",
+        "cola de jobs",
+        "job queue",
+        "queue job",
+        "procesamiento asincrono",
+        "background jobs",
+        "trabajos en segundo plano",
+        "importacion masiva asincrona"
+      ],
+      "purpose": "Cola de trabajos asíncronos para métodos Odoo.",
+      "fit_check": "Requiere runner compatible con el despliegue; validar el usuario, el contexto y la idempotencia.",
+      "series": {
+        "15.0": {
+          "commit": "7b617b64bc50c18f3214d2f2a01812bd2bcacd07",
+          "version": "15.0.2.3.13",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "base_sparse_field"
+          ],
+          "external_dependencies": {
+            "python": [
+              "requests"
+            ]
+          },
+          "manifest_sha256": "43fcbd114251f9fe6653206a4adbe13c5db1c90109bd474f30189326e2215f72"
+        },
+        "16.0": {
+          "commit": "c1e92b67f7d0ee6c9f43dbdd53f5cd938cc5b6e7",
+          "version": "16.0.3.0.2",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "base_sparse_field",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "requests"
+            ]
+          },
+          "manifest_sha256": "143970fad50c63575c6cdcdc2a9e62aa420a844b74b4e7805e59a616443e7e01"
+        },
+        "17.0": {
+          "commit": "983b6adc1aa780c3d69247cd2d5cadc91bcffe82",
+          "version": "17.0.1.5.4",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "base_sparse_field",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "requests"
+            ]
+          },
+          "manifest_sha256": "6bfa663cc8ff58512c94b02e6784583935917ac7317f5bb5ab1846f808427dbf"
+        },
+        "18.0": {
+          "commit": "45bc009c6c213507a25d2ad0a26955ebd774bd43",
+          "version": "18.0.4.2.1",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "base_sparse_field",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "requests"
+            ]
+          },
+          "manifest_sha256": "3abe3eb5aca2693a99a396e244af0d4da04c4c947d17f79eb057b64305a80386"
+        },
+        "19.0": {
+          "commit": "6d4d61c1824ce718c64d8f5cb4ebcb06888904e4",
+          "version": "19.0.2.7.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "base_sparse_field",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "requests",
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "53839230f5b3d2067caa7bb2fc44abe15382a09abe231adc62c39573f5a37f87"
+        },
+        "20.0": {
+          "commit": "18e83f291360de89d852ac7a4dddc42d4a4ba4cb",
+          "version": "20.0.1.0.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "base_sparse_field",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "requests",
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "7683887d66b10e74df1adf37aec353d89761489579353f8e17e8e71846eb8adf"
+        }
+      }
+    },
+    {
+      "addon": "base_import_async",
+      "repository": "OCA/queue",
+      "path": "base_import_async",
+      "terms": [
+        "importar csv",
+        "importacion csv",
+        "importacion de csv",
+        "importacion masiva",
+        "csv import",
+        "bulk import",
+        "importar en segundo plano",
+        "async import"
+      ],
+      "purpose": "Importación CSV en segundo plano.",
+      "fit_check": "Comprobar formato soportado, runner, memoria y reanudación; no asumir semántica de ETL ni idempotencia por defecto.",
+      "series": {
+        "15.0": {
+          "commit": "7b617b64bc50c18f3214d2f2a01812bd2bcacd07",
+          "version": "14.0.1.0.1",
+          "installable": false,
+          "license": "AGPL-3",
+          "depends": [
+            "base_import",
+            "queue_job"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "db90580fb9ef9b55c0427dd58a0fbfb5370511e0c96ee9222e187926088bedbd"
+        },
+        "16.0": {
+          "commit": "c1e92b67f7d0ee6c9f43dbdd53f5cd938cc5b6e7",
+          "version": "16.0.1.2.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base_import",
+            "queue_job"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "265ba1cc009d39c26723031e65d0a270beb42038a4a71fb05e76424401f67a4e"
+        },
+        "17.0": {
+          "commit": "983b6adc1aa780c3d69247cd2d5cadc91bcffe82",
+          "version": "17.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base_import",
+            "queue_job"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "6bec41e4a05dac08657a37120630a4440eb239186b91e6ee918c07c3b016a534"
+        },
+        "18.0": {
+          "commit": "45bc009c6c213507a25d2ad0a26955ebd774bd43",
+          "version": "18.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base_import",
+            "queue_job"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "4ac5634ac7cbe773303599d52f2ec11db4a1f387858bf8cd90281cfd80fb4880"
+        },
+        "19.0": {
+          "commit": "6d4d61c1824ce718c64d8f5cb4ebcb06888904e4",
+          "version": "18.0.1.0.0",
+          "installable": false,
+          "license": "AGPL-3",
+          "depends": [
+            "base_import",
+            "queue_job"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "c7509f52bcdf8372046c481b30bc7b1445d3db1da521c918a976dfddede8748a"
+        },
+        "20.0": {
+          "commit": "18e83f291360de89d852ac7a4dddc42d4a4ba4cb",
+          "version": "18.0.1.0.0",
+          "installable": false,
+          "license": "AGPL-3",
+          "depends": [
+            "base_import",
+            "queue_job"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "c7509f52bcdf8372046c481b30bc7b1445d3db1da521c918a976dfddede8748a"
+        }
+      }
+    },
+    {
+      "addon": "report_xlsx",
+      "repository": "OCA/reporting-engine",
+      "path": "report_xlsx",
+      "terms": [
+        "xlsx",
+        "excel"
+      ],
+      "purpose": "Motor para implementar reportes XLSX de Odoo.",
+      "fit_check": "Proporciona infraestructura; definir el reporte, su autorización y límites de memoria.",
+      "series": {
+        "15.0": {
+          "commit": "109902a2af750203f28117e83e4f2d269cbd3762",
+          "version": "15.0.1.1.5",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "xlsxwriter",
+              "xlrd"
+            ]
+          },
+          "manifest_sha256": "2c9c64d2b9e3be5fa183b1be395dbd7c1251013b172026f2451dbfa1a0df9c62"
+        },
+        "16.0": {
+          "commit": "48044455da19274df34c95f9b252472684f25b0c",
+          "version": "16.0.2.0.2",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base",
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "1c81c7054e5a0f13ad9625ddfd51081c06049c321ed1d4b335c3ca2e59115c6e"
+        },
+        "17.0": {
+          "commit": "ab78cbf3744225ef5a329f0334a4070373d8ae4c",
+          "version": "17.0.1.0.2",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base",
+            "web"
+          ],
+          "external_dependencies": {
+            "python": [
+              "xlsxwriter",
+              "xlrd"
+            ]
+          },
+          "manifest_sha256": "bb31770359b0441279be3cfc130304cda1b662671c6e52b31a53adaba2200e10"
+        },
+        "18.0": {
+          "commit": "1c874419c2d1963a2bd4cdaa6282c0207d3f7c01",
+          "version": "18.0.1.1.3",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base",
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "0bd6e6440bfc5294de53e30cda8e6a7f62867dbf8d280828ad8706270ae28107"
+        },
+        "19.0": {
+          "commit": "8f62a3d52835a88cdb0256660dcd916a7662fe99",
+          "version": "19.0.1.0.4",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base",
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "a56b998ab55507f924c540edeeab9f5cd2906d45abe1e1e1f4f23506ee20c86e"
+        },
+        "20.0": {
+          "commit": "945204c0e1efeb1d06138fd10ab61aa661284bf4",
+          "version": "20.0.1.0.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base",
+            "web"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "46e37c7d0d61b773336a469f412573f44c0d5fb9c8c012b0848069286755d4fc"
+        }
+      }
+    },
+    {
+      "addon": "sql_export",
+      "repository": "OCA/reporting-engine",
+      "path": "sql_export",
+      "terms": [
+        "exportacion sql",
+        "sql export",
+        "exportar csv con sql",
+        "exportar csv desde sql"
+      ],
+      "purpose": "Exportación CSV de consultas SQL.",
+      "fit_check": "Validar aislamiento y quién puede definir/ejecutar las consultas: SQL omite reglas ORM. Evitar como exportador general de usuarios.",
+      "series": {
+        "15.0": {
+          "commit": "109902a2af750203f28117e83e4f2d269cbd3762",
+          "version": "15.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "sql_request_abstract"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "cc4a55667b333cbcb9944f5bcfc4a96320676b1f6530f409827f43522a9b390e"
+        },
+        "16.0": {
+          "commit": "48044455da19274df34c95f9b252472684f25b0c",
+          "version": "16.0.2.2.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "spreadsheet_dashboard",
+            "sql_request_abstract"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "4fe8579a2b15c83cdff44763abcc112a4adfff947d9270deadafbbc66925e8b5"
+        },
+        "17.0": {
+          "commit": "ab78cbf3744225ef5a329f0334a4070373d8ae4c",
+          "version": "17.0.1.0.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "spreadsheet_dashboard",
+            "sql_request_abstract"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "60ece153b29e714db47013030b576ab826582fe697713de12f3c20d567f1de12"
+        },
+        "18.0": {
+          "commit": "1c874419c2d1963a2bd4cdaa6282c0207d3f7c01",
+          "version": "18.0.1.1.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "spreadsheet_dashboard",
+            "sql_request_abstract"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "3fee19c5dbd1c869955b772d4bc2277e8a5200853b784a6f623c9b5bc1570b26"
+        }
+      }
+    },
+    {
+      "addon": "auditlog",
+      "repository": "OCA/server-tools",
+      "path": "auditlog",
+      "terms": [
+        "auditoria crud",
+        "auditar cambios",
+        "auditoria de cambios",
+        "registro de auditoria",
+        "audit log",
+        "audit trail",
+        "auditoria de registros"
+      ],
+      "purpose": "Registro de operaciones sobre modelos seleccionados.",
+      "fit_check": "Revisar alcance de operaciones, acceso a logs, retención, datos sensibles y coste de escritura.",
+      "series": {
+        "15.0": {
+          "commit": "85b4112af0f1d4d1d154b65869ff86692f259b85",
+          "version": "15.0.3.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "97a69fb0e9d1aeba76b3e09d1eb762c3e76ceb6f3b853cf254f70c362345e118"
+        },
+        "16.0": {
+          "commit": "11d0e92e7c17ff389216d06747e29d741f1c8f05",
+          "version": "16.0.3.0.5",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "4762e0fa3d08f3ba1d8fcd4fa3586ccaef149b28c689b6c3acb884bebf5a01ac"
+        },
+        "17.0": {
+          "commit": "fd65d77593f1a34204c02c52c54d50d1496548f9",
+          "version": "17.0.1.1.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "dc701fc690c7f52fd713ff0c8b53bcc923a5b098ad926dd261e2a1cd22c7abed"
+        },
+        "18.0": {
+          "commit": "ff02bd7ad0941a1318098a8cdcd077f02d8c4c80",
+          "version": "18.0.2.0.10",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "21b02046cd7b4b34b282f980f81d59a3418818e0c74dde02c3950b18eef0d66f"
+        },
+        "19.0": {
+          "commit": "644fc31fabbd9ad5e1ca098a9f8c561c9604d24a",
+          "version": "19.0.2.0.2",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "169ea9254446fd3aa58e481457b19f1978cbe74521aee25de5559c9759959f38"
+        }
+      }
+    },
+    {
+      "addon": "connector",
+      "repository": "OCA/connector",
+      "path": "connector",
+      "terms": [
+        "conector externo",
+        "integracion asincrona",
+        "framework de integracion",
+        "connector framework",
+        "external connector"
+      ],
+      "purpose": "Framework para construir conectores.",
+      "fit_check": "Requiere implementación del conector específico; comprobar mapeos, reintentos y reconciliación.",
+      "series": {
+        "15.0": {
+          "commit": "38b8d9b0a7b32eda47707509b0706cb2db763a36",
+          "version": "15.0.1.1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "queue_job",
+            "component",
+            "component_event"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "e9a10123e457f38295ddedd38d91f437f0346280c525d3688c38da5faca2af29"
+        },
+        "16.0": {
+          "commit": "aa7837e9abd03871a2757b684d376adf625e55e5",
+          "version": "16.0.1.0.1",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "queue_job",
+            "component",
+            "component_event"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "b1e7b2781b260fa2d25cc51e9fd33d399b29a6b1febb69260f5dd476437acc88"
+        },
+        "17.0": {
+          "commit": "d14307d8021c506bc70ef7f0b271f7addbabe248",
+          "version": "17.0.1.0.2",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "queue_job",
+            "component",
+            "component_event"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "3292371ede5c4cb3cd6a67dc7724418becf0cc14c663a215289c543312f6fc34"
+        },
+        "18.0": {
+          "commit": "6cc31a14c2ff7cda7a7759f7fa33e84f4c641abc",
+          "version": "18.0.1.0.2",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "queue_job",
+            "component",
+            "component_event"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "bff6fd8063a8c84a8548cbc5c5516a883ea332f05cec5ef1822c535f6e0e8f8b"
+        },
+        "19.0": {
+          "commit": "af41a7f50d207d1023d1c826e7689281ce5b6aea",
+          "version": "19.0.1.0.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "mail",
+            "queue_job",
+            "component",
+            "component_event"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "7289763a6be7921b09280ad86ac8fcd8eb0fcb53e7edf69865b2a71a4d530d19"
+        }
+      }
+    },
+    {
+      "addon": "component",
+      "repository": "OCA/connector",
+      "path": "component",
+      "terms": [
+        "componentes de conector",
+        "connector components",
+        "framework de componentes de conector"
+      ],
+      "purpose": "Infraestructura de componentes desacoplados.",
+      "fit_check": "Considerarla para código que usa los componentes del framework Connector; comprobar si el diseño justifica la dependencia.",
+      "series": {
+        "15.0": {
+          "commit": "38b8d9b0a7b32eda47707509b0706cb2db763a36",
+          "version": "15.0.1.1.0",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "cachetools"
+            ]
+          },
+          "manifest_sha256": "9c21c512a2bd3c87bba505cf762df15183a546d9efb830af35bd1c12824b1f39"
+        },
+        "16.0": {
+          "commit": "aa7837e9abd03871a2757b684d376adf625e55e5",
+          "version": "16.0.1.1.1",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "cachetools"
+            ]
+          },
+          "manifest_sha256": "45a9e7eb3c032cb36ea8fc5fad07d4b03b37655a891b4612d000834adeb14ddb"
+        },
+        "17.0": {
+          "commit": "d14307d8021c506bc70ef7f0b271f7addbabe248",
+          "version": "17.0.1.0.1",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "cachetools"
+            ]
+          },
+          "manifest_sha256": "d15bd99239cc5d399964f1dfe061abee04e8b1e4a27597b1682a2fc89c106fe1"
+        },
+        "18.0": {
+          "commit": "6cc31a14c2ff7cda7a7759f7fa33e84f4c641abc",
+          "version": "18.0.1.0.5",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "cachetools"
+            ]
+          },
+          "manifest_sha256": "10d3135cf93b63e5ee4a891f4593e52d22720ccc7a572f1a24a9017f3daa4417"
+        },
+        "19.0": {
+          "commit": "af41a7f50d207d1023d1c826e7689281ce5b6aea",
+          "version": "19.0.1.0.1",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "cachetools"
+            ]
+          },
+          "manifest_sha256": "bdfd4e161b85a650d2d276fcf43f29f8740eed61c25d119967394c752eab52da"
+        }
+      }
+    },
+    {
+      "addon": "purchase_request",
+      "repository": "OCA/purchase-workflow",
+      "path": "purchase_request",
+      "terms": [
+        "solicitud de compra",
+        "solicitudes de compra",
+        "purchase request",
+        "purchase requests",
+        "requisicion de compra",
+        "requisiciones de compra"
+      ],
+      "purpose": "Solicitudes internas de compra.",
+      "fit_check": "Comparar estados, aprobación y trazabilidad con el proceso requerido; comprobar la configuración nativa de Compras.",
+      "series": {
+        "15.0": {
+          "commit": "733d37871a57684cc44dfa053a7c7183c7859860",
+          "version": "15.0.1.2.4",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "purchase",
+            "product",
+            "purchase_stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "25257760f12156ba43700dd0d55134dd146f3fd8444b441e1f1ca7f2d829e93a"
+        },
+        "16.0": {
+          "commit": "c70fecfb0a3976829293cb249ae6c5e3c3fbc3be",
+          "version": "16.0.2.4.5",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "purchase_stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "58372baab859e2b55a073081a7b0ca56e717726121751a0efc3a385d44a569ba"
+        },
+        "17.0": {
+          "commit": "82855ebbc0c7e56feeb6a02c5c424a39116aa9e7",
+          "version": "17.0.2.3.5",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "purchase_stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "da1198213a9ccf3456efac1f63d523c414c1d9436dcd8bba839ac9264892aacf"
+        },
+        "18.0": {
+          "commit": "6797c64d4092137cccb02a0a9faff77916434164",
+          "version": "18.0.2.5.2",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "purchase_stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "f74b2cf59dad7d7e86ff540792a750840536c9aa56a6610e04eca69430f3b03b"
+        },
+        "19.0": {
+          "commit": "b69992cc5bb7e3a8174a4b86276f3b510dbc3eb8",
+          "version": "19.0.1.0.4",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "purchase_stock"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "f197448f8fa8a2a51865f57e2423ee62b0f85229ff8629e278767efd7089e3a3"
+        }
+      }
+    },
+    {
+      "addon": "openupgrade_framework",
+      "repository": "OCA/OpenUpgrade",
+      "path": "openupgrade_framework",
+      "terms": [
+        "openupgrade",
+        "migracion de base",
+        "migracion mayor",
+        "migrar odoo",
+        "major upgrade",
+        "database migration"
+      ],
+      "purpose": "Framework para migraciones mayores de base de datos.",
+      "fit_check": "Verificar cobertura por par origen/destino y cada módulo. Ensayar sobre copia y reconciliar resultados.",
+      "series": {
+        "15.0": {
+          "commit": "913e7d32c7dafb1ec7131e74929053af7f7a23a6",
+          "version": "15.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "2817326bad43ff14461dfeb4e52ef6f3bfea83ec64d0d81cf73db251e15fdff5"
+        },
+        "16.0": {
+          "commit": "5537ac6e6db4261744960860b7b9c68db200a51a",
+          "version": "16.0.1.0.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "a3e16d184b97a951afe10e7287c34bdef0812bb7f93b1003eb53ddb0a68d565e"
+        },
+        "17.0": {
+          "commit": "648a8d35620bcb7ebd306f77dee480de23c1330f",
+          "version": "17.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "bddcfd1673dc924ab5ff9317b1e6b11d146eb4ce7ee75a34e8440ef1373e84f2"
+        },
+        "18.0": {
+          "commit": "40e6d21858c6639540884807a832fa3fa650a4df",
+          "version": "18.0.1.0.3",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "914b4a1502f50191efc383f989dbfc2091dee07b4b25f9106e31992a0a22a09b"
+        },
+        "19.0": {
+          "commit": "e8918049d11d8e3c620be48d39f98923d9e94b70",
+          "version": "19.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "91249a14b4c2f20b3dff65a630919394f122de79de08e15f10f6c1ce48b14621"
+        }
+      }
+    },
+    {
+      "addon": "openupgrade_scripts",
+      "repository": "OCA/OpenUpgrade",
+      "path": "openupgrade_scripts",
+      "terms": [
+        "openupgrade",
+        "scripts de migracion",
+        "migration scripts",
+        "migracion mayor",
+        "migrar odoo"
+      ],
+      "purpose": "Scripts de OpenUpgrade para módulos de Odoo.",
+      "fit_check": "Verificar cobertura módulo por módulo, incluyendo addons propios y de terceros.",
+      "series": {
+        "15.0": {
+          "commit": "913e7d32c7dafb1ec7131e74929053af7f7a23a6",
+          "version": "15.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "060d6876d108e344e9dd65aa46ffcc324b8446096cf3514e473ad40337b3b318"
+        },
+        "16.0": {
+          "commit": "5537ac6e6db4261744960860b7b9c68db200a51a",
+          "version": "16.0.1.0.5",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "ae1586b141401599fab5d9479ff0fc1a36ddf81493bf899c30a0a79699f22571"
+        },
+        "17.0": {
+          "commit": "648a8d35620bcb7ebd306f77dee480de23c1330f",
+          "version": "17.0.1.0.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "ed8c76bf02a5daf1079d46c3bae4e9ac72e0da842b290324a5611fc859de0344"
+        },
+        "18.0": {
+          "commit": "40e6d21858c6639540884807a832fa3fa650a4df",
+          "version": "18.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "7d95738eea5895c99fad342d881bbbc25680a8ee095909dc3407503c49e96826"
+        },
+        "19.0": {
+          "commit": "e8918049d11d8e3c620be48d39f98923d9e94b70",
+          "version": "19.0.1.0.1",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "base"
+          ],
+          "external_dependencies": {
+            "python": [
+              "openupgradelib"
+            ]
+          },
+          "manifest_sha256": "69d5f1e7be99dfaa68982bd7b2963c5bc183b2cc329952ed1d29a5131fb070f0"
+        }
+      }
+    },
+    {
+      "addon": "web_responsive",
+      "repository": "OCA/web",
+      "path": "web_responsive",
+      "terms": [
+        "web_responsive",
+        "responsive odoo",
+        "odoo en movil",
+        "mobile backend"
+      ],
+      "purpose": "Complementos de navegación adaptable del cliente Odoo.",
+      "fit_check": "Comprobar impacto sobre todo el cliente, edición, pantallas estrechas y otros addons web.",
+      "series": {
+        "20.0": {
+          "commit": "b756c8b7518e753ac88f41bac94c656836751c7b",
+          "version": "20.0.1.0.1",
+          "installable": true,
+          "license": "LGPL-3",
+          "depends": [
+            "web",
+            "web_tour",
+            "mail"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "94ec77e5540d8dea2c80b82f640b58dbb277558e8b966fcf1f0731af839c6634"
+        }
+      }
+    },
+    {
+      "addon": "web_m2x_options",
+      "repository": "OCA/web",
+      "path": "web_m2x_options",
+      "terms": [
+        "web_m2x_options",
+        "opciones relacionales",
+        "many2one options"
+      ],
+      "purpose": "Configuración de opciones de widgets relacionales.",
+      "fit_check": "Probar si bastan las opciones nativas; estas opciones no sustituyen permisos de creación.",
+      "series": {
+        "20.0": {
+          "commit": "b756c8b7518e753ac88f41bac94c656836751c7b",
+          "version": "20.0.1.0.0",
+          "installable": true,
+          "license": "AGPL-3",
+          "depends": [
+            "html_editor"
+          ],
+          "external_dependencies": {},
+          "manifest_sha256": "eb3660f84ad7f6c6166be5b1e2fafe15e8dbc00bad02d2ad2e0e00fad320b029"
+        }
+      }
+    }
+  ]
+}

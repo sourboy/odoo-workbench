@@ -1,0 +1,36 @@
+Dual License Notice (AGPL-3.0-only OR Commercial)
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Commercial
+
+Copyright (c) 2026 Victor Alfonso Moran Gil <sourboy7@gmail.com>
+All rights reserved except as expressly granted below.
+
+This software and its accompanying documentation and skill catalog
+("Odoo Dev Toolkit / Odoo Workbench") are dual-licensed:
+
+1. Open-Source License — GNU Affero General Public License v3.0 only (AGPL-3.0-only)
+   You may use, study, modify, and redistribute this work under the terms of
+   version 3 of the GNU Affero General Public License as published by the Free
+   Software Foundation (version 3 only; no later versions).
+
+   Under AGPL-3.0-only, any distribution of modified or unmodified copies, as
+   well as offering the software or derivative works to users over a computer
+   network (including SaaS, hosted IDE integrations, or cloud platforms),
+   requires making the Complete Corresponding Source Code available under
+   AGPL-3.0-only.
+
+   The canonical text of the GNU Affero General Public License v3.0 is
+   published at: https://www.gnu.org/licenses/agpl-3.0.txt
+
+2. Commercial Proprietary License (LicenseRef-Commercial)
+   Organizations or individuals wishing to embed, redistribute, white-label, or
+   operate this software within closed-source products, proprietary developer
+   platforms, or commercial SaaS offerings without AGPL-3.0-only copyleft
+   source-disclosure obligations must obtain a separate written Commercial
+   License from the copyright holder.
+
+   See COMMERCIAL-LICENSE.md or contact:
+   Victor Alfonso Moran Gil <sourboy7@gmail.com>
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.

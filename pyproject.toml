@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "odoo-dev-toolkit"
+version = "1.2.0"
+description = "Odoo development toolkit for Python, CLI, AI agents and optional MCP clients"
+readme = "README.md"
+authors = [
+    { name = "Victor Alfonso Moran Gil", email = "sourboy7@gmail.com" },
+]
+license = { text = "AGPL-3.0-only OR LicenseRef-Commercial" }
+requires-python = ">=3.10"
+keywords = ["odoo", "mcp", "oca", "ai", "skills", "knowledge-base"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+
+dependencies = [
+    "defusedxml>=0.7.1,<1",
+    "rich>=13.9,<16",
+    "toon-format>=1.2,<2",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp[cli]>=1.0.0,<2.0.0"]
+lab = ["docker>=7.1,<8"]
+dev = [
+    "build",
+    "twine",
+]
+
+[dependency-groups]
+bundle = ["pyinstaller>=6.18,<7"]
+ci = ["bandit>=1.9.4,<2", "hatchling"]
+
+# ── CLI command installed into PATH ───────────────────────────────────────────
+[project.scripts]
+odoo-dev = "odoo_dev.cli:main"
+odoo-dev-toolkit = "odoo_dev.cli:main"
+odoo-skills-mcp = "odoo_skills_mcp.server:main"
+
+# ── Build: src layout + bundle skills/ into the installed package ─────────────
+[tool.hatch.build]
+dev-mode-dirs = ["src"]
+exclude = [
+    "**/graphify-out/**", "**/odoo-review-*.html", "**/odoo-graph-*.json",
+    "**/.odoo-dev-local/**", "**/project-notes/**", "**/casos-odoo/**",
+    "**/case-*.json", "**/learning-sources.json", "**/.obsidian/**", "**/.env", "**/.env.*", "**/.secrets/**",
+    "**/*.pem", "**/*.key", "**/*.p12", "**/*.pfx", "**/*.log",
+    "**/*.dump", "**/*.backup", "**/*.sql.gz", "**/odoo.conf",
+    "**/__pycache__/**", "**/*.pyc",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/odoo_dev", "src/odoo_skills_mcp", "skills"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/manual-de-uso.md" = "odoo_dev/manual-de-uso.md"
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+"skills" = "odoo_dev/skills"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/",
+    "skills/",
+    "server.py",
+    "README.md",
+    "LICENSE",
+    "COMMERCIAL-LICENSE.md",
+    "pyproject.toml",
+    "docs/",
+    "tests/",
+    "Makefile",
+    "scripts/",
+    "uv.lock",
+]

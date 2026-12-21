@@ -1,0 +1,36 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "50fd4bdfc9ac155415fb1de85b6b1240369f9e0bbf6c890f04df7a4b1e9b4463",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/postgresql.md": {
+      "sha256": "bfbe48ad2ce83efd7b613b73517f2f251713bcb2beb785915856f4baccbb6674",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/query-counting.md": {
+      "sha256": "4d1e56078d58accd043d59acbbf7a687470100187ae5c4a6265f65a17e22a400",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/server-flags.md": {
+      "sha256": "428cdfd5668908a6687a958d7e52428c290b0a2ac5de746979703225c9ee9145",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/tools.md": {
+      "sha256": "3f5ac2997a0031b19f1191a78430f213752f7af1174a7103542f3972e5fe262d",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/workflow.md": {
+      "sha256": "744eb983a3f95c6e75c0dce09ca1dde07c8fa7ad5f26b8cf4b77f4c9218032e9",
+      "level": "guidance-reviewed",
+      "sources": []
+    }
+  }
+}

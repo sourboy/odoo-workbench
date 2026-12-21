@@ -1,0 +1,25 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "193c3f756504f236121606b8072b22686b8c409acbcce0aafde05ca65e102e9f",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/16.0/addons/web/static/lib/owl/owl.js",
+        "https://github.com/odoo/odoo/blob/17.0/addons/web/static/lib/owl/owl.js",
+        "https://github.com/odoo/odoo/blob/18.0/addons/web/static/lib/owl/owl.js",
+        "https://github.com/odoo/odoo/blob/19.0/addons/web/static/lib/owl/owl.js"
+      ],
+      "note": "Enlaza la referencia Owl 3; las series 16-19 siguen con Owl 2."
+    },
+    "references/owl-3-signals.md": {
+      "sha256": "2c65a4289a4edc9d2730bbe020f381830207ae65001890c4f63f83e29d7e93b2",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/odoo/owl"
+      ],
+      "note": "Guía de señales de Owl 3 contrastada con la documentación pública; no verificada en una serie de Odoo."
+    }
+  }
+}

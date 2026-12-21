@@ -1,0 +1,58 @@
+{
+  "reviewed_on": "2026-12-19",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "76c67bd6496f56edc606f25e83766c79c6d0d6b6d262c7eebc56330890f20177",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Principios de diseño propios; detalles técnicos en referencias revisadas."
+    },
+    "references/principios-diseno.md": {
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/17.0/addons/web_editor/static/src/scss/web_editor.variables.scss",
+        "https://github.com/odoo/odoo/blob/18.0/addons/web_editor/static/src/scss/web_editor.variables.scss",
+        "https://github.com/odoo/odoo/blob/19.0/addons/html_editor/static/src/scss/html_editor.variables.scss",
+        "https://github.com/odoo/odoo/blob/17.0/addons/web/static/lib/bootstrap/scss/_variables.scss",
+        "https://github.com/odoo/odoo/blob/19.0/addons/web/static/lib/bootstrap/scss/_variables.scss"
+      ],
+      "note": "Diseño propio de odoo-dev. Presets o_cc1..5 y versión de Bootstrap (5.1.3 en 17, 5.3.3 en 18-19) contrastados en las tres series.",
+      "sha256": "aee4e6f186f30a2f573beab2422e8b7cb69aeb69e4dbafbd7ba205afefe29769"
+    },
+    "references/tema-website.md": {
+      "sha256": "d66a50c07fe40f8eb02fb5a77c70d10c838c21f87e4b05542c180ba56ebb73ff",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/17.0/addons/website/static/src/scss/primary_variables.scss",
+        "https://github.com/odoo/odoo/blob/18.0/addons/website/static/src/scss/primary_variables.scss",
+        "https://github.com/odoo/odoo/blob/19.0/addons/website/static/src/scss/primary_variables.scss",
+        "https://github.com/odoo/odoo/blob/19.0/addons/website/static/src/scss/secondary_variables.scss",
+        "https://github.com/odoo/odoo/blob/19.0/addons/website/static/src/scss/bootstrap_overridden.scss",
+        "https://github.com/odoo/odoo/blob/19.0/addons/web/static/src/scss/primary_variables.scss",
+        "https://github.com/odoo/odoo/blob/17.0/addons/web/views/webclient_templates.xml",
+        "https://github.com/odoo/design-themes/blob/17.0/theme_test_custo/static/src/scss/primary_variables.scss",
+        "https://github.com/odoo/design-themes/blob/19.0/theme_test_custo/data/ir_asset.xml",
+        "https://github.com/odoo/odoo/blob/19.0/addons/html_editor/static/src/scss/html_editor.variables.scss",
+        "https://github.com/odoo/odoo/blob/17.0/addons/web_editor/static/src/scss/web_editor.variables.scss"
+      ],
+      "note": "Claves y valores del preset comprobados en 17, 18 y 19; orden de mezcla con valores de usuario en secondary_variables; override 'before' de web_enterprise revisado en fuente local 19 (no pública). SCSS no compilado en una base: runtime_validation not-run. Renderizado el 2026-12-19 en Odoo 19 (19.0+e, base de prueba): SCSS compila, --o-color-1 #0067CE, enlace #0058AF por auto-contrast, foco 2px verificado con Tab. 17 y 18 sin renderizar."
+    },
+    "references/distribuciones.md": {
+      "sha256": "defa7c73b8989dc75ecbc8b2240ba980598a1f910d96e0ce6477f772165ef7d3",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/tree/17.0/addons/website/views/snippets",
+        "https://github.com/odoo/odoo/tree/18.0/addons/website/views/snippets",
+        "https://github.com/odoo/odoo/tree/19.0/addons/website/views/snippets"
+      ],
+      "note": "Disponibilidad de snippets por id de plantilla en website/views/snippets de cada serie. Reglas de gutter y tablas comprobadas a 390 px en Odoo 19 ($grid-gutter-width 30px en website/bootstrap_overridden.scss)."
+    },
+    "references/auditoria-web.md": {
+      "sha256": "5b36c2c2f4892a64b625cca1a86b2f36dafd9efb9aba67a70ed9db92ac0ecd3e",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Lista de revisión y alcance del auditor estático incluido. Simulación de auto-contrast contrastada con --o-cc1-link renderizado en Odoo 19."
+    }
+  }
+}

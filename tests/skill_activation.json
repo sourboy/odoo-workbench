@@ -1,0 +1,19 @@
+[
+  {"query":"Necesito un addon en Odoo 19 para imprimir un resumen de entregas. ¿Hay algo en OCA?", "should_trigger":true},
+  {"query":"Se rompió el informe al renombrar un campo de res.partner en Odoo 18. Localiza qué otros módulos lo usan.", "should_trigger":true},
+  {"query":"En Odoo 17 quiero mostrar el importe y el vencimiento con widgets nativos. ¿Qué vista heredo?", "should_trigger":true},
+  {"query":"Mi plantilla QWeb para facturas de Odoo agota la memoria con dos millones de apuntes.", "should_trigger":true},
+  {"query":"Quiero migrar esta extensión de account.move de la 17 a la 19 y comprobar los métodos nativos.", "should_trigger":true},
+  {"query":"Check the company rules of this custom Odoo module before release.", "should_trigger":true},
+  {"query":"Los saldos de ClickHouse no coinciden con el libro mayor de Odoo. Diseña una prueba de regresión.", "should_trigger":true},
+  {"query":"En Odoo, el usuario de ventas recibe AccessError al imprimir, el administrador no. Depúralo.", "should_trigger":true},
+  {"query":"Evalúa si mi cambio de campo computado en un addon Odoo disparará una recomputación masiva.", "should_trigger":true},
+  {"query":"¿Cómo organizo varios repositorios para desarrollar módulos de Odoo?", "should_trigger":true},
+  {"query":"Diseña la página de inicio del sitio web Odoo 18 de mi empresa con estilo empresarial y audita su accesibilidad.", "should_trigger":true},
+  {"query":"Optimiza un join de ClickHouse para telemetría de sensores en un servicio Go.", "should_trigger":false},
+  {"query":"Crea un docker-compose local para mi aplicación Django.", "should_trigger":false},
+  {"query":"Traduce al inglés esta frase sobre ventas de Odoo, sin analizar software.", "should_trigger":false},
+  {"query":"¿Cómo ordeno una lista de enteros en Python?", "should_trigger":false},
+  {"query":"Compara los atajos de menú de estas dos aplicaciones de escritorio.", "should_trigger":false},
+  {"query":"Redacta un correo para invitar a un curso de Odoo. No necesito trabajo técnico.", "should_trigger":false}
+]

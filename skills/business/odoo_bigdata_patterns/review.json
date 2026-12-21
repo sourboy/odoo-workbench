@@ -1,0 +1,53 @@
+{
+  "reviewed_on": "2026-12-16",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "d468a11f19d74e9455c8fabc7e1345c277a62344d01c351895887018c2c33dbe",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/19.0/developer/reference/backend/performance.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html"
+      ],
+      "note": "Integración de documentación histórica de infraestructura con alcance PostgreSQL 17, Odoo 18 y validación por entorno. P1. Orientación a partir de historial anonimizado de 18 y pruebas aisladas. El alcance probado se indica por caso. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/anti-patterns.md": {
+      "sha256": "6a71168ec576b3c8491321553781e72d3333045f4869ffd744ce7af9dec89b8d",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/batch-processing.md": {
+      "sha256": "aea2bb2cd60fef5f737fb1694f56c957a8f5d892c2625ae30c29afa146db52e0",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/decision-matrix.md": {
+      "sha256": "0b8329d736113f015e5dfdf2bfc698dccca93b3433ed2b973a1ed44f522e5b5f",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/escalation-path.md": {
+      "sha256": "ba1eec19898a031d1907e5f0ac0abd4ab7d335c0a654007d10a72bba1805eba6",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/raw-sql.md": {
+      "sha256": "30dd2013b8668fce7ba78e971ab2aa532a8d4a801e612a89b9aa91c54da39744",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/store-true-trap.md": {
+      "sha256": "0ddb69e790d89e1387e64b45fa50f0b4bd874fe3e9329af1a28696fb9b22b0da",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/casos-volumen.md": {
+      "sha256": "af71abffdccd0241e8d1fd3df44c709ef9a57ca351d4412b7b51b01670f3bc8f",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "P1. Orientación a partir de historial anonimizado de 18 y pruebas aisladas. El alcance probado se indica por caso.",
+      "reviewed_on": "2026-12-17"
+    }
+  }
+}

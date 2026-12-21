@@ -1,0 +1,95 @@
+{
+  "reviewed_on": "2026-12-15",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "d9815a45562d86c6b5f37950ffc7625f9c2062c6378b8b2c1d93f878fc4a7bb0",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Revisión de privacidad. Solo pautas generales y ejemplos ilustrativos, sin referencias a instalaciones privadas.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/postgresql-profiles.md": {
+      "sha256": "f2b3c64c90456465465f1a4be1c2b0606e95a0f2f11d849041dc636ad9479162",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html",
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html",
+        "https://docs.docker.com/reference/compose-file/services/#mem_limit"
+      ],
+      "note": "Revisión de privacidad. Solo pautas generales y ejemplos ilustrativos, sin referencias a instalaciones privadas.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/postgresql-odoo-sizing.md": {
+      "sha256": "828511f2a9238dd683ae8fb6f8f4d20fe62bac7355b36a0368b2800d867fe5ad",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/18.0/odoo/sql_db.py",
+        "https://www.odoo.com/documentation/18.0/administration/on_premise/deploy.html",
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html",
+        "https://www.postgresql.org/docs/17/runtime-config-replication.html"
+      ],
+      "note": "Revisión de privacidad. Solo pautas generales y ejemplos ilustrativos, sin referencias a instalaciones privadas.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/postgresql-verification.md": {
+      "sha256": "38998cee22f9fc9aeba2b1c48b4b8014f88d20bed7f38ad12c32e65f84497741",
+      "level": "source-reviewed",
+      "sources": [
+        "https://www.postgresql.org/docs/17/view-pg-settings.html",
+        "https://www.postgresql.org/docs/17/monitoring-stats.html",
+        "https://www.postgresql.org/docs/17/pgstatstatements.html",
+        "https://docs.docker.com/engine/containers/resource_constraints/"
+      ],
+      "note": "Integración de documentación histórica de infraestructura con alcance PostgreSQL 17, Odoo 18 y validación por entorno."
+    },
+    "references/sizing-calculator.md": {
+      "sha256": "659d03f1b58cd2e65d2b538a5a17739ffa8f2acef0fe89cb461c0d474531b05a",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://pgtune.leopard.in.ua/about",
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html",
+        "https://www.postgresql.org/docs/17/runtime-config-query.html",
+        "https://www.odoo.com/documentation/18.0/administration/on_premise/deploy.html",
+        "https://docs.docker.com/engine/containers/resource_constraints/",
+        "https://docs.docker.com/reference/compose-file/services/#shm_size"
+      ],
+      "note": "Revisión de privacidad. Solo pautas generales y ejemplos ilustrativos, sin referencias a instalaciones privadas.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/docker-deployment.md": {
+      "sha256": "ad09d73b9f1d8776c43c97f726991d28832820b5a62998c4c21dbadb94227191",
+      "level": "source-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/master/administration/odoo_sh/getting_started/branches.html",
+        "https://docs.docker.com/compose/how-tos/production/",
+        "https://coolify.io/docs/services/configuration/docker-compose",
+        "https://github.com/Tecnativa/doodba-copier-template",
+        "https://github.com/odoo/docker/blob/master/19.0/entrypoint.sh",
+        "https://www.odoo.com/documentation/18.0/administration/on_premise/deploy.html",
+        "https://docs.docker.com/compose/how-tos/startup-order/",
+        "https://docs.docker.com/compose/how-tos/use-secrets/",
+        "https://docs.docker.com/reference/compose-file/configs/",
+        "https://hub.docker.com/_/postgres",
+        "https://www.postgresql.org/docs/17/app-psql.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/addons/testing.html"
+      ],
+      "note": "Receta de desarrollo para Docker Compose, Odoo 19 y PostgreSQL 17. Usuarios y secretos separados. El arranque y la prueba del addon no validan un despliegue de producción. CLI odoo-dev independiente del transporte MCP."
+    },
+    "references/deployment-security.md": {
+      "sha256": "95fa118aa8682c7cf77d2b6a4590b1f163455ef7899d78f9a7d1696b9a4e9062",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://docs.docker.com/engine/security/",
+        "https://docs.docker.com/engine/security/protect-access/",
+        "https://docs.docker.com/engine/network/packet-filtering-firewalls/",
+        "https://docs.docker.com/engine/security/seccomp/",
+        "https://docs.docker.com/engine/security/rootless/",
+        "https://docs.docker.com/compose/how-tos/use-secrets/",
+        "https://ubuntu.com/server/docs/how-to/security/openssh-server/",
+        "https://www.odoo.com/documentation/18.0/administration/on_premise/deploy.html"
+      ],
+      "note": "Separación de controles de host, aplicación, montajes y CI."
+    }
+  }
+}

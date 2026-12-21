@@ -1,0 +1,19 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "2a6cd27473805bc872e2ff511e6b09d66c441f1cb6c35fc24c959f5ef65c8f91",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/models/ir_actions_report.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/addons/base/models/ir_actions_report.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/addons/base/models/ir_actions_report.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/addons/base/models/ir_actions_report.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_actions_report.py"
+      ],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

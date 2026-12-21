@@ -1,0 +1,13 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "871a65332f204ee2609445ee5104631fabdcca62dbca67ffb572860ab16969ef",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Revisión de privacidad. Solo pautas generales y ejemplos ilustrativos, sin referencias a instalaciones privadas.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

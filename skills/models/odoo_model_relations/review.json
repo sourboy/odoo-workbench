@@ -1,0 +1,17 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "a7a4eefa239d754ca6e96168a809e711d454ae6b17f9ca1ac301e94ab24a7829",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields.py"
+      ]
+    }
+  }
+}

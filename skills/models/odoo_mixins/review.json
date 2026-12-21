@@ -1,0 +1,52 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "b0bf24f5278d4711190d5c63edac45b261b28ebacae22e2cd7c634aca822dc39",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/activity-mixin.md": {
+      "sha256": "7c1a2f1f6c9a31304865b37dbdf0ab70d5a4de70e6fe358dcd8e8109f1116c4d",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/addons/mail/models/mail_activity_mixin.py",
+        "https://github.com/odoo/odoo/blob/16.0/addons/mail/models/mail_activity_mixin.py",
+        "https://github.com/odoo/odoo/blob/17.0/addons/mail/models/mail_activity_mixin.py",
+        "https://github.com/odoo/odoo/blob/18.0/addons/mail/models/mail_activity_mixin.py",
+        "https://github.com/odoo/odoo/blob/19.0/addons/mail/models/mail_activity_mixin.py"
+      ]
+    },
+    "references/anti-patterns.md": {
+      "sha256": "01eb2e685e59a5657a44f5fe0e691a03782a831d52398244c68c201b2a8d4043",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/custom-mixins.md": {
+      "sha256": "7286336dcffc87bdee76298b88fa675994d897d63235319bc85bf43248882843",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/image-mixin.md": {
+      "sha256": "40e5efc4f16c52f9e67c3ba578fc50c2bf77dff5b3a3399f375a69f88699cb6d",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/mail-thread.md": {
+      "sha256": "e7a4baf4ad84e6a6e12bb530a000a0391112d32c03cc8b777fe30f9b76d649e8",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/other-mixins.md": {
+      "sha256": "68779a4191493c44a6c572198c1854adbb360c4bb9dcbba8592d418b95906b28",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/portal-mixin.md": {
+      "sha256": "449c2d12eaad79e46917f9b19b61a4fbd29be99d444d0057c6956d7d02a83292",
+      "level": "guidance-reviewed",
+      "sources": []
+    }
+  }
+}

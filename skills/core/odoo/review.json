@@ -1,0 +1,13 @@
+{
+  "reviewed_on": "2026-12-15",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "21e6698941dc6402322242b1deaea5fb4e734479bbedf6785f9bb3ef9fff6384",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Ruta de entrega condicionada a auditoría de seguridad en CI/CD. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

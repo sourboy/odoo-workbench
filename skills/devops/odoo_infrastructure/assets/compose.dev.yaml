@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_admin
+    secrets: [pg_admin, odoo_db]
+    security_opt: ["no-new-privileges:true"]
+    configs:
+      - source: init_roles
+        target: /docker-entrypoint-initdb.d/10-odoo.sql
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "odoo", "-d", "odoo_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  odoo:
+    image: odoo:19.0
+    user: odoo
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev
+    secrets: [odoo_db]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD_FILE: /run/secrets/odoo_db
+    command: ["odoo", "-d", "odoo_dev", "--db-filter=^odoo_dev$$", "--no-database-list"]
+    ports:
+      - "127.0.0.1:${ODOO_DEV_PORT:-8069}:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons:ro
+
+volumes:
+  postgres-data:
+  odoo-data:
+
+secrets:
+  pg_admin:
+    file: ./.secrets/pg_admin
+  odoo_db:
+    file: ./.secrets/odoo_db
+
+configs:
+  init_roles:
+    content: |
+      \set app_password `cat /run/secrets/odoo_db`
+      CREATE ROLE odoo LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+      CREATE DATABASE odoo_dev OWNER odoo;
+      CREATE DATABASE odoo_test OWNER odoo;

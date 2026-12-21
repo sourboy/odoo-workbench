@@ -1,0 +1,2220 @@
+{
+  "reviewed_on": "2026-12-16",
+  "series": {
+    "15": {
+      "ref": "3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187",
+      "origin": "upstream",
+      "widgets": {
+        "badge": {
+          "types": [
+            "selection",
+            "many2one",
+            "char"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry_owl.js",
+          "line": 24
+        },
+        "selection_badge": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 80
+        },
+        "remaining_days": {
+          "types": [
+            "date",
+            "datetime"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 31
+        },
+        "phone": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 41
+        },
+        "email": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 40
+        },
+        "boolean_toggle": {
+          "types": [
+            "boolean"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 62
+        },
+        "statusbar": {
+          "types": [
+            "selection",
+            "many2one"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 96
+        },
+        "priority": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 54
+        },
+        "progressbar": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 68
+        },
+        "image": {
+          "types": [
+            "binary"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 46
+        },
+        "statinfo": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 63
+        },
+        "float_time": {
+          "types": [
+            "float"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 65
+        },
+        "percentage": {
+          "types": [
+            "float"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 53
+        },
+        "monetary": {
+          "types": [
+            "float",
+            "monetary"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 52
+        },
+        "url": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 42
+        },
+        "handle": {
+          "types": [
+            "integer"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 39
+        },
+        "radio": {
+          "types": [
+            "selection",
+            "many2one"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 79
+        },
+        "many2many_tags": {
+          "types": [
+            "many2many"
+          ],
+          "path": "addons/web/static/src/legacy/js/fields/field_registry.js",
+          "line": 88
+        }
+      },
+      "views": {
+        "stock": "addons/stock/views/stock_move_line_views.xml",
+        "account": "addons/account/views/account_move_views.xml",
+        "crm": "addons/crm/views/crm_lead_views.xml",
+        "project": "addons/project/views/project_views.xml",
+        "sale": "addons/sale/views/sale_views.xml",
+        "base": "odoo/addons/base/views/res_partner_views.xml",
+        "wizard": "addons/sale/wizard/sale_make_invoice_advance_views.xml"
+      },
+      "files": {
+        "addons/stock/views/stock_move_line_views.xml": "62b86b11bad281a5f989994d7715b66b385cba571614664c887a97a2b1bc2527",
+        "addons/account/views/account_move_views.xml": "50579e201ad0a26e04c511172ab4197e0cc77b8a31c2899620677c7fde744cb0",
+        "addons/crm/views/crm_lead_views.xml": "2c5b29027c331707812b22be309ef7ee5668baf05d7e576633e4007d67b718d9",
+        "addons/project/views/project_views.xml": "51565fac127e56e53b6762437e66560878abb2c85f7d63c61fb31bacaa812dc4",
+        "addons/sale/views/sale_views.xml": "e24e0b9b25c056deb66f1df5d7c7cba85c93ea5231f1fa4ff623d60cb356379f",
+        "odoo/addons/base/views/res_partner_views.xml": "97944eef9a33c1e395879b7cc079f0059b53111411d844dfce97072c003fef91",
+        "addons/web/static/src/legacy/js/fields/basic_fields.js": "ce7e449f3e1195fffc9cab5f3055ad005c11afc24453a30350a5c8ffd5a8d68d",
+        "addons/web/static/src/legacy/js/fields/basic_fields_owl.js": "2b28ef56cc5f9ebc08c3fc8ef806c51d1916ef1bd9e24bbdac116cc78962942b",
+        "addons/web/static/src/legacy/js/fields/relational_fields.js": "f6fcdd15fcd73e3c8a7da0f98bb589cdd038e8d91f91b09c303016bbb1431fb5",
+        "addons/web/static/src/legacy/js/fields/field_registry_owl.js": "0813b2fa1958a2463f17cd4a00be527820a16064102391de6932e8306cdb30c2",
+        "addons/web/static/src/legacy/js/fields/field_registry.js": "15a3cbfee9a09d1eb425eef437f4f724e6e6674018e6cf85b09ab9ebfbd2c2fe",
+        "addons/sale/wizard/sale_make_invoice_advance_views.xml": "2c6f76d20b0a5e65d704d43d9e42dd3249ea3649a1de82663077064ba7441d13"
+      },
+      "examples": {
+        "stock": {
+          "list": {
+            "xmlid": "stock.view_move_line_tree_detailed",
+            "model": "stock.move.line"
+          },
+          "form": {
+            "xmlid": "stock.view_move_line_form",
+            "model": "stock.move.line"
+          },
+          "search": {
+            "xmlid": "stock.stock_move_line_view_search",
+            "model": "stock.move.line"
+          },
+          "kanban": {
+            "xmlid": "stock.view_stock_move_line_kanban",
+            "model": "stock.move.line"
+          }
+        },
+        "account": {
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_invoice_tree",
+            "model": "account.move"
+          },
+          "kanban": {
+            "xmlid": "account.view_account_move_kanban",
+            "model": "account.move"
+          },
+          "form": {
+            "xmlid": "account.view_move_form",
+            "model": "account.move"
+          },
+          "search": {
+            "xmlid": "account.view_account_invoice_filter",
+            "model": "account.move"
+          }
+        },
+        "crm": {
+          "form": {
+            "xmlid": "crm.crm_lead_view_form",
+            "model": "crm.lead"
+          },
+          "list": {
+            "xmlid": "crm.crm_case_tree_view_oppor",
+            "model": "crm.lead"
+          },
+          "kanban": {
+            "xmlid": "crm.view_crm_lead_kanban",
+            "model": "crm.lead"
+          },
+          "calendar": {
+            "xmlid": "crm.crm_case_calendar_view_leads",
+            "model": "crm.lead"
+          },
+          "search": {
+            "xmlid": "crm.view_crm_case_opportunities_filter",
+            "model": "crm.lead"
+          },
+          "graph": {
+            "xmlid": "crm.crm_lead_view_graph",
+            "model": "crm.lead"
+          },
+          "pivot": {
+            "xmlid": "crm.crm_lead_view_pivot",
+            "model": "crm.lead"
+          }
+        },
+        "project": {
+          "search": {
+            "xmlid": "project.view_task_search_form",
+            "model": "project.task"
+          },
+          "form": {
+            "xmlid": "project.view_task_form2",
+            "model": "project.task"
+          },
+          "kanban": {
+            "xmlid": "project.view_task_kanban",
+            "model": "project.task"
+          },
+          "list": {
+            "xmlid": "project.view_task_tree2",
+            "model": "project.task"
+          },
+          "calendar": {
+            "xmlid": "project.view_task_calendar",
+            "model": "project.task"
+          },
+          "pivot": {
+            "xmlid": "project.view_project_task_pivot",
+            "model": "project.task"
+          },
+          "graph": {
+            "xmlid": "project.view_project_task_graph",
+            "model": "project.task"
+          }
+        },
+        "sale": {
+          "calendar": {
+            "xmlid": "sale.view_sale_order_calendar",
+            "model": "sale.order"
+          },
+          "graph": {
+            "xmlid": "sale.view_sale_order_graph",
+            "model": "sale.order"
+          },
+          "pivot": {
+            "xmlid": "sale.view_sale_order_pivot",
+            "model": "sale.order"
+          },
+          "kanban": {
+            "xmlid": "sale.view_sale_order_kanban",
+            "model": "sale.order"
+          },
+          "list": {
+            "xmlid": "sale.view_order_tree",
+            "model": "sale.order"
+          },
+          "form": {
+            "xmlid": "sale.view_order_form",
+            "model": "sale.order"
+          },
+          "search": {
+            "xmlid": "sale.view_sales_order_filter",
+            "model": "sale.order"
+          }
+        },
+        "base": {
+          "list": {
+            "xmlid": "base.view_partner_tree",
+            "model": "res.partner"
+          },
+          "form": {
+            "xmlid": "base.view_partner_form",
+            "model": "res.partner"
+          },
+          "search": {
+            "xmlid": "base.view_res_partner_filter",
+            "model": "res.partner"
+          },
+          "kanban": {
+            "xmlid": "base.res_partner_kanban_view",
+            "model": "res.partner"
+          }
+        },
+        "wizard": {
+          "form": {
+            "xmlid": "sale.view_sale_advance_payment_inv",
+            "model": "sale.advance.payment.inv"
+          }
+        },
+        "journal_items": {
+          "form": {
+            "xmlid": "account.view_move_line_form",
+            "model": "account.move.line"
+          },
+          "kanban": {
+            "xmlid": "account.account_move_line_view_kanban",
+            "model": "account.move.line"
+          },
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_move_line_tree",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "search": {
+            "xmlid": "account.view_account_move_line_filter",
+            "model": "account.move.line"
+          }
+        }
+      }
+    },
+    "16": {
+      "ref": "4573ababae59e0cc5ad7780af488b0223ea7288f",
+      "origin": "upstream",
+      "widgets": {
+        "badge": {
+          "types": [
+            "selection",
+            "many2one",
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/badge/badge_field.js",
+          "line": 36
+        },
+        "selection_badge": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+          "line": 79
+        },
+        "remaining_days": {
+          "types": [
+            "date",
+            "datetime"
+          ],
+          "path": "addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+          "line": 70
+        },
+        "phone": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/phone/phone_field.js",
+          "line": 37
+        },
+        "email": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/email/email_field.js",
+          "line": 33
+        },
+        "boolean_toggle": {
+          "types": [
+            "boolean"
+          ],
+          "path": "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js",
+          "line": 29
+        },
+        "statusbar": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/statusbar/statusbar_field.js",
+          "line": 196
+        },
+        "priority": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/priority/priority_field.js",
+          "line": 85
+        },
+        "progressbar": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js",
+          "line": 161
+        },
+        "image": {
+          "types": [
+            "binary"
+          ],
+          "path": "addons/web/static/src/views/fields/image/image_field.js",
+          "line": 172
+        },
+        "statinfo": {
+          "types": [
+            "float",
+            "integer",
+            "monetary"
+          ],
+          "path": "addons/web/static/src/views/fields/stat_info/stat_info_field.js",
+          "line": 51
+        },
+        "float_time": {
+          "types": [
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/float_time/float_time_field.js",
+          "line": 49
+        },
+        "percentage": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/percentage/percentage_field.js",
+          "line": 59
+        },
+        "monetary": {
+          "types": [
+            "monetary",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/monetary/monetary_field.js",
+          "line": 92
+        },
+        "url": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/url/url_field.js",
+          "line": 47
+        },
+        "handle": {
+          "types": [
+            "integer"
+          ],
+          "path": "addons/web/static/src/views/fields/handle/handle_field.js",
+          "line": 19
+        },
+        "radio": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/radio/radio_field.js",
+          "line": 81
+        },
+        "many2many_tags": {
+          "types": [
+            "many2many"
+          ],
+          "path": "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js",
+          "line": 273
+        }
+      },
+      "views": {
+        "stock": "addons/stock/views/stock_move_line_views.xml",
+        "account": "addons/account/views/account_move_views.xml",
+        "crm": "addons/crm/views/crm_lead_views.xml",
+        "project": "addons/project/views/project_views.xml",
+        "sale": "addons/sale/views/sale_order_views.xml",
+        "base": "odoo/addons/base/views/res_partner_views.xml",
+        "wizard": "addons/sale/wizard/sale_make_invoice_advance_views.xml"
+      },
+      "files": {
+        "addons/stock/views/stock_move_line_views.xml": "5724c1439fb3f64a88cd61df46583cf2cf7344d19bd2857ed46be50e8c46af4d",
+        "addons/account/views/account_move_views.xml": "2beaf37e2c1598627b5b0c5e7e4f354e6a399d3b0501765509331f1256495810",
+        "addons/crm/views/crm_lead_views.xml": "50cb2657eff9925db41a81f8de64c19b2b8f66aa67303c4b1a9c6b4f72febf67",
+        "addons/project/views/project_views.xml": "7e28a7997306c90202e727c89de1a17b0f50f92c167460b310ca8b1ee29fbca1",
+        "addons/sale/views/sale_order_views.xml": "3f86b9d5a43eb623c7f6adcf6d5016ef5eb919672fad94564fc73244541d030f",
+        "odoo/addons/base/views/res_partner_views.xml": "1ad68b831a85701e6b3c5bc8d89f2574b6062f7e3f707199140ba89b092e992e",
+        "addons/web/static/src/views/fields/badge/badge_field.js": "1a1ec40bb81bde44348cadddc9b40478d74d8a65d7e9f13a9b4d909dafdf5622",
+        "addons/web/static/src/views/fields/badge_selection/badge_selection_field.js": "d7342408fe23ad498f0a6f41d9df579f531aca750eae34dbbb2aa5eab4803fa3",
+        "addons/web/static/src/views/fields/remaining_days/remaining_days_field.js": "97205544aa1f1035feffc680d9744cf22f2ad45de5d3e3e09304f590323c52ce",
+        "addons/web/static/src/views/fields/phone/phone_field.js": "7751da7eaa3675f13a5a184032ca649804ade93b96329114620d11866b5814ef",
+        "addons/web/static/src/views/fields/email/email_field.js": "f9eb3f8ac820fb90dfd2e5bdd71c59f2ef15a44ba43c5f2e23b3aaffa75db849",
+        "addons/web/static/src/views/fields/boolean/boolean_field.js": "55fb8d50f8f5a7f3f12a3f48a5c29322901fa40a0071621292dab7d4592cc21d",
+        "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js": "a0a6a39156a586fc25b90ac7703149c84b0fc0e2935d6719060a9ddbd93ef722",
+        "addons/web/static/src/views/fields/statusbar/statusbar_field.js": "02d90c3795b81565c8102b13fcc6d3157586db21cc418864d75fb376043ab351",
+        "addons/web/static/src/views/fields/priority/priority_field.js": "fecee3f2d7a8aa60341dd784505acca735146b140e7289226ad919d90d71ed0c",
+        "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js": "f4b142aa8d357b23b582597f64a2a77ff7e4273717e7e1827c64f5be97d87520",
+        "addons/web/static/src/views/fields/image/image_field.js": "f0926b9e4f7fe195f9e2b80f98917a6b0ea701cc205aede0ebc91aafe527d874",
+        "addons/web/static/src/views/fields/stat_info/stat_info_field.js": "1a387304095e658f1ff832c642a3d3428335abcc3710e401490df8d6db28b50f",
+        "addons/web/static/src/views/fields/float_time/float_time_field.js": "e6d98520c56723e238477dcaf7c1de00e3a38c01b046306fee0e1fe03de570f6",
+        "addons/web/static/src/views/fields/percentage/percentage_field.js": "cc71084f1afafd9a99afbeeac9d717f8db00b52259433de821840623ac3aded8",
+        "addons/web/static/src/views/fields/monetary/monetary_field.js": "9b7f5e1703b0f87947edb0776e87de7dfb83bab4cf5545868a55ef017c1a02d4",
+        "addons/web/static/src/views/fields/url/url_field.js": "f1557a90d5f65a08c53232127bea286c5909273729aeb1591e7adb6373d2975f",
+        "addons/web/static/src/views/fields/handle/handle_field.js": "53f2e0568506f740ba4c50684d5c4c6a8ced573dd0ce48584c21d9b6933d51e6",
+        "addons/web/static/src/views/fields/radio/radio_field.js": "0b627496a9f98b6c5ed13fd2cb172e312f3490d9f34e20518f9cbfa61797b3d0",
+        "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js": "51e4dd3f7a6c532257c3f46e234aba8d743dcd43df968715fb7a0d66f8450e62",
+        "addons/sale/wizard/sale_make_invoice_advance_views.xml": "e1694fa36cd122d1c188920d2396e0f9118ef5377b0077fdb5dced2b92eba752"
+      },
+      "examples": {
+        "stock": {
+          "list": {
+            "xmlid": "stock.view_move_line_tree_detailed",
+            "model": "stock.move.line"
+          },
+          "form": {
+            "xmlid": "stock.view_move_line_form",
+            "model": "stock.move.line"
+          },
+          "search": {
+            "xmlid": "stock.stock_move_line_view_search",
+            "model": "stock.move.line"
+          },
+          "kanban": {
+            "xmlid": "stock.view_stock_move_line_kanban",
+            "model": "stock.move.line"
+          }
+        },
+        "account": {
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_invoice_tree",
+            "model": "account.move"
+          },
+          "kanban": {
+            "xmlid": "account.view_account_move_kanban",
+            "model": "account.move"
+          },
+          "form": {
+            "xmlid": "account.view_move_form",
+            "model": "account.move"
+          },
+          "search": {
+            "xmlid": "account.view_account_invoice_filter",
+            "model": "account.move"
+          }
+        },
+        "crm": {
+          "form": {
+            "xmlid": "crm.crm_lead_view_form",
+            "model": "crm.lead"
+          },
+          "list": {
+            "xmlid": "crm.crm_case_tree_view_oppor",
+            "model": "crm.lead"
+          },
+          "kanban": {
+            "xmlid": "crm.view_crm_lead_kanban",
+            "model": "crm.lead"
+          },
+          "calendar": {
+            "xmlid": "crm.crm_case_calendar_view_leads",
+            "model": "crm.lead"
+          },
+          "search": {
+            "xmlid": "crm.view_crm_case_opportunities_filter",
+            "model": "crm.lead"
+          },
+          "graph": {
+            "xmlid": "crm.crm_lead_view_graph",
+            "model": "crm.lead"
+          },
+          "pivot": {
+            "xmlid": "crm.crm_lead_view_pivot",
+            "model": "crm.lead"
+          }
+        },
+        "project": {
+          "search": {
+            "xmlid": "project.view_task_search_form",
+            "model": "project.task"
+          },
+          "pivot": {
+            "xmlid": "project.view_project_task_pivot",
+            "model": "project.task"
+          },
+          "form": {
+            "xmlid": "project.view_task_form2",
+            "model": "project.task"
+          },
+          "kanban": {
+            "xmlid": "project.view_task_kanban",
+            "model": "project.task"
+          },
+          "list": {
+            "xmlid": "project.view_task_tree2",
+            "model": "project.task"
+          },
+          "calendar": {
+            "xmlid": "project.view_task_calendar",
+            "model": "project.task"
+          },
+          "graph": {
+            "xmlid": "project.view_project_task_graph",
+            "model": "project.task"
+          }
+        },
+        "sale": {
+          "calendar": {
+            "xmlid": "sale.view_sale_order_calendar",
+            "model": "sale.order"
+          },
+          "graph": {
+            "xmlid": "sale.view_sale_order_graph",
+            "model": "sale.order"
+          },
+          "pivot": {
+            "xmlid": "sale.view_sale_order_pivot",
+            "model": "sale.order"
+          },
+          "kanban": {
+            "xmlid": "sale.view_sale_order_kanban",
+            "model": "sale.order"
+          },
+          "list": {
+            "xmlid": "sale.view_order_tree",
+            "model": "sale.order"
+          },
+          "form": {
+            "xmlid": "sale.view_order_form",
+            "model": "sale.order"
+          },
+          "search": {
+            "xmlid": "sale.view_sales_order_filter",
+            "model": "sale.order"
+          }
+        },
+        "base": {
+          "list": {
+            "xmlid": "base.view_partner_tree",
+            "model": "res.partner"
+          },
+          "form": {
+            "xmlid": "base.view_partner_form",
+            "model": "res.partner"
+          },
+          "search": {
+            "xmlid": "base.view_res_partner_filter",
+            "model": "res.partner"
+          },
+          "kanban": {
+            "xmlid": "base.res_partner_kanban_view",
+            "model": "res.partner"
+          }
+        },
+        "wizard": {
+          "form": {
+            "xmlid": "sale.view_sale_advance_payment_inv",
+            "model": "sale.advance.payment.inv"
+          }
+        },
+        "journal_items": {
+          "form": {
+            "xmlid": "account.view_move_line_form",
+            "model": "account.move.line"
+          },
+          "kanban": {
+            "xmlid": "account.account_move_line_view_kanban",
+            "model": "account.move.line"
+          },
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_move_line_tree",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "search": {
+            "xmlid": "account.view_account_move_line_filter",
+            "model": "account.move.line"
+          }
+        }
+      }
+    },
+    "17": {
+      "ref": "17.0",
+      "origin": "local",
+      "widgets": {
+        "badge": {
+          "types": [
+            "selection",
+            "many2one",
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/badge/badge_field.js",
+          "line": 48
+        },
+        "selection_badge": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+          "line": 118
+        },
+        "remaining_days": {
+          "types": [
+            "date",
+            "datetime"
+          ],
+          "path": "addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+          "line": 66
+        },
+        "phone": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/phone/phone_field.js",
+          "line": 34
+        },
+        "email": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/email/email_field.js",
+          "line": 31
+        },
+        "boolean_toggle": {
+          "types": [
+            "boolean"
+          ],
+          "path": "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js",
+          "line": 44
+        },
+        "statusbar": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/statusbar/statusbar_field.js",
+          "line": 365
+        },
+        "priority": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/priority/priority_field.js",
+          "line": 113
+        },
+        "progressbar": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js",
+          "line": 168
+        },
+        "image": {
+          "types": [
+            "binary"
+          ],
+          "path": "addons/web/static/src/views/fields/image/image_field.js",
+          "line": 269
+        },
+        "statinfo": {
+          "types": [
+            "float",
+            "integer",
+            "monetary"
+          ],
+          "path": "addons/web/static/src/views/fields/stat_info/stat_info_field.js",
+          "line": 68
+        },
+        "float_time": {
+          "types": [
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/float_time/float_time_field.js",
+          "line": 66
+        },
+        "percentage": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/percentage/percentage_field.js",
+          "line": 66
+        },
+        "monetary": {
+          "types": [
+            "monetary",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/monetary/monetary_field.js",
+          "line": 113
+        },
+        "url": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/url/url_field.js",
+          "line": 52
+        },
+        "handle": {
+          "types": [
+            "integer"
+          ],
+          "path": "addons/web/static/src/views/fields/handle/handle_field.js",
+          "line": 23
+        },
+        "radio": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/radio/radio_field.js",
+          "line": 96
+        },
+        "many2many_tags": {
+          "types": [
+            "many2many"
+          ],
+          "path": "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js",
+          "line": 251
+        }
+      },
+      "views": {
+        "stock": "addons/stock/views/stock_move_line_views.xml",
+        "account": "addons/account/views/account_move_views.xml",
+        "crm": "addons/crm/views/crm_lead_views.xml",
+        "project": "addons/project/views/project_task_views.xml",
+        "sale": "addons/sale/views/sale_order_views.xml",
+        "base": "odoo/addons/base/views/res_partner_views.xml",
+        "wizard": "addons/sale/wizard/sale_make_invoice_advance_views.xml"
+      },
+      "files": {
+        "addons/stock/views/stock_move_line_views.xml": "7719e537f8bfdf05e41382efa0ab942cf1d2da5879c2fe352a9989ebe6f703ec",
+        "addons/account/views/account_move_views.xml": "d973339e4374054ff95a710df485a60ceeccd611fae6497a5c8945b3ef7e0c78",
+        "addons/crm/views/crm_lead_views.xml": "996b6847443093c5416ad956d5c11370de4b4ac7c72d2e124151c819639401bc",
+        "addons/project/views/project_task_views.xml": "a4af8b88bf6e70cd2041b6495cec4e2d0085721a0916be8a1daa79ced7803366",
+        "addons/sale/views/sale_order_views.xml": "57ff5684e5121c23a5f67fb66474c655ad6a7dafb324e76607e7b1acd3c1f336",
+        "odoo/addons/base/views/res_partner_views.xml": "d35fac7e92c7c4bce397a8766be7f14b7395ff048cde9b9089a40bb06da3583b",
+        "addons/web/static/src/views/fields/badge/badge_field.js": "bda52dbeaaddbd765d588d8ec838e764af677ecd5c909c8246f60f1e410dd7c2",
+        "addons/web/static/src/views/fields/badge_selection/badge_selection_field.js": "4adafe9d38817cd50bf815a75ea7128851d753e50977f93c879431fd541c79b0",
+        "addons/web/static/src/views/fields/remaining_days/remaining_days_field.js": "99f3bc477d4cda93ce629e877513d73519216f0124f54d2f0b953bfff2044ccc",
+        "addons/web/static/src/views/fields/phone/phone_field.js": "57a209b14ca955df929cd81d5d434548cfaf24fd1d584ae753b82186e3702e9a",
+        "addons/web/static/src/views/fields/email/email_field.js": "4ce63e4ddccb8734332788781b253893ce6bf9995125e25dafe694e6a90aad38",
+        "addons/web/static/src/views/fields/boolean/boolean_field.js": "4fd749d57036391d2717e22ef9e7cc821d15cfd8a1a2351462854b3bcf55a49e",
+        "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js": "480855f778e757cfab7dec4abf65d1f91fbcf09d10c28f982e76e4ffbd947693",
+        "addons/web/static/src/views/fields/statusbar/statusbar_field.js": "8e01bd7d0d80b4d226b9089a9cabed3fe01f3542423da80dca517dd7912eb22d",
+        "addons/web/static/src/views/fields/priority/priority_field.js": "aed59be7d69acaf068725f3ce92ede4861392aa9f69348535dc2b582ad573d39",
+        "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js": "81ec4f9abd0a6c9e6724513f0959f94c5b1aa663b08bd0274682914a2e8c18ea",
+        "addons/web/static/src/views/fields/image/image_field.js": "28a13981dbf83f1af9cf528933465f4e5054dca84bb8c6461bc5f7bf31a874eb",
+        "addons/web/static/src/views/fields/stat_info/stat_info_field.js": "ec0900af22552a6ea3ac204c141f52ae4238790dc9c67e4d8bfcd3410b14c432",
+        "addons/web/static/src/views/fields/float_time/float_time_field.js": "b38932b5ddf3c497225a302f5e6cee5310836efe4fd11531af5d6685b44c6f28",
+        "addons/web/static/src/views/fields/percentage/percentage_field.js": "81b4465239e2af000840e751bcbb42da5fa38dc7eedab667d345fc5ee1faed52",
+        "addons/web/static/src/views/fields/monetary/monetary_field.js": "d7f29c11445a0043a76a2bdc18b4529d51f1cc65fe2e62d29167689e0fa61084",
+        "addons/web/static/src/views/fields/url/url_field.js": "2f241b0116bcaaa5b066760cbf875515977073d9f4f3486ccd57ba5ce531c115",
+        "addons/web/static/src/views/fields/handle/handle_field.js": "71c5f250821e87d70ff32ca0f9496efb14fcbde2c1a000b2bd2bfdcb720249de",
+        "addons/web/static/src/views/fields/radio/radio_field.js": "f9041fe4e714957a2db3fdf4bffd54b7279541e8d05f74b01b634b555d331504",
+        "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js": "b094849976385bde57f9b88fe337f315cf5baa58306332171c370d5cbaf05183",
+        "addons/sale/wizard/sale_make_invoice_advance_views.xml": "73a4d405c098aa06a93f83c35b6bd7e1e304832ccbf3ac616d244df0ec032933"
+      },
+      "examples": {
+        "stock": {
+          "list": {
+            "xmlid": "stock.view_move_line_tree_detailed",
+            "model": "stock.move.line"
+          },
+          "form": {
+            "xmlid": "stock.view_move_line_form",
+            "model": "stock.move.line"
+          },
+          "search": {
+            "xmlid": "stock.stock_move_line_view_search",
+            "model": "stock.move.line"
+          },
+          "kanban": {
+            "xmlid": "stock.view_stock_move_line_kanban",
+            "model": "stock.move.line"
+          },
+          "pivot": {
+            "xmlid": "stock.view_stock_move_line_pivot",
+            "model": "stock.move.line"
+          }
+        },
+        "account": {
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_invoice_tree",
+            "model": "account.move"
+          },
+          "kanban": {
+            "xmlid": "account.view_account_move_kanban",
+            "model": "account.move"
+          },
+          "form": {
+            "xmlid": "account.view_move_form",
+            "model": "account.move"
+          },
+          "search": {
+            "xmlid": "account.view_account_invoice_filter",
+            "model": "account.move"
+          }
+        },
+        "crm": {
+          "form": {
+            "xmlid": "crm.crm_lead_view_form",
+            "model": "crm.lead"
+          },
+          "list": {
+            "xmlid": "crm.crm_case_tree_view_oppor",
+            "model": "crm.lead"
+          },
+          "kanban": {
+            "xmlid": "crm.view_crm_lead_kanban",
+            "model": "crm.lead"
+          },
+          "calendar": {
+            "xmlid": "crm.crm_case_calendar_view_leads",
+            "model": "crm.lead"
+          },
+          "search": {
+            "xmlid": "crm.view_crm_case_opportunities_filter",
+            "model": "crm.lead"
+          },
+          "graph": {
+            "xmlid": "crm.crm_lead_view_graph",
+            "model": "crm.lead"
+          },
+          "pivot": {
+            "xmlid": "crm.crm_lead_view_pivot",
+            "model": "crm.lead"
+          }
+        },
+        "project": {
+          "search": {
+            "xmlid": "project.view_task_search_form_base",
+            "model": "project.task"
+          },
+          "pivot": {
+            "xmlid": "project.view_project_task_pivot",
+            "model": "project.task"
+          },
+          "form": {
+            "xmlid": "project.view_task_form2",
+            "model": "project.task"
+          },
+          "kanban": {
+            "xmlid": "project.view_task_kanban",
+            "model": "project.task"
+          },
+          "list": {
+            "xmlid": "project.project_task_view_tree_main_base",
+            "model": "project.task"
+          },
+          "calendar": {
+            "xmlid": "project.view_task_calendar",
+            "model": "project.task"
+          },
+          "graph": {
+            "xmlid": "project.view_project_task_graph",
+            "model": "project.task"
+          }
+        },
+        "sale": {
+          "calendar": {
+            "xmlid": "sale.view_sale_order_calendar",
+            "model": "sale.order"
+          },
+          "graph": {
+            "xmlid": "sale.view_sale_order_graph",
+            "model": "sale.order"
+          },
+          "pivot": {
+            "xmlid": "sale.view_sale_order_pivot",
+            "model": "sale.order"
+          },
+          "kanban": {
+            "xmlid": "sale.view_sale_order_kanban",
+            "model": "sale.order"
+          },
+          "list": {
+            "xmlid": "sale.sale_order_tree",
+            "model": "sale.order"
+          },
+          "form": {
+            "xmlid": "sale.view_order_form",
+            "model": "sale.order"
+          },
+          "search": {
+            "xmlid": "sale.view_sales_order_filter",
+            "model": "sale.order"
+          }
+        },
+        "base": {
+          "list": {
+            "xmlid": "base.view_partner_tree",
+            "model": "res.partner"
+          },
+          "form": {
+            "xmlid": "base.view_partner_form",
+            "model": "res.partner"
+          },
+          "search": {
+            "xmlid": "base.view_res_partner_filter",
+            "model": "res.partner"
+          },
+          "kanban": {
+            "xmlid": "base.res_partner_kanban_view",
+            "model": "res.partner"
+          }
+        },
+        "wizard": {
+          "form": {
+            "xmlid": "sale.view_sale_advance_payment_inv",
+            "model": "sale.advance.payment.inv"
+          }
+        },
+        "journal_items": {
+          "form": {
+            "xmlid": "account.view_move_line_form",
+            "model": "account.move.line"
+          },
+          "kanban": {
+            "xmlid": "account.account_move_line_view_kanban",
+            "model": "account.move.line"
+          },
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_move_line_tree",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "search": {
+            "xmlid": "account.view_account_move_line_filter",
+            "model": "account.move.line"
+          }
+        }
+      }
+    },
+    "18": {
+      "ref": "18.0",
+      "origin": "local",
+      "widgets": {
+        "badge": {
+          "types": [
+            "selection",
+            "many2one",
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/badge/badge_field.js",
+          "line": 50
+        },
+        "selection_badge": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+          "line": 118
+        },
+        "remaining_days": {
+          "types": [
+            "date",
+            "datetime"
+          ],
+          "path": "addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+          "line": 105
+        },
+        "phone": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/phone/phone_field.js",
+          "line": 32
+        },
+        "email": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/email/email_field.js",
+          "line": 29
+        },
+        "boolean_toggle": {
+          "types": [
+            "boolean"
+          ],
+          "path": "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js",
+          "line": 42
+        },
+        "statusbar": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/statusbar/statusbar_field.js",
+          "line": 364
+        },
+        "priority": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/priority/priority_field.js",
+          "line": 111
+        },
+        "progressbar": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js",
+          "line": 166
+        },
+        "image": {
+          "types": [
+            "binary",
+            "many2one"
+          ],
+          "path": "addons/web/static/src/views/fields/image/image_field.js",
+          "line": 313
+        },
+        "statinfo": {
+          "types": [
+            "float",
+            "integer",
+            "monetary"
+          ],
+          "path": "addons/web/static/src/views/fields/stat_info/stat_info_field.js",
+          "line": 66
+        },
+        "float_time": {
+          "types": [
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/float_time/float_time_field.js",
+          "line": 64
+        },
+        "percentage": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/percentage/percentage_field.js",
+          "line": 62
+        },
+        "monetary": {
+          "types": [
+            "monetary",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/monetary/monetary_field.js",
+          "line": 123
+        },
+        "url": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/url/url_field.js",
+          "line": 54
+        },
+        "handle": {
+          "types": [
+            "integer"
+          ],
+          "path": "addons/web/static/src/views/fields/handle/handle_field.js",
+          "line": 22
+        },
+        "radio": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/radio/radio_field.js",
+          "line": 96
+        },
+        "many2many_tags": {
+          "types": [
+            "many2many"
+          ],
+          "path": "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js",
+          "line": 274
+        }
+      },
+      "views": {
+        "stock": "addons/stock/views/stock_move_line_views.xml",
+        "account": "addons/account/views/account_move_views.xml",
+        "crm": "addons/crm/views/crm_lead_views.xml",
+        "project": "addons/project/views/project_task_views.xml",
+        "sale": "addons/sale/views/sale_order_views.xml",
+        "base": "odoo/addons/base/views/res_partner_views.xml",
+        "wizard": "addons/sale/wizard/sale_make_invoice_advance_views.xml"
+      },
+      "files": {
+        "addons/stock/views/stock_move_line_views.xml": "c78c75e21fae7533b3177ae9972aa6d17411af5d48b2ef4085680139560681d4",
+        "addons/account/views/account_move_views.xml": "72d89f1316ca379fe4f61ec098370cac545a712817f3e37b36f5372f3d97a056",
+        "addons/crm/views/crm_lead_views.xml": "55c7a213bacd6cab3e0ff23a54c0c5b19408a814e0dc92a4686d5b625e67844b",
+        "addons/project/views/project_task_views.xml": "b5169702ca10d346057a7f19c32a39f1415fa4a68b9f6fe994953040b468c93a",
+        "addons/sale/views/sale_order_views.xml": "b020e6bf4e031165fc856cf1bb0c9b4fdb11acce3983c8949543bb7521ce2a2c",
+        "odoo/addons/base/views/res_partner_views.xml": "cabc13d100f0a7367e4600dd8e98659db9c52d7fef2c3e4a0524f8befbe6b119",
+        "addons/web/static/src/views/fields/badge/badge_field.js": "3861abd2f2023b64d173f51d7cd0b9e416653934d334ecc7d42be926308fa465",
+        "addons/web/static/src/views/fields/badge_selection/badge_selection_field.js": "5505f3ba50c89a364ec3228d03bf863f03d11ef6d0f21ac4397351904664c59f",
+        "addons/web/static/src/views/fields/remaining_days/remaining_days_field.js": "afe4fea569d4024ec9463b1a20db9196be1e70d6d5b12e383214e76e96030dac",
+        "addons/web/static/src/views/fields/phone/phone_field.js": "6f3649adaed8ef8409002fc2e81514e2ae46c434c2333f2a8b0480ea1d7db22c",
+        "addons/web/static/src/views/fields/email/email_field.js": "dff53c5c7cbbfe3da646d4dbad9926ad6c95d87cd56c84697bce5434ccbcf520",
+        "addons/web/static/src/views/fields/boolean/boolean_field.js": "cf8dd07e5cdbfc4e14b4f6b17f3ed25ff841a126fe158eb792c8f451678e7d99",
+        "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js": "b2102cdf0f15461d7789964c44bc0f8d0ced22f9ae53eceb6381810c6b237623",
+        "addons/web/static/src/views/fields/statusbar/statusbar_field.js": "6f7e9a0181316e236d91253a0742e9652c9a0f9f537f7bff6a3a1d3364b90680",
+        "addons/web/static/src/views/fields/priority/priority_field.js": "ef204300cfac3e1a069fa9d44e81f6ab43d1863fa8d9fac7559ea195683ae15b",
+        "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js": "456da6e65db234de2ca3c2823e0693db46885dd3769695fd6312ee5d9a2ede67",
+        "addons/web/static/src/views/fields/image/image_field.js": "f42ccf113e63a975136824faaec102e77d8468dbba5cfb9d40b83eb07c3e47c4",
+        "addons/web/static/src/views/fields/stat_info/stat_info_field.js": "4fe31d3f2f18b217bb9500a0d412215d99e872ff5e8931f4a94795a7c1bc5b65",
+        "addons/web/static/src/views/fields/float_time/float_time_field.js": "bde5591dc9fd22f5eaecedfd4c94de8933f7de22bd84cd9e05d2a9690f31300d",
+        "addons/web/static/src/views/fields/percentage/percentage_field.js": "bc196e2a3e298de4fe74abb2ba3db1722ce279d1d14af3a7fc341d0bd02c797e",
+        "addons/web/static/src/views/fields/monetary/monetary_field.js": "cc62bfac35147bde67956e4ad4953f64047456b64e795be1efa8047bfb97f0e9",
+        "addons/web/static/src/views/fields/url/url_field.js": "e3577d3e6e7a06544ee2c47126645602481ecc927363b5d9466aa667a82cbcd1",
+        "addons/web/static/src/views/fields/handle/handle_field.js": "86ac1ac21acf37219496667051a73319266d945108f0971400cfa22a97952d22",
+        "addons/web/static/src/views/fields/radio/radio_field.js": "72437a7775d3ea8bdd4a73464ebe51fade5fc41a35ec1f24204af526c5d054a8",
+        "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js": "c9b8e8c5063f215951a3d014aaad738c7165e1369e646259ff0822d370cb6d3b",
+        "addons/sale/wizard/sale_make_invoice_advance_views.xml": "c8945245a5ad3ba67237b6db98f18805d6276493f000985e5c7a311b67b33dd7"
+      },
+      "examples": {
+        "stock": {
+          "list": {
+            "xmlid": "stock.view_move_line_tree_detailed",
+            "model": "stock.move.line"
+          },
+          "form": {
+            "xmlid": "stock.view_move_line_form",
+            "model": "stock.move.line"
+          },
+          "search": {
+            "xmlid": "stock.stock_move_line_view_search",
+            "model": "stock.move.line"
+          },
+          "kanban": {
+            "xmlid": "stock.view_stock_move_line_kanban",
+            "model": "stock.move.line"
+          },
+          "pivot": {
+            "xmlid": "stock.view_stock_move_line_pivot",
+            "model": "stock.move.line"
+          }
+        },
+        "account": {
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_invoice_tree",
+            "model": "account.move"
+          },
+          "kanban": {
+            "xmlid": "account.view_account_move_kanban",
+            "model": "account.move"
+          },
+          "form": {
+            "xmlid": "account.view_move_form",
+            "model": "account.move"
+          },
+          "search": {
+            "xmlid": "account.view_account_invoice_filter",
+            "model": "account.move"
+          }
+        },
+        "crm": {
+          "form": {
+            "xmlid": "crm.crm_lead_view_form",
+            "model": "crm.lead"
+          },
+          "list": {
+            "xmlid": "crm.crm_case_tree_view_oppor",
+            "model": "crm.lead"
+          },
+          "kanban": {
+            "xmlid": "crm.view_crm_lead_kanban",
+            "model": "crm.lead"
+          },
+          "calendar": {
+            "xmlid": "crm.crm_case_calendar_view_leads",
+            "model": "crm.lead"
+          },
+          "search": {
+            "xmlid": "crm.view_crm_case_opportunities_filter",
+            "model": "crm.lead"
+          },
+          "graph": {
+            "xmlid": "crm.crm_lead_view_graph",
+            "model": "crm.lead"
+          },
+          "pivot": {
+            "xmlid": "crm.crm_lead_view_pivot",
+            "model": "crm.lead"
+          }
+        },
+        "project": {
+          "search": {
+            "xmlid": "project.view_task_search_form_base",
+            "model": "project.task"
+          },
+          "graph": {
+            "xmlid": "project.view_project_task_graph",
+            "model": "project.task"
+          },
+          "pivot": {
+            "xmlid": "project.view_project_task_pivot",
+            "model": "project.task"
+          },
+          "form": {
+            "xmlid": "project.view_task_form2",
+            "model": "project.task"
+          },
+          "kanban": {
+            "xmlid": "project.view_task_kanban",
+            "model": "project.task"
+          },
+          "list": {
+            "xmlid": "project.project_task_view_tree_main_base",
+            "model": "project.task"
+          },
+          "calendar": {
+            "xmlid": "project.view_task_calendar",
+            "model": "project.task"
+          }
+        },
+        "sale": {
+          "calendar": {
+            "xmlid": "sale.view_sale_order_calendar",
+            "model": "sale.order"
+          },
+          "graph": {
+            "xmlid": "sale.view_sale_order_graph",
+            "model": "sale.order"
+          },
+          "pivot": {
+            "xmlid": "sale.view_sale_order_pivot",
+            "model": "sale.order"
+          },
+          "kanban": {
+            "xmlid": "sale.view_sale_order_kanban",
+            "model": "sale.order"
+          },
+          "list": {
+            "xmlid": "sale.sale_order_tree",
+            "model": "sale.order"
+          },
+          "form": {
+            "xmlid": "sale.view_order_form",
+            "model": "sale.order"
+          },
+          "search": {
+            "xmlid": "sale.view_sales_order_filter",
+            "model": "sale.order"
+          }
+        },
+        "base": {
+          "list": {
+            "xmlid": "base.view_partner_tree",
+            "model": "res.partner"
+          },
+          "form": {
+            "xmlid": "base.view_partner_form",
+            "model": "res.partner"
+          },
+          "search": {
+            "xmlid": "base.view_res_partner_filter",
+            "model": "res.partner"
+          },
+          "kanban": {
+            "xmlid": "base.res_partner_kanban_view",
+            "model": "res.partner"
+          }
+        },
+        "wizard": {
+          "form": {
+            "xmlid": "sale.view_sale_advance_payment_inv",
+            "model": "sale.advance.payment.inv"
+          }
+        },
+        "journal_items": {
+          "form": {
+            "xmlid": "account.view_move_line_form",
+            "model": "account.move.line"
+          },
+          "kanban": {
+            "xmlid": "account.account_move_line_view_kanban",
+            "model": "account.move.line"
+          },
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_move_line_tree",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "search": {
+            "xmlid": "account.view_account_move_line_filter",
+            "model": "account.move.line"
+          }
+        }
+      }
+    },
+    "19": {
+      "ref": "19.0",
+      "origin": "local",
+      "widgets": {
+        "badge": {
+          "types": [
+            "selection",
+            "many2one",
+            "char"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/badge/badge_field.js",
+          "line": 66
+        },
+        "selection_badge": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+          "line": 119
+        },
+        "remaining_days": {
+          "types": [
+            "date",
+            "datetime"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+          "line": 96
+        },
+        "phone": {
+          "types": [
+            "char"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/phone/phone_field.js",
+          "line": 40
+        },
+        "email": {
+          "types": [
+            "char"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/email/email_field.js",
+          "line": 37
+        },
+        "boolean_toggle": {
+          "types": [
+            "boolean"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js",
+          "line": 42
+        },
+        "statusbar": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/statusbar/statusbar_field.js",
+          "line": 379
+        },
+        "priority": {
+          "types": [
+            "selection"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/priority/priority_field.js",
+          "line": 111
+        },
+        "progressbar": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/progress_bar/progress_bar_field.js",
+          "line": 166
+        },
+        "image": {
+          "types": [
+            "binary",
+            "many2one"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/image/image_field.js",
+          "line": 304
+        },
+        "statinfo": {
+          "types": [
+            "float",
+            "integer",
+            "monetary",
+            "char",
+            "one2many",
+            "many2one"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/stat_info/stat_info_field.js",
+          "line": 66
+        },
+        "float_time": {
+          "types": [
+            "float"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/float_time/float_time_field.js",
+          "line": 62
+        },
+        "percentage": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/percentage/percentage_field.js",
+          "line": 60
+        },
+        "monetary": {
+          "types": [
+            "monetary",
+            "float",
+            "integer"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/monetary/monetary_field.js",
+          "line": 133
+        },
+        "url": {
+          "types": [
+            "char"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/url/url_field.js",
+          "line": 60
+        },
+        "handle": {
+          "types": [
+            "integer"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/handle/handle_field.js",
+          "line": 27
+        },
+        "radio": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/radio/radio_field.js",
+          "line": 97
+        },
+        "many2many_tags": {
+          "types": [
+            "many2many",
+            "one2many"
+          ],
+          "path": "odoo/addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js",
+          "line": 281
+        }
+      },
+      "views": {
+        "stock": "odoo/addons/stock/views/stock_move_line_views.xml",
+        "account": "odoo/addons/account/views/account_move_views.xml",
+        "crm": "odoo/addons/crm/views/crm_lead_views.xml",
+        "project": "odoo/addons/project/views/project_task_views.xml",
+        "sale": "odoo/addons/sale/views/sale_order_views.xml",
+        "base": "odoo/addons/base/views/res_partner_views.xml",
+        "wizard": "odoo/addons/sale/wizard/sale_make_invoice_advance_views.xml"
+      },
+      "files": {
+        "odoo/addons/stock/views/stock_move_line_views.xml": "71effcb81c3701bf94b47383ea74f990258b8d1fad2622df11c31d129164fcdc",
+        "odoo/addons/account/views/account_move_views.xml": "82f409a5562bd15fffaa3f1fc629568be4607836c4e4c910e972965c4efaafb9",
+        "odoo/addons/crm/views/crm_lead_views.xml": "04fe18d8903e94db3957c061e71e137c263a25a24c23484f7ac7ede2d67a4e00",
+        "odoo/addons/project/views/project_task_views.xml": "d59e801b9a142b67f1b61a2cfc9c59d7ecfef66603f6de3a471e702503908524",
+        "odoo/addons/sale/views/sale_order_views.xml": "94757dfbdf89d3656b024b2f8735eefac246896c076b067352c0de3603f5924e",
+        "odoo/addons/base/views/res_partner_views.xml": "d1f997bf01f404ed832ae2461202fd157921a5ac41d231a2f7e884673630ab2c",
+        "odoo/addons/web/static/src/views/fields/badge/badge_field.js": "ab2c1f5256e1d96536a2b1b30a28d05ea5bcd3796eb51445db609eeeeeb194a0",
+        "odoo/addons/web/static/src/views/fields/badge_selection/badge_selection_field.js": "2ccb24f45b7a9268b8f029b9d01f04221da8583df1fe74f1730aad5ce1471cc3",
+        "odoo/addons/web/static/src/views/fields/remaining_days/remaining_days_field.js": "719d0066a84a20c4022de5dcc9c9d8052ac39abe4f122031cac123a65987cd53",
+        "odoo/addons/web/static/src/views/fields/phone/phone_field.js": "f86e8e03547a5b6106a569237c73e5641c4a248260a2cb51f001b121b9612db6",
+        "odoo/addons/web/static/src/views/fields/email/email_field.js": "7de6b93b0ddc0dc64c4af2d77425868fb8b589079023fd12b5dc71abc3eba903",
+        "odoo/addons/web/static/src/views/fields/boolean/boolean_field.js": "cf8dd07e5cdbfc4e14b4f6b17f3ed25ff841a126fe158eb792c8f451678e7d99",
+        "odoo/addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js": "b2102cdf0f15461d7789964c44bc0f8d0ced22f9ae53eceb6381810c6b237623",
+        "odoo/addons/web/static/src/views/fields/statusbar/statusbar_field.js": "1362f564735e3b062683f9d44c6316384c5998ccf0278b0f5589d72af8c0d4ca",
+        "odoo/addons/web/static/src/views/fields/priority/priority_field.js": "ef204300cfac3e1a069fa9d44e81f6ab43d1863fa8d9fac7559ea195683ae15b",
+        "odoo/addons/web/static/src/views/fields/progress_bar/progress_bar_field.js": "456da6e65db234de2ca3c2823e0693db46885dd3769695fd6312ee5d9a2ede67",
+        "odoo/addons/web/static/src/views/fields/image/image_field.js": "f5fa9315b7d54cd4064643aaeaa7fd633a5927eb638b16815a48f7aa15309161",
+        "odoo/addons/web/static/src/views/fields/stat_info/stat_info_field.js": "1b0ffc91608ab6f4cede2887bf5d76c7247d4b6c51006013d951c5b921fab950",
+        "odoo/addons/web/static/src/views/fields/float_time/float_time_field.js": "9e24e67fae984feba44889c64d19761b4714ae08d1638828cc73245afb87a527",
+        "odoo/addons/web/static/src/views/fields/percentage/percentage_field.js": "7973c95d95f2df9a01bf22c5fa06b471afe70649c9a8d119d92c2eb0f6f7b4fe",
+        "odoo/addons/web/static/src/views/fields/monetary/monetary_field.js": "797424433eb2331253ec9c2e444180fb13d870315dd5d82bcf2076666718da64",
+        "odoo/addons/web/static/src/views/fields/url/url_field.js": "cefee1617bb52616da0fdd71c72a0c071b688f34a649b5bbd5f8b6949a1c7f64",
+        "odoo/addons/web/static/src/views/fields/handle/handle_field.js": "f9d9774fed787753a02e20839106810c1d22f95627bd9e988d86d84341f7d987",
+        "odoo/addons/web/static/src/views/fields/radio/radio_field.js": "95b12cfdd455eeb340e3fb208aff3b27f4d84e44ab815ad887f11bf07eb63582",
+        "odoo/addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js": "d2c014ad70af140947d1d4fcc299bef901e0903e0ece33fd263ccbe56fd208fe",
+        "odoo/addons/sale/wizard/sale_make_invoice_advance_views.xml": "02f3d72f6fe9d56486cecefc15328c9313b4f1857f0367e2261495bc53a0c6ab"
+      },
+      "examples": {
+        "stock": {
+          "list": {
+            "xmlid": "stock.view_move_line_tree_detailed",
+            "model": "stock.move.line"
+          },
+          "form": {
+            "xmlid": "stock.view_move_line_form",
+            "model": "stock.move.line"
+          },
+          "search": {
+            "xmlid": "stock.stock_move_line_view_search",
+            "model": "stock.move.line"
+          },
+          "kanban": {
+            "xmlid": "stock.view_stock_move_line_kanban",
+            "model": "stock.move.line"
+          },
+          "pivot": {
+            "xmlid": "stock.view_stock_move_line_pivot",
+            "model": "stock.move.line"
+          }
+        },
+        "account": {
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_invoice_tree",
+            "model": "account.move"
+          },
+          "kanban": {
+            "xmlid": "account.view_account_move_kanban",
+            "model": "account.move"
+          },
+          "form": {
+            "xmlid": "account.view_move_form",
+            "model": "account.move"
+          },
+          "search": {
+            "xmlid": "account.view_account_invoice_filter",
+            "model": "account.move"
+          }
+        },
+        "crm": {
+          "form": {
+            "xmlid": "crm.crm_lead_view_form",
+            "model": "crm.lead"
+          },
+          "list": {
+            "xmlid": "crm.crm_case_tree_view_oppor",
+            "model": "crm.lead"
+          },
+          "kanban": {
+            "xmlid": "crm.view_crm_lead_kanban",
+            "model": "crm.lead"
+          },
+          "calendar": {
+            "xmlid": "crm.crm_case_calendar_view_leads",
+            "model": "crm.lead"
+          },
+          "search": {
+            "xmlid": "crm.view_crm_case_opportunities_filter",
+            "model": "crm.lead"
+          },
+          "graph": {
+            "xmlid": "crm.crm_lead_view_graph",
+            "model": "crm.lead"
+          },
+          "pivot": {
+            "xmlid": "crm.crm_lead_view_pivot",
+            "model": "crm.lead"
+          }
+        },
+        "project": {
+          "search": {
+            "xmlid": "project.view_task_search_form_base",
+            "model": "project.task"
+          },
+          "graph": {
+            "xmlid": "project.view_project_task_graph",
+            "model": "project.task"
+          },
+          "pivot": {
+            "xmlid": "project.view_project_task_pivot",
+            "model": "project.task"
+          },
+          "form": {
+            "xmlid": "project.view_task_form2",
+            "model": "project.task"
+          },
+          "kanban": {
+            "xmlid": "project.view_task_kanban",
+            "model": "project.task"
+          },
+          "list": {
+            "xmlid": "project.project_task_view_tree_main_base",
+            "model": "project.task"
+          },
+          "calendar": {
+            "xmlid": "project.view_task_calendar",
+            "model": "project.task"
+          }
+        },
+        "sale": {
+          "calendar": {
+            "xmlid": "sale.view_sale_order_calendar",
+            "model": "sale.order"
+          },
+          "graph": {
+            "xmlid": "sale.view_sale_order_graph",
+            "model": "sale.order"
+          },
+          "pivot": {
+            "xmlid": "sale.view_sale_order_pivot",
+            "model": "sale.order"
+          },
+          "kanban": {
+            "xmlid": "sale.view_sale_order_kanban",
+            "model": "sale.order"
+          },
+          "list": {
+            "xmlid": "sale.sale_order_tree",
+            "model": "sale.order"
+          },
+          "form": {
+            "xmlid": "sale.view_order_form",
+            "model": "sale.order"
+          },
+          "search": {
+            "xmlid": "sale.view_sales_order_filter",
+            "model": "sale.order"
+          }
+        },
+        "base": {
+          "list": {
+            "xmlid": "base.view_partner_tree",
+            "model": "res.partner"
+          },
+          "form": {
+            "xmlid": "base.view_partner_form",
+            "model": "res.partner"
+          },
+          "search": {
+            "xmlid": "base.view_res_partner_filter",
+            "model": "res.partner"
+          },
+          "kanban": {
+            "xmlid": "base.res_partner_kanban_view",
+            "model": "res.partner"
+          }
+        },
+        "wizard": {
+          "form": {
+            "xmlid": "sale.view_sale_advance_payment_inv",
+            "model": "sale.advance.payment.inv"
+          }
+        },
+        "journal_items": {
+          "form": {
+            "xmlid": "account.view_move_line_form",
+            "model": "account.move.line"
+          },
+          "kanban": {
+            "xmlid": "account.account_move_line_view_kanban",
+            "model": "account.move.line"
+          },
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_move_line_tree",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "search": {
+            "xmlid": "account.view_account_move_line_filter",
+            "model": "account.move.line"
+          }
+        }
+      }
+    },
+    "20": {
+      "ref": "7ca79ae4c688ebdcba2134fb33988212e46dbd2d",
+      "origin": "upstream",
+      "widgets": {
+        "badge": {
+          "types": [
+            "selection",
+            "many2one",
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/badge/badge_field.js",
+          "line": 64
+        },
+        "relative_date": {
+          "types": [
+            "date",
+            "datetime"
+          ],
+          "path": "addons/web/static/src/views/fields/relative_date/relative_date_field.js",
+          "line": 123
+        },
+        "phone": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/phone/phone_field.js",
+          "line": 101
+        },
+        "email": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/email/email_field.js",
+          "line": 41
+        },
+        "boolean_toggle": {
+          "types": [
+            "boolean"
+          ],
+          "path": "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js",
+          "line": 29
+        },
+        "statusbar": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/statusbar/statusbar_field.js",
+          "line": 412
+        },
+        "priority": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/priority/priority_field.js",
+          "line": 105
+        },
+        "progressbar": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js",
+          "line": 126
+        },
+        "image": {
+          "types": [
+            "binary",
+            "many2one"
+          ],
+          "path": "addons/web/static/src/views/fields/image/image_field.js",
+          "line": 320
+        },
+        "statinfo": {
+          "types": [
+            "float",
+            "integer",
+            "monetary",
+            "char",
+            "one2many",
+            "many2one"
+          ],
+          "path": "addons/web/static/src/views/fields/stat_info/stat_info_field.js",
+          "line": 75
+        },
+        "float_time": {
+          "types": [
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/float_time/float_time_field.js",
+          "line": 159
+        },
+        "percentage": {
+          "types": [
+            "integer",
+            "float"
+          ],
+          "path": "addons/web/static/src/views/fields/percentage/percentage_field.js",
+          "line": 67
+        },
+        "monetary": {
+          "types": [
+            "monetary",
+            "float",
+            "integer"
+          ],
+          "path": "addons/web/static/src/views/fields/monetary/monetary_field.js",
+          "line": 137
+        },
+        "url": {
+          "types": [
+            "char"
+          ],
+          "path": "addons/web/static/src/views/fields/url/url_field.js",
+          "line": 62
+        },
+        "handle": {
+          "types": [
+            "integer"
+          ],
+          "path": "addons/web/static/src/views/fields/handle/handle_field.js",
+          "line": 27
+        },
+        "radio": {
+          "types": [
+            "many2one",
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/radio/radio_field.js",
+          "line": 110
+        },
+        "many2many_tags": {
+          "types": [
+            "many2many",
+            "one2many"
+          ],
+          "path": "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js",
+          "line": 390
+        },
+        "badges_selection": {
+          "types": [
+            "selection"
+          ],
+          "path": "addons/web/static/src/views/fields/badges_selection/badges_selection_field.js",
+          "line": 101
+        },
+        "badges_many2one": {
+          "types": [
+            "many2one"
+          ],
+          "path": "addons/web/static/src/views/fields/badges_many2one/badges_many2one_field.js",
+          "line": 146
+        }
+      },
+      "views": {
+        "stock": "addons/stock/views/stock_move_line_views.xml",
+        "account": "addons/account/views/account_move_views.xml",
+        "crm": "addons/crm/views/crm_lead_views.xml",
+        "project": "addons/project/views/project_task_views.xml",
+        "sale": "addons/sale/views/sale_order_views.xml",
+        "base": "odoo/addons/base/views/res_partner_views.xml",
+        "wizard": "addons/sale/wizard/sale_make_invoice_advance_views.xml"
+      },
+      "files": {
+        "addons/stock/views/stock_move_line_views.xml": "65727a7648202e4fe1a18ae0db797a8aa07a013a711162f26132ac60ecf5af7c",
+        "addons/account/views/account_move_views.xml": "d381dc0c9abf51e962633f63d3ee33f2c7710e9f9ed016d070b23a5c58b6bb14",
+        "addons/crm/views/crm_lead_views.xml": "0d043a45b1e31be3f162914b643007dc64b50b672c7dda8645b089f9ab2a7193",
+        "addons/project/views/project_task_views.xml": "27adee374f4765a624f6cc7def7eacaeac56137a0212150ec8e1ba904b0e0962",
+        "addons/sale/views/sale_order_views.xml": "a63f97165320e9385623dd6b1c9511c6570af1ee8d9f4bf1bb45464fd3208710",
+        "odoo/addons/base/views/res_partner_views.xml": "f27f78f8fbf1780d4bb8568cb4b48cf5b0097a7205d21ae45b1ed6c88f2ba27b",
+        "addons/web/static/src/views/fields/badge/badge_field.js": "67a349234315d215f99fe8ba0da2c2c42771c8a7cc0dce9106fe5eaa064d00e3",
+        "addons/web/static/src/views/fields/relative_date/relative_date_field.js": "df504b11d705514942740c53ab8096100a64d08ee2241b8883993dd717584fae",
+        "addons/web/static/src/views/fields/phone/phone_field.js": "f7ced1ab0f5bd93ef4a17457f52356ed8f856b19a6b90cacd1753e2421142f7d",
+        "addons/web/static/src/views/fields/email/email_field.js": "bbe0e2e626389851661a01c25139b5418af37976cbd5cfec10766c6a9101c5eb",
+        "addons/web/static/src/views/fields/boolean/boolean_field.js": "4fb006c4efa31115734f2b54d1f85a750a86d1c70a5fef1f4f07dad9bd1e2b42",
+        "addons/web/static/src/views/fields/boolean_toggle/boolean_toggle_field.js": "418df19b6198f9e08a899f0dc94088def2fbe25a9296b9dcdf9985222e84f407",
+        "addons/web/static/src/views/fields/statusbar/statusbar_field.js": "101c1653cda9a42f810112c1574798d4e3c97e520f6748c9afed8781812b9ba2",
+        "addons/web/static/src/views/fields/priority/priority_field.js": "69932436fc70344e94f1715bf327b8adace699ae3f53e314462751f116a9b569",
+        "addons/web/static/src/views/fields/progress_bar/progress_bar_field.js": "309a22024ef3306528f4680fa5d1a684770b180fe57519b04517415a03c322c0",
+        "addons/web/static/src/views/fields/image/image_field.js": "f25a3d4e287c4b3a1bad280734f333b98500717a824785826c7127a256df7f2c",
+        "addons/web/static/src/views/fields/stat_info/stat_info_field.js": "e87589e5a8e0b46758aefed4a2b2943efdc8d9bd1e45986aaa8eb51b60fc13e0",
+        "addons/web/static/src/views/fields/float_time/float_time_field.js": "bbfc6288ecb8234135fa2e32b722f5a99f2c1ecca5d0d31e15ae37d61751cf46",
+        "addons/web/static/src/views/fields/percentage/percentage_field.js": "1b1683a7a6cb8dc67b2ecf2442550c998ab76dbca1aaf1c2a2116cc5823d95a8",
+        "addons/web/static/src/views/fields/monetary/monetary_field.js": "8c045aea3951504a3955cf49a9d469b97935f490fe5d8513c4be7853fdd66826",
+        "addons/web/static/src/views/fields/url/url_field.js": "07d9f50766fc63dcd788abe35dff162088e3064531726856577e42aecf758d9c",
+        "addons/web/static/src/views/fields/handle/handle_field.js": "ee3b0bdaf5dd4137bc9f13e6a3da92c914a56c86f7aa2b87c67022eb4f69c3d8",
+        "addons/web/static/src/views/fields/radio/radio_field.js": "3d867393f4331c3da903dee83fbb2859f2dbf1e3484c1437387cca008d16f9c4",
+        "addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js": "cc43df56bb2d7f98e7381973ac7437961a3780eb09f6f92d5cbdeb361099dee1",
+        "addons/web/static/src/views/fields/badges_selection/badges_selection_field.js": "173cbe3dba1c6c0cc6470ede8ebb8eabadb839e566cfec6d19740ad269a31a45",
+        "addons/web/static/src/views/fields/badges_many2one/badges_many2one_field.js": "253ec040a9bfa212ff8a59d92b57e85f4535ff4a6bbe2db100098c21f4d91f70",
+        "addons/sale/wizard/sale_make_invoice_advance_views.xml": "db2bcc5be6abf89e7825f107a89ce2e804aee184df818d0aee690044015e330c"
+      },
+      "examples": {
+        "stock": {
+          "list": {
+            "xmlid": "stock.view_move_line_tree_detailed",
+            "model": "stock.move.line"
+          },
+          "form": {
+            "xmlid": "stock.view_move_line_form",
+            "model": "stock.move.line"
+          },
+          "search": {
+            "xmlid": "stock.stock_move_line_view_search",
+            "model": "stock.move.line"
+          },
+          "kanban": {
+            "xmlid": "stock.view_stock_move_line_kanban",
+            "model": "stock.move.line"
+          },
+          "pivot": {
+            "xmlid": "stock.view_stock_move_line_pivot",
+            "model": "stock.move.line"
+          }
+        },
+        "account": {
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_invoice_tree",
+            "model": "account.move"
+          },
+          "kanban": {
+            "xmlid": "account.view_account_move_kanban",
+            "model": "account.move"
+          },
+          "form": {
+            "xmlid": "account.view_move_form",
+            "model": "account.move"
+          },
+          "search": {
+            "xmlid": "account.view_account_invoice_filter",
+            "model": "account.move"
+          }
+        },
+        "crm": {
+          "form": {
+            "xmlid": "crm.crm_lead_view_form",
+            "model": "crm.lead"
+          },
+          "list": {
+            "xmlid": "crm.crm_case_tree_view_oppor",
+            "model": "crm.lead"
+          },
+          "kanban": {
+            "xmlid": "crm.view_crm_lead_kanban",
+            "model": "crm.lead"
+          },
+          "calendar": {
+            "xmlid": "crm.crm_case_calendar_view_leads",
+            "model": "crm.lead"
+          },
+          "search": {
+            "xmlid": "crm.view_crm_case_opportunities_filter",
+            "model": "crm.lead"
+          },
+          "graph": {
+            "xmlid": "crm.crm_lead_view_graph",
+            "model": "crm.lead"
+          },
+          "pivot": {
+            "xmlid": "crm.crm_lead_view_pivot",
+            "model": "crm.lead"
+          }
+        },
+        "project": {
+          "search": {
+            "xmlid": "project.view_task_search_form_base",
+            "model": "project.task"
+          },
+          "graph": {
+            "xmlid": "project.view_project_task_graph",
+            "model": "project.task"
+          },
+          "pivot": {
+            "xmlid": "project.view_project_task_pivot",
+            "model": "project.task"
+          },
+          "form": {
+            "xmlid": "project.view_task_form2",
+            "model": "project.task"
+          },
+          "kanban": {
+            "xmlid": "project.view_task_kanban",
+            "model": "project.task"
+          },
+          "list": {
+            "xmlid": "project.project_task_view_tree_main_base",
+            "model": "project.task"
+          },
+          "calendar": {
+            "xmlid": "project.view_task_calendar",
+            "model": "project.task"
+          }
+        },
+        "sale": {
+          "calendar": {
+            "xmlid": "sale.view_sale_order_calendar",
+            "model": "sale.order"
+          },
+          "graph": {
+            "xmlid": "sale.view_sale_order_graph",
+            "model": "sale.order"
+          },
+          "pivot": {
+            "xmlid": "sale.view_sale_order_pivot",
+            "model": "sale.order"
+          },
+          "kanban": {
+            "xmlid": "sale.view_sale_order_kanban",
+            "model": "sale.order"
+          },
+          "list": {
+            "xmlid": "sale.sale_order_tree",
+            "model": "sale.order"
+          },
+          "form": {
+            "xmlid": "sale.view_order_form",
+            "model": "sale.order"
+          },
+          "search": {
+            "xmlid": "sale.view_sales_order_filter",
+            "model": "sale.order"
+          }
+        },
+        "base": {
+          "list": {
+            "xmlid": "base.view_partner_tree",
+            "model": "res.partner"
+          },
+          "form": {
+            "xmlid": "base.view_partner_form",
+            "model": "res.partner"
+          },
+          "search": {
+            "xmlid": "base.view_res_partner_filter",
+            "model": "res.partner"
+          },
+          "kanban": {
+            "xmlid": "base.res_partner_kanban_view",
+            "model": "res.partner"
+          }
+        },
+        "wizard": {
+          "form": {
+            "xmlid": "sale.view_sale_advance_payment_inv",
+            "model": "sale.advance.payment.inv"
+          }
+        },
+        "journal_items": {
+          "form": {
+            "xmlid": "account.view_move_line_form",
+            "model": "account.move.line"
+          },
+          "kanban": {
+            "xmlid": "account.account_move_line_view_kanban",
+            "model": "account.move.line"
+          },
+          "pivot": {
+            "xmlid": "account.view_move_line_pivot",
+            "model": "account.move.line"
+          },
+          "list": {
+            "xmlid": "account.view_move_line_tree",
+            "model": "account.move.line"
+          },
+          "graph": {
+            "xmlid": "account.account_move_line_graph_date",
+            "model": "account.move.line"
+          },
+          "search": {
+            "xmlid": "account.view_account_move_line_filter",
+            "model": "account.move.line"
+          }
+        }
+      }
+    }
+  }
+}

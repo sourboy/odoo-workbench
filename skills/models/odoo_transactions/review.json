@@ -1,0 +1,74 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "fe6c326fe9a5ed1228b7f790c65721ae4ee8bfa465ddd081425b7d698ee7719c",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/anti-patterns.md": {
+      "sha256": "6ed0fea6709ee1f6ef95517f5ca41a2a7b907bbd83ebb0fc2b8c57a7b7605350",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/cache-invalidation.md": {
+      "sha256": "f18366b59b1ebe50ae90ecd1701987f3b4693243bd774f5a7c748621e1b0a16e",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/16.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/sql_db.py"
+      ]
+    },
+    "references/error-handling.md": {
+      "sha256": "b04bcaed6c1006a6b3088248ce4456082a5c57f28128307ed2f1801e5828b672",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/locking.md": {
+      "sha256": "7540c7bac4680fff2d33e2898d619732df5f4cbedf1171ca5d9d383b53cbdf96",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/15.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/sql_db.py"
+      ]
+    },
+    "references/savepoints.md": {
+      "sha256": "abeb6e77251f95075bee4337bcee350681366feb2568942263727ab84381abc9",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/15.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/sql_db.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/sql_db.py"
+      ]
+    },
+    "references/transaction-model.md": {
+      "sha256": "d2acce7ba8322a45f9a6eaf826d088ca4217a40c016d19aefb479af787bc8448",
+      "level": "guidance-reviewed",
+      "sources": []
+    }
+  }
+}

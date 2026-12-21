@@ -1,0 +1,15 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "ee9da24da37f518f4bda20cf1f3e428eea4559b150a3f0733eb620c08ce587ea",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+      ],
+      "note": "Revisión de privacidad. Solo pautas generales y ejemplos ilustrativos, sin referencias a instalaciones privadas. Aprendizaje opcional limitado a observaciones verificadas por serie, sin texto libre de notas. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

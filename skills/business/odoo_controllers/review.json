@@ -1,0 +1,17 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "2bcf618dee95ba6635d09edfe237adc443b6e93dc7850c43fb0a4377a7dc73d0",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/http.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/http.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/http.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/http.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/http.py"
+      ]
+    }
+  }
+}

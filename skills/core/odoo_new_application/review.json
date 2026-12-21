@@ -1,0 +1,19 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "16b450975f25a8e88c4c74436a3e1fa28bd0ffd15f6f2ce3351908932c966693",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/modules/loading.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/modules/loading.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/modules/loading.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/modules/loading.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/modules/loading.py"
+      ],
+      "note": "Mantiene los hooks por versión y agrega el flujo de scaffold y UX. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

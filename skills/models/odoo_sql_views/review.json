@@ -1,0 +1,36 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "a23fbf319b3d4c46fdee010aec279c8c831cbab3c342d6968373655b5ecd6332",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/anti-patterns.md": {
+      "sha256": "520889844b154347c5e809e22df519e197e18d6e844902bc9893810efbbd6169",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/comparison.md": {
+      "sha256": "39086605c98f88d181be27935fc6e09a822087449679d90ee709457b8faa2770",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/live-views.md": {
+      "sha256": "361de13d3b991602a791e38f9c7ea18965bfe90ac84511b90bf3e1b2e584e4d7",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/materialized-views.md": {
+      "sha256": "5b96a63b9cbc4efb06308cffa97f4332cf5073e6863fe0dadb5936ab1a2894af",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/security.md": {
+      "sha256": "d42f2b9f69b49941f36e66bdbbe0210f04527e24300f0cafec86592612a15fe5",
+      "level": "guidance-reviewed",
+      "sources": []
+    }
+  }
+}

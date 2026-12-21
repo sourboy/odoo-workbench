@@ -1,0 +1,18 @@
+{
+  "reviewed_on": "2026-12-16",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "1a480e3fd0d8d1fda68e57d1cec40e585382fbde98979dffe9a128f1ac38ca42",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/release.py",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/orm/models.py",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/odoo/addons/base/models/ir_access.py",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/web/static/lib/owl/owl.js"
+      ],
+      "note": "Revisión de Odoo 20.0 contra código público fijado; los fragmentos aún requieren prueba en servidor. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

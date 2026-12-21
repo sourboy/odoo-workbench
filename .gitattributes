@@ -1,0 +1,6 @@
+# Review digests refer to the exact catalogue bytes on every OS.
+skills/** text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.in text eol=lf

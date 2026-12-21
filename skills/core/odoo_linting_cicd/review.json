@@ -1,0 +1,39 @@
+{
+  "reviewed_on": "2026-12-16",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "f4ca42bd5f8e4a82eecaa9d007968d74b5e3f85c90edbae94522c3d6f7ffb80c",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Enlaza plantilla práctica de pipeline CI/CD (GitHub Actions y GitLab CI) junto a la matriz de security-gates."
+    },
+    "references/security-gates.md": {
+      "sha256": "8fa182461a7cb1c2654ee093d67897301d71062a7b00bd1c10813c9b3e975bdb",
+      "level": "source-reviewed",
+      "sources": [
+        "https://docs.github.com/en/actions/reference/security/secure-use",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.gitlab.com/ci/yaml/",
+        "https://docs.docker.com/build/building/secrets/",
+        "https://docs.docker.com/reference/cli/docker/compose/config/",
+        "https://docs.docker.com/engine/security/",
+        "https://trivy.dev/docs/latest/configuration/others/",
+        "https://trivy.dev/docs/latest/configuration/reporting/",
+        "https://www.odoo.com/documentation/19.0/developer/reference/addons/testing.html"
+      ],
+      "note": "Política de entrega por etapas. La CLI y el script son controles de Compose y Trivy independientes del ORM. No certifican Odoo ni el host. CLI odoo-dev independiente del transporte MCP."
+    },
+    "references/cicd-pipeline.md": {
+      "sha256": "9f55fe1e0235c532af7de19b4cce24fb23761566be1ddfa61d768550f62cccc4",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://docs.github.com/en/actions/reference/security/secure-use",
+        "https://docs.gitlab.com/ci/yaml/",
+        "https://docs.docker.com/reference/cli/docker/compose/config/",
+        "https://www.odoo.com/documentation/19.0/developer/reference/addons/testing.html"
+      ],
+      "note": "Plantilla orientativa de CI/CD en 4 etapas para addons Odoo; fijar SHAs, digests y probar en runner aislado del proyecto."
+    }
+  }
+}

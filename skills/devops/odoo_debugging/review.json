@@ -1,0 +1,87 @@
+{
+  "reviewed_on": "2026-12-15",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "bd9a106e1a7df6f84afba41ecfe8c2e74b2f5970b8a0e96cae21f86bbd4be992",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/diagnosing-bugs"
+      ],
+      "note": "Proceso de triaje y control para intentar refutar una hipótesis. La causa requiere evidencia del proyecto. Incluye comprobaciones por serie y casos sin versión confirmada. Aprendizaje opcional limitado a observaciones verificadas por serie, sin texto libre de notas. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/evidence-template.md": {
+      "sha256": "0670690905bf5808a7a3b166fed0d3e0fd67b1af2432a838caf1b7f83a6f934c",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    },
+    "references/performance.md": {
+      "sha256": "b751300a0fe4f59899c268c2eb1253ea4a5dce6fe7ce55e9af343f310481aba5",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/18.0/developer/reference/backend/performance.html",
+        "https://www.postgresql.org/docs/17/sql-explain.html"
+      ],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    },
+    "references/transactions-jobs.md": {
+      "sha256": "f12ee4ba6c9ffe017e23753260a36cae8492c6c64aac7a539d0b9213c0be8435",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/OCA/queue/blob/45bc009c6c213507a25d2ad0a26955ebd774bd43/queue_job/tests/common.py",
+        "https://github.com/OCA/queue/blob/45bc009c6c213507a25d2ad0a26955ebd774bd43/queue_job/models/base.py",
+        "https://github.com/OCA/queue/blob/18.0/queue_job/readme/CONFIGURE.md",
+        "https://www.postgresql.org/docs/17/monitoring-stats.html",
+        "https://www.postgresql.org/docs/17/functions-info.html",
+        "https://www.postgresql.org/docs/17/errcodes-appendix.html"
+      ],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    },
+    "references/triage.md": {
+      "sha256": "1d15814bfe4f003a7a2faa0e6be1e272182135df3dc0a04a54b19765e4b0c179",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/18.0/developer/reference/user_interface/view_architectures.html",
+        "https://www.odoo.com/documentation/18.0/developer/reference/backend/security.html",
+        "https://www.odoo.com/documentation/18.0/developer/howtos/company.html"
+      ],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    },
+    "references/regression.md": {
+      "sha256": "c126dcc58973d582ecc4f09c2778d370ec6f5b6df1786c1f906b77f263f34a10",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/18.0/developer/tutorials/unit_tests.html",
+        "https://github.com/OCA/queue/blob/18.0/.github/workflows/test.yml",
+        "https://oca.github.io/OpenUpgrade/"
+      ],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    },
+    "references/diagnostico-19.md": {
+      "sha256": "6012abf311713a243812916a4fa9f229e329032b80b8e7542629c896edf5a09c",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_config_parameter.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/res_config.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_http.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_attachment.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields_numeric.py",
+        "https://github.com/odoo/odoo/blob/19.0/addons/hr/models/hr_employee.py",
+        "https://github.com/odoo/odoo/blob/19.0/addons/web/models/ir_http.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tools/config.py"
+      ],
+      "note": "Orientación para Odoo 19. Se contrastaron los puntos de entrada del ORM, HTTP, configuración, adjuntos y empleados en el código local. Falta reproducirlos en cada instalación.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/lotes-y-conciliacion.md": {
+      "sha256": "95bf946eb9d3c6aa548f39c47e023a2064616e447f5e4e99ccd0a3239cf5db06",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Escenarios sintéticos con controles de latencia, concurrencia y respuestas parciales. Validar contra el contrato y la serie de destino.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

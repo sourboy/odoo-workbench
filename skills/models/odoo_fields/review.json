@@ -1,0 +1,19 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "dd0c53be3b70a2757027656b51042a48611627fb2212349346fad5c009bf7a18",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields.py"
+      ],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

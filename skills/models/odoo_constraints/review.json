@@ -1,0 +1,18 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "30359290308827b2e3a59d6f0df06df5825a93c03a9578c5fb86e0b38e79f30c",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/models.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/table_objects.py"
+      ]
+    }
+  }
+}

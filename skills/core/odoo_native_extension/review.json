@@ -1,0 +1,29 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "758398d77f35761ce17a6313a7c41b8bf98356a363a53a1cd7e6bb55faefd53b",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/cases.md": {
+      "sha256": "60656c056c54009832755fd029c7ac425f4f6de9870a6d93fd194c0b26f8e3db",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/reuse.md": {
+      "sha256": "40f7a3bb6e9571381c5892519ac04ad58b6d37e98753f075ffb1d92b9c7df159",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/orgs/OCA/repositories",
+        "https://apps.odoo.com/apps/modules",
+        "https://github.com/OCA/odoo-community.org/blob/master/website/Contribution/CONTRIBUTING.rst",
+        "https://github.com/OCA/odoo-community.org/blob/master/website/Contribution/oca_repository_policy.rst"
+      ],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    }
+  }
+}

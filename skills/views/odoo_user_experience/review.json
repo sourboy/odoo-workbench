@@ -1,0 +1,80 @@
+{
+  "documents": {
+    "SKILL.md": {
+      "sha256": "a795c1c5a4318c554cb7dca57646a3d4e373f84397acccea72a09f70d03eded2",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Revisión de UX para backend Odoo, basada en vistas y fuentes primarias. P1. Orientación a partir de historial anonimizado de 18 y pruebas aisladas. El alcance probado se indica por caso. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-19"
+    },
+    "references/feedback.md": {
+      "sha256": "75230b42647cc204e08ceb143971489840b3f381103849eff68a9c92f3748d05",
+      "level": "source-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/18.0/developer/reference/frontend/javascript_reference.html",
+        "https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/webclient/actions/client_actions.js",
+        "https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/core/notifications/notification_service.js",
+        "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/web/static/src/webclient/actions/client_actions.js"
+      ],
+      "note": "Revisión de Odoo 20.0 contra código público fijado; los fragmentos aún requieren prueba en servidor."
+    },
+    "references/native-views.md": {
+      "sha256": "4b0f4b01aeef7e99d036f45ab5261ecbff45838934b8237aecc8bd7ca20174e7",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/18.0/addons/sale/views/sale_order_views.xml",
+        "https://github.com/odoo/odoo/blob/18.0/addons/crm/views/crm_lead_views.xml",
+        "https://github.com/odoo/odoo/blob/18.0/addons/stock/views/stock_move_line_views.xml",
+        "https://www.odoo.com/documentation/18.0/developer/reference/user_interface/view_architectures.html",
+        "https://github.com/OCA/web/tree/18.0/web_responsive",
+        "https://github.com/OCA/web/tree/18.0/web_m2x_options",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/sale/views/sale_order_views.xml",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/crm/views/crm_lead_views.xml",
+        "https://github.com/odoo/odoo/blob/3b0ff1baee5ce2563b6aeb37eba7bcd5c29ece8f/addons/web/static/lib/owl/owl.js"
+      ],
+      "note": "Revisión de Odoo 20.0 contra código público fijado; los fragmentos aún requieren prueba en servidor."
+    },
+    "references/review.md": {
+      "sha256": "1b3e879493be1a315f6f40bf0d7d61b5bd66e6604972518b253c328331db919c",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "https://github.com/wwewtech/anti-slop-design",
+        "https://github.com/romanveselovski/agents-frontend-rules",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "https://www.odoo.com/documentation/18.0/developer/reference/backend/testing.html"
+      ],
+      "note": "Revisión de UX para backend Odoo, basada en vistas y fuentes primarias."
+    },
+    "references/widgets-por-version.md": {
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/3a28e5b0adbb36bdb1155a6854cdfbe4e7f9b187/addons/web/static/src/legacy/js/fields/field_registry.js",
+        "https://github.com/odoo/odoo/blob/4573ababae59e0cc5ad7780af488b0223ea7288f/addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+        "https://github.com/odoo/odoo/blob/4573ababae59e0cc5ad7780af488b0223ea7288f/addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+        "https://github.com/odoo/odoo/blob/17.0/addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+        "https://github.com/odoo/odoo/blob/17.0/addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+        "https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+        "https://github.com/odoo/odoo/blob/18.0/addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+        "https://github.com/odoo/odoo/blob/19.0/addons/web/static/src/views/fields/badge_selection/badge_selection_field.js",
+        "https://github.com/odoo/odoo/blob/19.0/addons/web/static/src/views/fields/remaining_days/remaining_days_field.js",
+        "https://github.com/odoo/odoo/blob/7ca79ae4c688ebdcba2134fb33988212e46dbd2d/addons/web/static/src/views/fields/relative_date/relative_date_field.js",
+        "https://github.com/odoo/odoo/blob/7ca79ae4c688ebdcba2134fb33988212e46dbd2d/addons/web/static/src/views/fields/badges_selection/badges_selection_field.js",
+        "https://github.com/odoo/odoo/blob/7ca79ae4c688ebdcba2134fb33988212e46dbd2d/addons/web/static/src/views/fields/badges_many2one/badges_many2one_field.js"
+      ],
+      "note": "Registro revisado por serie. Los fragmentos requieren comprobar el campo, opciones y cliente del proyecto.",
+      "sha256": "79d71ca4ef96b9d995f3641e1ae8a12abda201fbd26fd10005d22c221391930f"
+    },
+    "references/importes-grandes.md": {
+      "sha256": "e40d06b045d68bf3ccbca7487f1b51ca42972bfc952fd90fd9ba11789e5c9fdc",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "P1. Orientación a partir de historial anonimizado de 18 y pruebas aisladas. El alcance probado se indica por caso.",
+      "reviewed_on": "2026-12-17"
+    }
+  },
+  "runtime_validation": "not-run",
+  "reviewed_on": "2026-12-16"
+}

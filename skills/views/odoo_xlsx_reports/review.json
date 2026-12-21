@@ -1,0 +1,15 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "0deaff9d1ba92309d965e9ac7fa871cb5b6521526bb813436f83689af50a6ef1",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/OCA/reporting-engine/blob/18.0/report_xlsx/report/report_abstract_xlsx.py"
+      ],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

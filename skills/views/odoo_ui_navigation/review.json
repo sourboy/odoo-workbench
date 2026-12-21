@@ -1,0 +1,17 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "66e8adb1c0f1fe415a52e8ceec4b0017cf32e5fa3df7280b36c904fa6e1d5927",
+      "level": "source-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/15.0/developer/reference/user_interface/view_architectures.html",
+        "https://www.odoo.com/documentation/16.0/developer/reference/user_interface/view_architectures.html",
+        "https://www.odoo.com/documentation/17.0/developer/reference/user_interface/view_architectures.html",
+        "https://www.odoo.com/documentation/18.0/developer/reference/user_interface/view_architectures.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures.html"
+      ]
+    }
+  }
+}

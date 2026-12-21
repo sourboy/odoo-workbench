@@ -1,0 +1,35 @@
+{
+  "reviewed_on": "2026-12-16",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "dd7f761ea74e2dcd3511fd557bc3132f26587f13c281066e413f7f777a1ddfc3",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.postgresql.org/download/",
+        "https://www.odoo.com/documentation/19.0/es/administration/on_premise/source.html",
+        "https://docs.docker.com/compose/how-tos/use-secrets/",
+        "https://docs.docker.com/engine/security/",
+        "https://www.odoo.com/documentation/19.0/es/administration/on_premise/deploy.html"
+      ],
+      "note": "Documenta coexistencia de mono-ambiente separado y Ambiente Completo (Hub), con entrega automática de AMBIENTE.md, AGENTS.md y docs/."
+    },
+    "references/primer-proyecto.md": {
+      "sha256": "315688a37c3cee11bc586be8205253ad29d66b71de6f5f6926f38980faf05f92",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.postgresql.org/download/",
+        "https://www.odoo.com/documentation/19.0/es/administration/on_premise/source.html",
+        "https://setuptools.pypa.io/en/latest/history.html",
+        "https://www.postgresql.org/docs/17/libpq-pgpass.html",
+        "https://github.com/OCA/reporting-engine/blob/18.0/report_xlsx/__manifest__.py",
+        "https://www.odoo.com/documentation/18.0/es/developer/tutorials/setup_guide.html",
+        "https://github.com/OCA/oca-addons-repo-template/blob/master/copier.yml",
+        "https://www.postgresql.org/docs/17/app-createuser.html",
+        "https://docs.docker.com/compose/how-tos/use-secrets/",
+        "https://www.odoo.com/documentation/19.0/es/administration/on_premise/deploy.html"
+      ],
+      "note": "Guía multi-OS con mono-ambiente separado y Ambiente Completo (Hub), entrega automática de AMBIENTE.md, AGENTS.md y docs/."
+    }
+  }
+}

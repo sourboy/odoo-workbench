@@ -1,0 +1,36 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "9fb2d173464c09b31d8e5560ea202e7b7c603d9b6b2148129eb88e61e662003e",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/assets-bundles-dark-mode.md": {
+      "sha256": "8c88c03bd80d7df169fc3c616ac3ebe61a77519a329b01bad1e5b695cff0a12d",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/bootstrap5-cheatsheet.md": {
+      "sha256": "d535688e127ef06e427c518ab618aba67f4a0414019a79f1dad8b12e95d0dcf6",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/bs4-to-bs5-map.md": {
+      "sha256": "ccc2bc8813c68f66b73d9d505f3e4a710043066dff6a5348b76c96d722706943",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/pdf-reports.md": {
+      "sha256": "6b6b8b5d26f9a1c91c37cbd9771c781a5aa9ad065afcd0ac417b275e5d090a83",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/qweb-owl-patterns.md": {
+      "sha256": "82c8290d40449a44c0007f7318da0c738770328d42c9f0379e737d75fcbea9cc",
+      "level": "guidance-reviewed",
+      "sources": []
+    }
+  }
+}

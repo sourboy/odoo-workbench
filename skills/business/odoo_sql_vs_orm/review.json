@@ -1,0 +1,13 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "62cc19253f8a9fcc5185146caf56a0388259a17d243dbd3a1c31d3b544c08df6",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": " Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

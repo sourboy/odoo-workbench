@@ -1,0 +1,40 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "4843e5ea023e326cdb57259ca8da3d97e72815ce0e5149bdca2d14b4c7447560",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/composite-indexes.md": {
+      "sha256": "81407eae6c968eb6799fff99d8c3a9fb224e5a54e7e08d30f38b50e3c83e9b74",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/table_objects.py"
+      ]
+    },
+    "references/explain-analyze.md": {
+      "sha256": "e89fa878e76badbea43965c429d239ac26086a63309eb65c48e99c1f8aee879c",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/maintenance.md": {
+      "sha256": "24cf1b30e855e7e17ccf195e8dfadb3a5d304fa6e02f6ba921cffcdedde73262",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/orm-indexes.md": {
+      "sha256": "d40e6c72496faa8cefa1e7435cda2db4141f0742556068aa89c404be53bde030",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/16.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/fields.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/fields.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/orm/table_objects.py"
+      ]
+    }
+  }
+}

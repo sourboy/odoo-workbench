@@ -1,0 +1,207 @@
+"""Curated Spanish and English task routing."""
+_INTENT_MAP: list[tuple[tuple[str, ...], list[str]]] = [
+    (("graphify", "grafo de dependencias", "mapa de arquitectura", "mapa de dependencias"),
+     ["business/odoo_module_interaction", "core/odoo_architecture"]),
+    (("context7", "documentacion por version"), ["core/odoo_version_knowledge", "core/odoo_native_extension"]),
+    (("obsidian", "documentacion automatica"), ["core/odoo_knowledge_maintenance"]),
+    (("plan de mejora", "ingenieria por etapas", "addy osmani"),
+     ["core/odoo_task_generation", "core/odoo_review_audit"]),
+    (("strix", "pruebas defensivas"), ["business/odoo_security_introduction", "devops/odoo_testing_core"]),
+    (("entorno de desarrollo", "entorno local", "organizar carpetas", "varios proyectos",
+      "diferentes versiones", "entorno virtual", "workspace", "development environment",
+      "addons_path", "addons enterprise", "carpetas de odoo", "primer proyecto", "programador novato"),
+     ["devops/odoo_workspace"]),
+    (("flujo de desarrollo", "flujo de trabajo", "workflow", "personalizar flujo", "cuestionar diseno", "contraejemplo", "tdd vertical"),
+     ["core/odoo_task_generation"]),
+    (("api inventada", "api inexistente", "fuente local", "codigo fuente", "migracion", "verificar metodos"),
+     ["core/odoo_version_knowledge"]),
+    (("riesgo del modulo", "riesgo de entrega", "bloquear entrega", "filestore", "evidencia de entrega"),
+     ["core/odoo_linting_cicd", "core/odoo_review_audit"]),
+    (("nativo", "native", "sin sobrescribir", "sin sobreescribir", "sin override", "aplicacion"),
+     ["core/odoo_native_extension"]),
+    (("secuencias dispersas", "memoryerror", "made_sequence_gap", "huecos de secuencia", "cola de reintentos"),
+     ["business/odoo_bigdata_patterns"]),
+    (("peerdb", "replacingmergetree", "paginacion clickhouse", "fallback clickhouse"),
+     ["business/odoo_analytics_pipeline"]),
+    (("big data", "bigdata", "millones", "clickhouse", "warehouse", "etl", "cdc", "analitica"),
+     ["business/odoo_bigdata_patterns", "business/odoo_analytics_pipeline"]),
+    (("caso real", "leccion", "alimentar skill", "contribuir", "case study", "llm wiki", "wiki", "bitacora", "documentar caso"),
+     ["core/odoo_knowledge_maintenance"]),
+    (("preflight", "antes de produccion", "antes de pasar a prod", "revisar cambios", "codigo generado por ia",
+      "revision de ia", "sin inventos", "antes de entregar", "revisar diff"),
+     ["core/odoo_review_audit"]),
+        # Review / audit workflow
+        (("review", "audit", "code review", "review module", "audit module", "upgrade readiness",
+          "technical debt", "regression risk", "revisar modulo", "auditar modulo", "auditoria", "revision"),
+        ["core/odoo_review_audit", "core/odoo_standards_compliance_plan"]),
+    # Standards gap / compliance planning
+    (("compliance", "compliance plan", "standards", "gap analysis", "readiness", "remediation",
+     "plan de cumplimiento", "cumplir estandares", "brecha", "faltante", "roadmap", "plan de auditoria"),
+    ["core/odoo_standards_compliance_plan", "core/odoo_review_audit"]),
+    # Version-specific rules / breaking changes
+        (("version", "breaking change", "compatibility", "what changed", "changed between", "difference between",
+            "diferencia entre", "que cambio", "odoo 17", "odoo 18", "odoo 19", "attrs", "states",
+            "name_get", "owl version", "version-specific", "cambio de version", "compatibilidad", "deprecado"),
+    ["core/odoo_version_knowledge"]),
+    # Fields & computed logic
+    (("computed", "compute", "@api.depends", "store=true", "inverse", "onchange", "campo calculado"),
+     ["models/odoo_fields"]),
+    (("field", "char", "integer", "float", "date", "boolean", "binary", "html", "monetary", "selection", "campo"),
+     ["models/odoo_fields"]),
+    # Relational fields
+    (("many2one", "one2many", "many2many", "relational", "foreign key", "relacionar", "relacion"),
+     ["models/odoo_model_relations"]),
+    # Constraints & validation
+    (("constraint", "constrains", "ondelete", "sql constraint", "unique", "validation", "validacion", "restriccion"),
+     ["models/odoo_constraints"]),
+    # ORM operations
+    (("odoo orm", "create record", "write record", "unlink", "search domain", "browse", "read_group", "recordset", "buscar registros", "filtrar registros"),
+     ["models/odoo_orm_api"]),
+    # Wizards / popups
+    (("wizard", "transientmodel", "popup", "dialog", "transient", "ventana emergente"),
+     ["models/odoo_wizards"]),
+    # Inheritance & extension
+    (("inherit", "extend", "override", "mixin", "_inherit", "_inherits", "xpath", "heredar", "extender", "sobreescribir"),
+     ["models/odoo_inheritance"]),
+    # Model patterns
+    (("sudo", "ensure_one", "with_context", "with_company", "access pattern", "patron", "singleton"),
+     ["models/odoo_model_patterns"]),
+    # Multi-company
+    (("multi-company", "multicompany", "company_id", "company_ids", "check_company", "multiempresa", "multi empresa"),
+     ["models/odoo_multi_company"]),
+    (("modulo existente", "addon existente", "addons oca", "reusar modulo",
+      "alternativa oca", "existing addon", "reuse addon", "community addon"),
+     ["core/odoo_native_extension"]),
+    (("traducir", "traduccion", "traducciones", "i18n", "translate", "translation"),
+     ["core/odoo_translation"]),
+    (("duplicado", "duplicados", "duplicate", "duplicates"),
+     ["models/odoo_constraints"]),
+    (("acceso", "ir.rule", "record rule", "reglas de registro"),
+     ["business/odoo_security_introduction"]),
+    (("experiencia de usuario", "ux", "usabilidad", "widget", "widgets", "distribucion de vistas", "diseño de vistas", "notificacion", "notificaciones",
+      "menus", "menu", "interfaz amigable", "user experience", "notification"),
+     ["views/odoo_user_experience"]),
+    # New module scaffold
+    (("new module", "scaffold", "manifest", "__manifest__", "directory structure", "create module",
+      "nuevo modulo", "crear modulo", "estructura modulo", "desde cero"),
+     ["core/odoo_new_application"]),
+    # Architecture overview
+    (("architecture", "three-tier", "module structure", "editions", "arquitectura"),
+     ["core/odoo_architecture"]),
+    # Best practices & coding standards
+    (("best practice", "naming", "convention", "import order", "forbidden", "oca standard",
+      "buenas practicas", "convención", "estandar"),
+     ["core/odoo_best_practices"]),
+    # Core ORM decorators & super()
+    (("super", "decorator", "api.model", "api.onchange", "framework", "core development"),
+     ["core/odoo_core_development"]),
+    # Linting & CI/CD
+    (("pylint", "pre-commit", "ci", "github actions", "linting", "lint", "cicd", "flake8"),
+     ["core/odoo_linting_cicd"]),
+    (("ci/cd", "ci-cd", "devsecops", "pipeline", "trivy", "sbom", "security gate", "gitlab ci",
+      "antes de desplegar", "desplegar", "despliegue", "deploy", "deployment", "devops", "release",
+      "seguridad docker", "seguridad de docker", "docker security", "docker hardening"),
+     ["core/odoo_linting_cicd", "devops/odoo_infrastructure"]),
+    # Task generation & planning
+    (("task", "atomic", "tdd", "impact analysis", "planning", "breakdown", "planificar", "tareas"),
+     ["core/odoo_task_generation"]),
+    # Views — list/form/search
+    (("form view", "list view", "tree view", "search view", "activity view", "calendar view",
+      "vista formulario", "vista lista"),
+     ["views/odoo_views_basic"]),
+    # Kanban & QWeb
+    (("kanban", "qweb", "t-if", "t-foreach", "t-attf", "kanban card", "tarjeta"),
+     ["views/odoo_qweb_kanban"]),
+    # Buttons & server actions
+    (("button", "action", "server action", "confirm dialog", "object button", "boton", "accion"),
+     ["views/odoo_actions_buttons"]),
+    # Menus & navigation
+    (("menu", "act_window", "navigation", "ir.actions", "window action", "menu item", "navegacion"),
+     ["views/odoo_ui_navigation"]),
+    # Stat buttons & UI widgets
+    (("stat button", "widget", "decoration", "handle", "smart button", "boton estadistica"),
+     ["views/odoo_ui_improvements"]),
+    # Reports PDF
+    (("report", "pdf", "qweb report", "ir.actions.report", "paperformat", "reporte", "informe"),
+     ["views/odoo_reports"]),
+        # XLSX / Excel reports
+        (("xlsx", "excel", "spreadsheet", "report_xlsx", "excel report", "xlsx report", "export excel",
+            "reporte excel", "reporte xlsx", "exportar excel", "hoja de calculo"),
+         ["views/odoo_xlsx_reports"]),
+    # OWL / JavaScript frontend
+    (("owl", "javascript", "frontend", "component", "reactive", "asset bundle", "js", "componente owl"),
+     ["views/odoo_owl_frontend"]),
+    # Bootstrap / CSS / SCSS standards
+    (("bootstrap", "scss", "css", "bs4", "bs5", "data-toggle", "dark mode", "utility class",
+      "col-xs", "hoja de estilo", "estilos", "clase css", "clases bootstrap"),
+     ["views/odoo_frontend_bootstrap"]),
+    # Website design, themes and site audit
+    (("sitio web", "sitios web", "pagina web", "paginas web", "website", "landing", "landing page",
+      "pagina de inicio", "homepage", "diseño web", "web design", "tema del sitio", "tema web",
+      "website theme", "theme", "snippet", "snippets", "paleta de colores", "color palette",
+      "auditar sitio", "auditoria web", "portal de clientes", "empresarial con estilo"),
+     ["views/odoo_website_design"]),
+    # HTTP Controllers & API
+    (("controller", "http", "route", "json api", "website route", "csrf", "endpoint", "api rest", "controlador"),
+     ["business/odoo_controllers"]),
+    # Security & ACLs
+    (("security", "acl", "access rights", "groups", "record rule", "ir.model.access",
+      "seguridad", "permisos", "grupos", "regla de acceso"),
+     ["business/odoo_security_introduction"]),
+    # Cross-module logic
+    (("impact", "impact analysis", "change impact", "downstream", "regresion", "regresiones",
+      "verificacion de cambios", "verificar cambios", "impacto", "entre modulos", "otro modulo",
+      "otro reporte", "dependencias inversas", "rompio el reporte", "afecta a"),
+     ["business/odoo_module_interaction", "devops/odoo_testing_core"]),
+    (("module interaction", "cross-module", "command api", "hooks", "oninstall", "dependency",
+      "interaccion modulos", "hooks modulo"),
+     ["business/odoo_module_interaction"]),
+    # Performance & optimization
+    (("performance", "optimization", "optimize", "batch", "prefetch", "n+1", "slow query", "slow orm", "index", "query optimization",
+      "rendimiento", "optimizar", "lento", "query lento"),
+     ["business/odoo_performance_patterns"]),
+        # SQL vs ORM for heavy data
+        (("sql", "orm vs sql", "raw sql", "heavy data", "too much data", "accounting report", "account.move.line",
+            "sql view", "analytical", "ledger", "consulta sql", "mucha data", "demasiados registros", "contabilidad"),
+         ["business/odoo_sql_vs_orm", "business/odoo_performance_patterns"]),
+    # Big Data / High-Volume
+        (("bigdata", "high volume", "millions", "massive", "too much data", "demasiados", "masivo"),
+     ["business/odoo_bigdata_patterns"]),
+        (("store=true", "computed store", "recompute", "bulk recompute"),
+     ["business/odoo_bigdata_patterns", "models/odoo_fields"]),
+        (("batch", "bulk", "lote", "masivo"),
+     ["business/odoo_bigdata_patterns", "business/odoo_performance_patterns"]),
+        (("queue job", "async", "background", "cron", "scheduler"),
+     ["business/odoo_async_jobs"]),
+        (("index", "btree", "trigram", "performance index"),
+     ["models/odoo_indexing_strategy"]),
+        (("profiling", "--log-sql", "query count", "slow query", "performance"),
+     ["devops/odoo_profiling"]),
+        (("sql view", "materialized view", "auto=false", "reporting"),
+     ["models/odoo_sql_views", "business/odoo_sql_vs_orm"]),
+        (("savepoint", "transaction", "commit", "invalidate", "cache"),
+     ["models/odoo_transactions"]),
+        (("mixin", "mail.thread", "chatter", "activity"),
+     ["models/odoo_mixins"]),
+    # Architect & design decisions
+    (("architect", "design", "scalable", "anti-pattern", "large scale", "decision",
+      "arquitecto", "diseño", "escalable", "patron arquitectura"),
+     ["business/odoo_architect_engineer"]),
+    # Testing
+    (("test", "unittest", "transactioncase", "form helper", "mock", "freeze_time",
+      "prueba", "test unitario", "testing", "tdd", "test driven development"),
+     ["devops/odoo_testing_core"]),
+    # Migrations
+    (("migration", "upgrade", "migrate", "openupgrade", "version upgrade",
+      "migracion", "actualizar version"),
+     ["devops/odoo_migrations"]),
+    (("seguridad docker", "seguridad de docker", "seguridad linux", "seguridad en linux",
+      "docker security", "docker hardening", "hardening", "docker.sock", "firewall", "rootless"),
+     ["devops/odoo_infrastructure"]),
+    # Infrastructure & deployment
+    (("infrastructure", "deploy", "docker", "nginx", "workers", "postgresql config",
+      "server", "infraestructura", "despliegue", "produccion", "tuning postgres",
+      "configurar postgresql", "configurar base de datos", "postgresql dedicado",
+      "pool de conexiones", "db_maxconn", "max_connections", "work_mem", "shared_buffers", "shm_size"),
+     ["devops/odoo_infrastructure"]),
+]

@@ -1,0 +1,92 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import time
+from unittest.mock import patch
+
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import TransactionCase
+
+from .. import wizard
+
+
+class TestInstallationWizard(TransactionCase):
+    def setUp(self):
+        super().setUp()
+        self.module = self.env["ir.module.module"].search([
+            ("state", "=", "uninstalled"), ("to_buy", "=", False),
+        ], limit=1)
+        self.assertTrue(self.module)
+
+    def _open(self):
+        action = self.module.action_odoo_dev_setup()
+        self.assertEqual(action["target"], "new")
+        self.assertEqual(self.module.state, "uninstalled")
+        return self.env[action["res_model"]].browse(action["res_id"])
+
+    def test_apps_views(self):
+        for ref, kind in (("base.module_form", "form"), ("base.module_view_kanban", "kanban"),
+                          ("base.module_tree", "tree" if wizard.SERIES == "17.0" else "list")):
+            view = self.module.get_view(view_id=self.env.ref(ref).id, view_type=kind)
+            self.assertIn("action_odoo_dev_setup", view["arch"])
+            self.assertIn("button_immediate_install", view["arch"])
+
+    def test_no_receipt_and_non_admin_blocked(self):
+        with patch.dict(wizard.os.environ, ODOO_DEV_LAB="", ODOO_DEV_APPROVALS=""):
+            form = self._open()
+            self.assertFalse(form.allowed)
+            form.acknowledged = True
+            with self.assertRaises(UserError):
+                form.action_confirm()
+        with self.assertRaises(AccessError):
+            self.module.with_user(self.env.ref("base.public_user")).action_odoo_dev_setup()
+
+    def test_lab_review_customization_and_native_handoff(self):
+        with patch.dict(wizard.os.environ, ODOO_DEV_LAB="1", ODOO_DEV_APPROVALS=""):
+            form = self._open()
+            self.assertTrue(form.allowed)
+            form.flow = "bigdata"
+            self.assertIn("measure", form.steps)
+            with self.assertRaises(UserError):
+                form.action_confirm()
+            form.write({"customize": True, "custom_steps": "inspect,measure,gate", "acknowledged": True})
+            self.assertIn("3.", form.steps)
+            with patch.object(type(self.module), "button_immediate_install", return_value={"type": "ok"}) as native:
+                self.assertEqual(form.action_confirm(), {"type": "ok"})
+                native.assert_called_once()
+
+    def test_recheck_before_activation(self):
+        proof = {"flow": "migration", "fingerprint": "a" * 64, "risk": "high"}
+        with patch.dict(wizard.os.environ, ODOO_DEV_LAB=""), patch.object(wizard, "approval", return_value=proof):
+            form = self._open()
+            self.assertTrue(form.allowed)
+            form.acknowledged = True
+            with self.assertRaises(UserError):
+                form.action_confirm()
+            form.previous_series = "18.0" if wizard.SERIES != "18.0" else "17.0"
+            form.previous_path = "/odoo-source"
+            with patch.object(wizard, "approval", return_value={}):
+                with self.assertRaises(UserError):
+                    form.action_confirm()
+
+    def test_trusted_receipt_bound_to_module_content(self):
+        with TemporaryDirectory() as tmp:
+            addon = Path(tmp) / self.module.name
+            addon.mkdir()
+            code = addon / "demo.py"
+            code.write_text("value = 42")
+            receipt = {"addon": self.module.name, "series": wizard.SERIES,
+                       "expires_at": int(time.time()) + 300, "sha256": wizard.tree_hash(addon),
+                       "fingerprint": "f" * 64, "artifact": "sha256:" + "e" * 64,
+                       "flow": "report", "steps": ["inspect", "render", "gate"], "risk": "medium"}
+            (Path(tmp) / (self.module.name + ".json")).write_text(json.dumps(receipt))
+            with patch.dict(wizard.os.environ, ODOO_DEV_APPROVALS=tmp), patch.object(
+                    wizard, "get_module_path", return_value=str(addon)):
+                form = self._open()
+                self.assertTrue(form.allowed)
+                self.assertEqual(form.flow, "report")
+                self.assertTrue(form.customize)
+                form.acknowledged = True
+                code.write_text("value = 43")
+                with self.assertRaises(UserError):
+                    form.action_confirm()

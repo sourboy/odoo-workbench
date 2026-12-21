@@ -1,0 +1,12 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "29877165e48fad5df9ac39a8510489b2b925ecc1004f5d4826374bd11313f889",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Revisión de diagnóstico, reutilización y criterios de validación. Las pruebas runtime dependen del stack objetivo."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "a707fe6e88456acf56628bdc269616eb278d1ee4ff381500294b69b4f0f83b12",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Integración de documentación histórica de infraestructura con alcance PostgreSQL 17, Odoo 18 y validación por entorno. P1. Orientación a partir de historial anonimizado de 18 y pruebas aisladas. El alcance probado se indica por caso. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/incremental.md": {
+      "sha256": "02aed2545eb93bb79b010cbab0c08229dd63365a4041b60721e27fa818893bbc",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/casos-clickhouse.md": {
+      "sha256": "6ba4c8c8de9094f7deafd7dec602fc567c6e65d58994b79bbde0cf700cd32c6c",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "P1. Orientación a partir de historial anonimizado de 18 y pruebas aisladas. El alcance probado se indica por caso. Añade una comprobación de la instantánea y el alcance fiscal antes de comparar saldos.",
+      "reviewed_on": "2026-12-18"
+    }
+  }
+}

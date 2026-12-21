@@ -1,0 +1,27 @@
+{
+  "reviewed_on": "2026-12-16",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "3ac74a3c38f90720ce2c32192662e7e95d00637c2668f7b689d0c56f8aea49fe",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://github.com/cursor/plugins/tree/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/interrogate",
+        "https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/tdd",
+        "https://github.com/garrytan/gstack/tree/f734b468a282d88cbfe40612012b2e78b6dfe342/plan-eng-review"
+      ],
+      "note": "Diseño y pruebas observables en plan.challenge. Orientación de proceso, sin resultados de Odoo. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/development-workflows.md": {
+      "sha256": "cf268f06687c10f211abee968518e13c2451ded0988bdec07eab0e72f6a7dfe4",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/19.0/administration/on_premise/source.html",
+        "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/08_compute_onchange.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/upgrades/upgrade_utils.html",
+        "https://www.odoo.com/documentation/19.0/developer/reference/cli.html"
+      ]
+    }
+  }
+}

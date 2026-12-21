@@ -1,0 +1,74 @@
+{
+  "reviewed_on": "2026-12-15",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "b0c7baeae55e1a3fc1b8c1e774093c2337d00c1a5dd11d376a494bbcc5070bf5",
+      "level": "guidance-reviewed",
+      "sources": [],
+      "note": "Recorrido de debugging, TDD y despliegue; Docker local 19 y criterios de promoción. Se añade una pauta de verificación específica del área.",
+      "reviewed_on": "2026-12-18"
+    },
+    "references/anti-patterns.md": {
+      "sha256": "e1aadf2ec4d145f6188a67b57e4c82cccb41c36b3ec5591f90c0c14479478af7",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/assertions.md": {
+      "sha256": "47f38666752540810e5ad616c313d0d807b3507a70e80076a0bf98817acf9253",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/form-helper.md": {
+      "sha256": "d4245121a748e851c51c24186acb8dd17af457d85cedca450a25e82d798c7d8a",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/15.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/tests/form.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/tests/form.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tests/form.py"
+      ]
+    },
+    "references/mocking.md": {
+      "sha256": "64ee881f922565dc2057a6b940557ce5a26bcb621a14ee7ced974ee3063ceaaf",
+      "level": "guidance-reviewed",
+      "sources": []
+    },
+    "references/test-classes.md": {
+      "sha256": "08257fb2dc3903164a223f1a16c9117d4c3c449b45e270d2cc7bcc55fd4745d4",
+      "level": "source-reviewed",
+      "sources": [
+        "https://github.com/odoo/odoo/blob/15.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/15.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/16.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/17.0/odoo/tests/form.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/18.0/odoo/tests/form.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tests/__init__.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tests/common.py",
+        "https://github.com/odoo/odoo/blob/19.0/odoo/tests/form.py"
+      ]
+    },
+    "references/tdd.md": {
+      "sha256": "edad8d27f1dc88d63fe6253e3f01c6d780f2198bfd5a6dc0cc4fc08d8eeae590",
+      "level": "guidance-reviewed",
+      "sources": [
+        "https://www.odoo.com/documentation/19.0/developer/reference/addons/testing.html"
+      ],
+      "note": "Recorrido de debugging, TDD y despliegue; Docker local 19 y criterios de promoción."
+    }
+  }
+}

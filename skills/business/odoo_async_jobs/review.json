@@ -1,0 +1,11 @@
+{
+  "reviewed_on": "2026-12-11",
+  "runtime_validation": "not-run",
+  "documents": {
+    "SKILL.md": {
+      "sha256": "8434bebbb65cda3f98ad2dcea3c73550902540bd8647115a087a26df640d7e4a",
+      "level": "guidance-reviewed",
+      "sources": []
+    }
+  }
+}

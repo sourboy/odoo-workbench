@@ -1,0 +1,177 @@
+"""Native Apps UI extension. Do not replace the Odoo installer or read paths supplied by users."""
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import time
+
+from odoo import api, fields, models, release
+from odoo.exceptions import AccessError, UserError
+from odoo.modules.module import get_module_path
+
+from .checksums import tree_hash
+from .profiles import FLOWS, STEPS, TAIL
+
+
+SERIES = "%d.%d" % release.version_info[:2]
+
+
+def approval(name):
+    # Only a trusted, read-only CI mount may supply approval files.
+    directory = os.environ.get("ODOO_DEV_APPROVALS", "")
+    if not directory or not Path(directory).is_absolute() or not re.fullmatch(r"[a-zA-Z_]\w*", name):
+        return {}
+    path = Path(directory) / (name + ".json")
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 16384:
+            return {}
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(doc, dict) or doc.get("addon") != name or doc.get("series") != SERIES:
+            return {}
+        expiry = doc.get("expires_at")
+        if type(expiry) is not int or not 0 < expiry - time.time() <= 86400:
+            return {}
+        folder = get_module_path(name)
+        if not folder or doc.get("sha256") != tree_hash(folder):
+            return {}
+        if not re.fullmatch("[a-f0-9]{64}", str(doc.get("fingerprint", ""))):
+            return {}
+        if not re.fullmatch("sha256:[a-f0-9]{64}", str(doc.get("artifact", ""))):
+            return {}
+        return doc
+    except (OSError, ValueError, RecursionError):
+        return {}
+
+
+def verify_admin(modules):
+    if not modules.env.is_system():
+        raise AccessError("Se requieren permisos de administración de Odoo.")
+    if not modules or len(modules.exists()) != len(modules) or any(not m.dev_can_activate for m in modules):
+        raise UserError("Actualiza Aplicaciones y selecciona módulos disponibles para activar.")
+
+
+class Module(models.Model):
+    _inherit = "ir.module.module"
+
+    dev_can_activate = fields.Boolean(compute="_compute_dev_can_activate")
+
+    @api.depends("state", "to_buy")
+    def _compute_dev_can_activate(self):
+        for module in self:
+            module.dev_can_activate = (module.state == "uninstalled" and not module.to_buy
+                                       and getattr(module, "module_type", False) in (False, "official"))
+
+    def action_odoo_dev_setup(self):
+        verify_admin(self)
+        evidence = [approval(m.name) for m in self]
+        flows = {row.get("flow") for row in evidence}
+        recommended = next(iter(flows)) if len(flows) == 1 else None
+        if recommended not in FLOWS:
+            recommended = "report" if any("report" in m.name for m in self) else "feature"
+        steps = evidence[0].get("steps", [])
+        if not all(row.get("steps") == steps for row in evidence):
+            steps = []
+        default_steps = ["inspect", *FLOWS[recommended][1].split(), *TAIL]
+        wizard = self.env["odoo.dev.setup"].create({
+            "module_ids": [fields.Command.set(self.ids)],
+            "flow": recommended, "recommended": FLOWS[recommended][0],
+            "acknowledged": False, "source_mode": "server",
+            "customize": bool(steps and steps != default_steps),
+            "custom_steps": ",".join(steps or default_steps),
+        })
+        return {"type": "ir.actions.act_window", "name": "Antes de activar · Odoo Dev",
+                "res_model": wizard._name, "view_mode": "form", "target": "new", "res_id": wizard.id}
+
+
+class Setup(models.TransientModel):
+    _name = "odoo.dev.setup"
+    _description = "Revisión previa a la instalación"
+
+    module_ids = fields.Many2many("ir.module.module", string="Módulos", readonly=True, required=True)
+    target_series = fields.Char(string="Serie del servidor", readonly=True, default=SERIES)
+    flow = fields.Selection([(k, v[0]) for k, v in FLOWS.items()], string="Flujo", required=True)
+    recommended = fields.Char(string="Recomendado", readonly=True)
+    customize = fields.Boolean(string="Personalizar pasos")
+    custom_steps = fields.Char(string="Orden de los pasos")
+    source_mode = fields.Selection([("server", "Código del servidor actual"),
+                                    ("local", "Tengo las fuentes en mi equipo"),
+                                    ("download", "Necesito descargar la fuente")], required=True, string="Origen")
+    source_path = fields.Char(string="Ruta local de destino", copy=False)
+    previous_series = fields.Selection([(v, v) for v in ("17.0", "18.0", "19.0") if v != SERIES],
+                                       string="Serie de origen")
+    previous_path = fields.Char(string="Ruta local de origen", copy=False)
+    steps = fields.Text(string="Plan de trabajo", compute="_compute_plan")
+    source_help = fields.Text(string="Verificación", compute="_compute_plan")
+    status = fields.Text(string="Estado de entrega", compute="_compute_status")
+    allowed = fields.Boolean(compute="_compute_status")
+    acknowledged = fields.Boolean(string="Revisé el alcance y deseo activar estos módulos")
+
+    @api.onchange("flow", "customize", "custom_steps", "source_mode", "source_path", "previous_series", "previous_path")
+    def _onchange_selection(self):
+        self.acknowledged = False
+        if self.flow and not self.customize:
+            self.custom_steps = ",".join(["inspect", *FLOWS[self.flow][1].split(), *TAIL])
+
+    @api.depends("flow", "customize", "custom_steps", "source_mode", "source_path", "previous_series", "previous_path")
+    def _compute_plan(self):
+        for wizard in self:
+            order = wizard._step_names()
+            wizard.steps = "\n".join(f"{i}. {STEPS.get(k, 'Paso desconocido')} ({k})" for i, k in enumerate(order, 1))
+            help_text = f"Servidor Odoo {SERIES}. Confirma la misma revisión en el equipo de desarrollo."
+            command = ["odoo-dev", "verify", "ADDONS", "-v", SERIES]
+            if wizard.source_mode == "local":
+                help_text = "Ejecuta la verificación en tu equipo. El servidor no abre estas rutas."
+                command.extend(["--source", wizard.source_path or "RUTA_DESTINO"])
+            if wizard.source_mode == "download":
+                help_text = f"Descarga la rama {SERIES} de https://github.com/odoo/odoo en tu equipo y registra su raíz."
+            if wizard.flow == "migration":
+                help_text += " Compara ambas fuentes con odoo-dev verify. Activar un addon no migra una base."
+                command.extend(["--from-version", wizard.previous_series or "SERIE_ORIGEN",
+                                "--from-source", wizard.previous_path or "RUTA_ORIGEN", "--before", "ADDONS_ANTERIORES"])
+            wizard.source_help = help_text + "\n" + shlex.join(command)
+
+    def _step_names(self):
+        self.ensure_one()
+        if self.customize:
+            return [s.strip() for s in (self.custom_steps or "").split(",") if s.strip()]
+        return ["inspect", *FLOWS[self.flow or "feature"][1].split(), *TAIL]
+
+    @api.depends("module_ids", "flow")
+    def _compute_status(self):
+        for wizard in self:
+            wizard.allowed, wizard.status = wizard._status()
+
+    def _status(self):
+        self.ensure_one()
+        if not self.env.is_system():
+            raise AccessError("Solo los administradores pueden revisar esta operación.")
+        if os.environ.get("ODOO_DEV_LAB") == "1" and not os.environ.get("ODOO_DEV_APPROVALS"):
+            return True, "Laboratorio aislado. Sin aprobación de producción. Confirma respaldo de base y filestore."
+        pending, verified = [], []
+        for module in self.module_ids:
+            proof = approval(module.name)
+            if not proof:
+                pending.append(module.name)
+            else:
+                verified.append(f"{module.name} · riesgo {proof.get('risk')} · CI {proof['fingerprint'][:12]}")
+        if pending:
+            return False, "Bloqueado. Falta aprobación vigente de CI para " + ", ".join(pending)
+        return bool(verified), "\n".join(verified)
+
+    def action_confirm(self):
+        self.ensure_one()
+        verify_admin(self.module_ids)
+        order = self._step_names()
+        if not order or set(order) - STEPS.keys() or len(order) != len(set(order)):
+            raise UserError("Selecciona pasos válidos, sin repetir.")
+        if self.source_mode == "local" and not (self.source_path or "").strip():
+            raise UserError("Indica la ruta del código en el equipo de desarrollo.")
+        if self.flow == "migration" and (not self.previous_series or not (self.previous_path or "").strip()):
+            raise UserError("Indica la serie y la ruta de origen de la migración.")
+        allowed, status = self._status()
+        if not allowed:
+            raise UserError(status)
+        if not self.acknowledged or self.source_mode == "download":
+            raise UserError("Confirma las fuentes y revisa el plan antes de activar.")
+        return self.module_ids.button_immediate_install()
