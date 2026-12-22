@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import redirect_stdout
+from importlib.util import find_spec
 import io
 import json
 import os
@@ -99,13 +100,20 @@ class UnifiedOperationsTests(unittest.TestCase):
         self.assertNotIn("odoo_ship", mcp_ops)
         self.assertNotIn("ship", mcp_ops)
 
-        # Verify actual MCP server registers odoo_check and NOT odoo_ship
-        from odoo_skills_mcp.server import create_server
-        create_server.cache_clear()
-        srv = create_server()
-        tool_names = set(srv._tool_manager._tools.keys())
-        self.assertIn("odoo_check", tool_names)
-        self.assertNotIn("odoo_ship", tool_names)
+        # Verify projection into public read-only api.OPERATIONS (works without [mcp] extra)
+        from odoo_dev import api
+        self.assertIn("odoo_check", api.OPERATIONS)
+        self.assertNotIn("odoo_ship", api.OPERATIONS)
+        self.assertNotIn("ship", api.OPERATIONS)
+
+        # Verify actual MCP server registers odoo_check and NOT odoo_ship when [mcp] is installed
+        if find_spec("mcp") is not None:
+            from odoo_skills_mcp.server import create_server
+            create_server.cache_clear()
+            srv = create_server()
+            tool_names = set(srv._tool_manager._tools.keys())
+            self.assertIn("odoo_check", tool_names)
+            self.assertNotIn("odoo_ship", tool_names)
 
 
 if __name__ == "__main__":

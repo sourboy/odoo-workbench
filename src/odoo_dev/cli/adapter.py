@@ -71,7 +71,10 @@ def as_typer_command(registry: Registry, op: Operation):
     @functools.wraps(op.handler)
     def run(ctx: typer.Context, *, output_format: str = "", **kwargs: Any) -> None:
         state = get_state(ctx)
-        effective_fmt = output_format or state.format
+        if output_format:
+            state.merge(fmt=output_format)
+        state.finalize()
+        effective_fmt = state.format or ("json" if state.json else "human")
         if state.dry_run and "apply" in kwargs:
             kwargs["apply"] = False
         try:

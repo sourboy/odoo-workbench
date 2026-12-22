@@ -24,7 +24,7 @@ GROUPS = {
 }
 
 EXAMPLES = {
-    "check": "check . --since HEAD", "ship": "ship . --apply",
+    "check": "check ./addons -v 19 --since ./anterior", "ship": "ship ./addons -v 19",
     "doctor": "doctor --json", "setup": "setup --json", "menu": "menu",
     "instructions": "instructions", "tools": "tools",
     "ask": 'ask "Cómo agregar un campo calculado" -v 19',
