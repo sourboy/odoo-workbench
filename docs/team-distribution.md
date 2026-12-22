@@ -1,28 +1,31 @@
 # Distribución instalable para el equipo — Odoo Workbench
 
+> **Versión actual:** `0.0.1` *(en auditoría y consolidación previa a `0.1.0`)*
+
 **Odoo Workbench** (`odoo-dev-toolkit`) distribuye en un solo paquete Python las cuatro superficies integradas:
 
 | Superficie | Comando / entrada | Requisitos |
 | --- | --- | --- |
-| Terminal CLI (Typer + Rich) | `odoo-workbench` (alias `odoo-dev`, `odoo-dev-toolkit`) | Base (incluido) |
+| TUI interactiva (Textual) | `odoo-workbench` o `odoo-workbench tui` | Base (incluido) |
+| Terminal CLI (Typer + Rich) | `odoo-workbench <comando>` (alias `odoo-dev`, `odoo-dev-toolkit`) | Base (incluido) |
 | Panel visual Owl 3 (solo lectura) | `odoo-workbench panel . --serve` o `--export panel.html` | Base (incluido) |
-| Catálogo de guías / Skills | `odoo-workbench search`, `read`, `install` | Base (incluido) |
-| Servidor MCP para editores IA | `odoo-skills-mcp` / `odoo-skills-mcp setup` | Extra opcional `[mcp]` |
+| Catálogo de guías / Skills | `odoo-workbench search`, `read`, `install`, `docs` | Base (incluido) |
+| Servidor MCP para editores IA | `odoo-skills-mcp` / `odoo-skills-mcp setup` (32 herramientas `READ`) | Extra opcional `[mcp]` |
 | Laboratorio Docker aislado | `odoo-workbench test <modulo> --run` | Extra opcional `[lab]` |
 
 ---
 
 ## 1. Generar la distribución (mantenedor)
 
-Desde la raíz del repositorio:
+Desde la raíz del repositorio `odoo-workbench`:
 
 ```bash
-# 1. Sincronizar y verificar lockfile + auditorías
+# 1. Verificar lockfile, catálogo, seguridad y suite completa
 uv lock --check
 python3 scripts/privacy.py
 .venv-ci/bin/bandit -q --ignore-nosec -r src skills server.py
 python -m odoo_dev.validate
-python -m unittest discover -s tests
+PYTHONPATH=tests .venv/bin/python -m unittest discover -s tests
 
 # 2. Construir wheel + sdist
 uv build --out-dir dist/packages/0.0.1
@@ -33,8 +36,8 @@ make native
 ```
 
 Artefactos generados en `dist/packages/0.0.1/`:
-- `odoo_dev_toolkit-<version>-py3-none-any.whl` (instalación recomendada para el equipo)
-- `odoo_dev_toolkit-<version>.tar.gz` (paquete fuente)
+- `odoo_dev_toolkit-0.0.1-py3-none-any.whl` (instalación recomendada para el equipo)
+- `odoo_dev_toolkit-0.0.1.tar.gz` (paquete fuente)
 
 ---
 
@@ -43,7 +46,7 @@ Artefactos generados en `dist/packages/0.0.1/`:
 ### Opción A — `uv tool` (recomendada, aislada y global)
 
 ```bash
-# Instalación base (CLI + Panel Owl 3 + Skills)
+# Instalación base (TUI + CLI + Panel Owl 3 + Skills)
 uv tool install ./dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl
 
 # Instalación completa con MCP y laboratorio Docker
@@ -78,7 +81,7 @@ odoo-workbench workspace --no-input
 odoo-workbench install --detected --dry-run
 ```
 
-Si usa un editor con MCP (Cursor, VS Code, Claude Desktop, Windsurf, Zed):
+Si usa un editor con MCP (Cursor, VS Code, Claude Desktop, Windsurf, Zed, Antigravity):
 
 ```bash
 odoo-skills-mcp setup
@@ -90,24 +93,34 @@ odoo-skills-mcp setup
 
 ```bash
 # 1. Preparar o abrir un espacio de trabajo Odoo
-odoo-workbench workspace
+odoo-workbench workspace init mi_tienda -v 19 --docker --preview
+odoo-workbench workspace init mi_tienda -v 19 --docker
 
-# 2. Crear un módulo nuevo dentro del proyecto (detecta versión y addons/custom)
+# 2. Crear un módulo nuevo dentro del proyecto (autodetecta serie y addons/custom)
 odoo-workbench new mi_modulo
 
 # 3. Planificar antes de programar
 odoo-workbench plan "Agregar reporte de margen por vendedor"
 
-# 4. Revisar código, estilo OCA y seguridad antes de subir
-odoo-workbench review
-odoo-workbench style
-odoo-workbench panel . --serve
+# 4. Revisar código, XML, seguridad y estilo OCA en un solo paso
+odoo-workbench check .
+
+# 5. Probar en Odoo dentro de Docker aislado
+odoo-workbench test addons/custom/mi_modulo --run
+
+# 6. Previsualizar y exportar paquete de producción (.tar.gz + .env)
+odoo-workbench ship .
+odoo-workbench ship . --apply
 ```
 
-## Verificar la versión 0.0.1 en un equipo nuevo
+---
 
-Instala la rueda 0.0.1 en un entorno limpio. Desde otra carpeta comprueba `odoo-workbench --version` y abre `odoo-workbench tui`. Usa `/` para filtrar acciones, `Ctrl+G` para navegar por áreas, `10` para elegir el proyecto y `24` para ejecutar pruebas reales en Odoo (Docker). La opción `23` recuerda las fuentes de Odoo para la revisión técnica de entrega. Si no hay fuentes la interfaz explica el bloqueo.
+## 5. Verificar `0.0.1` en un equipo limpio (y criterios hacia `0.1.0`)
 
-El extra lab incorpora el cliente PostgreSQL y las métricas locales de Docker. Para realizar la comprobación de Compose de la suite se requiere que `docker compose version` funcione para ese usuario. En CI el complemento es obligatorio. Las pruebas opcionales de ClickHouse se ejecutan con chDB en un entorno aislado.
+Instala el wheel `0.0.1` en un entorno limpio y comprueba desde una carpeta nueva:
+1. `odoo-workbench --version` devuelve `0.0.1` y `odoo-workbench doctor` reporta `ok: true` con 52 guías y 32 operaciones.
+2. `odoo-workbench` (o `odoo-workbench tui`) abre la interfaz con el flujo de **6 etapas** para técnicos (`1 Proyecto` → `6 Asistente`) y **5 acciones directas** para *Sin programación*.
+3. Verifica los atajos rápidos: `Ctrl+P` (proyecto), `Ctrl+L` (nivel), `Ctrl+N` / `n` (siguiente paso), `Ctrl+T` (tema) y `/` (búsqueda global como `/fuentes` o `/exportar`).
+4. Verifica el panel visual de solo lectura (`odoo-workbench panel . --serve`) y el empaquetado de producción (`odoo-workbench ship .` en vista previa).
 
-El paquete se verifica comparando su huella con la del manifiesto de distribución. Archiva juntos el paquete, la huella, la revisión del repositorio y los resultados. Una copia local compilada desde cambios sin confirmar debe tratarse como candidata de prueba. Nunca publiques sobre una versión ya entregada.
+El extra `[lab]` incorpora el cliente PostgreSQL y métricas locales de Docker. Para pruebas con Compose se requiere `docker compose version`. Archiva siempre juntos el paquete, su huella SHA-256, el commit de Git y los resultados de validación antes de promover la versión `0.1.0`.

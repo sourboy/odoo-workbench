@@ -20,69 +20,56 @@ Los ejemplos utilizan Odoo 19 y una terminal de macOS o Linux. Cambia la serie p
 | Elegir menús, vistas y widgets | [Diseñar la interfaz](#diseñar-la-interfaz) |
 | Resolver un fallo o migrar | [Diagnóstico, volumen y migraciones](#diagnóstico-volumen-y-migraciones) |
 | Evitar romper otros módulos | [Revisar antes de entregar](#revisar-antes-de-entregar) |
+| Empaquetar y desplegar a producción | [Empaquetar y entregar a producción](#empaquetar-y-entregar-a-producción) |
 | Conservar una lección sin mezclar versiones | [Documentar y consultar casos](#documentar-y-consultar-casos) |
 | Actualizar todas mis IA | [Actualizar y reconectar](#actualizar-y-reconectar) |
 | Entender un error | [Resolver problemas](#resolver-problemas) |
 
 ## Primera consulta
 
-Escribe **`odoo-workbench`** o `odoo-dev` en una terminal interactiva. Textual abre el escritorio con teclado y ratón.
-Elige Sin programación, Junior, Semisenior o Senior. **Ctrl+G** agrupa las acciones por área. Puedes introducir un número y pulsar Enter, filtrar por nombre
-o usar las flechas. Esc vuelve al inicio y Ctrl+Q sale. Con **9** abres el panel local de lectura, **10** cambia
-el proyecto, **11** el perfil, **12** abre el manual y **22** cambia el tema. El panel termina al cambiar de proyecto
-o salir. El perfil sin programación abre el resumen ejecutivo.
+Escribe **`odoo-workbench`** (o `odoo-dev`) en una terminal interactiva. Textual abre el escritorio con teclado, ratón y un flujo progresivo donde cada paso encadena al siguiente:
 
-Usa `odoo-workbench tui` para abrir Textual explícitamente. `odoo-workbench menu` mantiene el menú clásico de
-sesión, también disponible con `ODOO_WORKBENCH_UI=classic`, `TERM=dumb` o `NO_COLOR`. Las salidas redirigidas
-y los comandos directos no abren el escritorio. El análisis de archivos no ejecuta pruebas ni autoriza entregas.
+- **Perfiles técnicos (`Junior`, `Semisenior`, `Senior`) — 6 etapas limpias:**
+  1. **Proyecto** — estado integral del proyecto y entorno local (Docker/PG), panel visual web o cambiar de proyecto.
+  2. **Construir** — crear módulo guiado, diseñar o revisar sitio web *(+ grafo de dependencias en Senior)*.
+  3. **Revisar** — revisión integral en un solo paso (`check`: código + XML + seguridad + estilo), revisión rápida incremental *(+ comparar versiones en Semi/Senior)*.
+  4. **Probar** — estado de pruebas en 5 niveles o ejecución aislada en Odoo (Docker).
+  5. **Entregar** — análisis de riesgos de entrega y exportación del paquete de producción (`.tar.gz + .env`).
+  6. **Asistente** — asistente local con guías verificadas, manual rápido e historial.
+- **Perfil `Sin programación` — 5 acciones directas sin submenús:**
+  `1 Estado del proyecto` · `2 Pedir mejora o diseño web` · `3 ¿Está listo para entregar?` · `4 Abrir panel visual` · `5 Preguntar al asistente`.
+
+**Atajos permanentes:** `Ctrl+N` (o escribir `n` + Enter) ejecuta el siguiente paso sugerido · `Ctrl+P` cambia de proyecto · `Ctrl+L` cambia tu nivel de experiencia · `Ctrl+T` alterna el tema visual · `/` busca cualquier acción por nombre (ej. `/exportar`, `/fuentes`, `/historial`) · `Esc` vuelve al inicio · `Ctrl+Q` sale.
+
+Usa `odoo-workbench tui` para abrir Textual explícitamente. `odoo-workbench menu` mantiene el menú clásico de sesión, también disponible con `ODOO_WORKBENCH_UI=classic`, `TERM=dumb` o `NO_COLOR`. Las salidas redirigidas y los comandos directos no abren el escritorio. El análisis de archivos no ejecuta pruebas ni autoriza entregas.
 
 ### Preferencias, acciones y acceso
 
-Al entrar, Workbench intenta reconocer la carpeta actual. Si no puede identificarla, selecciona con **10** el proyecto reciente o una carpeta nueva. Antes de crear un módulo, verifica la ruta, la versión y los archivos. Solo la opción **1** o una selección explícita confirma. Enter vacío cancela.
-Los ajustes, el índice incremental y las últimas 500 operaciones con métricas breves se guardan en
-`~/.config/odoo-workbench/session.db`. Es una base SQLite local sin cifrado propio. Incluye rutas, versiones
-y las recetas activadas. El historial no guarda el contenido de consultas ni el código de los módulos.
-Para empezar de cero, cierra la aplicación y mueve esa base a otra carpeta privada.
+Al entrar, Workbench intenta reconocer la carpeta actual. Si no puede identificarla, pulsa **`Ctrl+P`** (o entra en `1 Proyecto → Cambiar proyecto`) para elegir un proyecto reciente o una carpeta nueva. Antes de crear un módulo, ejecutar Docker o exportar a producción, verifica la ruta, la versión y el resumen: solo **`1`** o una selección explícita confirma; Enter vacío cancela.
 
-| Opción | Uso |
+Los ajustes, el índice incremental y las últimas 500 operaciones con métricas breves se guardan en `~/.config/odoo-workbench/session.db` (SQLite local sin cifrado propio). El historial no guarda el contenido de consultas ni el código de los módulos. Para empezar de cero, cierra la aplicación y mueve esa base a otra carpeta privada.
+
+| Etapa / Atajo | Qué resuelve |
 | --- | --- |
-| 13 y 14 | Semisenior y Senior comparan con una copia anterior. Senior puede consultar además el grafo. |
-| 15 | Últimas 50 acciones del proyecto. Se registra la versión de Workbench y, para comparaciones técnicas, las huellas de los módulos y su referencia. |
-| 16 | El asistente prepara un plan local. Continúa con «y …» para incorporar la pregunta anterior durante la sesión. |
-| 17 | Lectura de versión declarada por Odoo, carga y disco. Con el extra lab comprueba disponibilidad de PostgreSQL local y lee estado y memoria de Compose por carpeta. No inicia servicios ni consulta contextos remotos. |
-| 18 | Revisión incremental para desarrolladores. Lee huellas por módulo y revisa cambios, dependencias y consumidores. No sustituye al análisis completo de entrega. |
-| 19 | Guías y comprobaciones verificadas de la serie desde las fuentes configuradas con `odoo-dev learn`. |
-| 20 | Verifica el catálogo integrado y muestra actualizaciones de guías gestionadas y recetas locales. |
-| 21 | Ejecuta una receta declarativa activada. |
-| 22 | Alterna cuatro temas. Ctrl+T también cambia el tema. |
-| 23 | Selecciona fuentes locales de la serie para el escritorio. Si faltan, el análisis de entrega permanece bloqueado. |
+| `1 Proyecto` · `Ctrl+P` | Combina el estado del proyecto con el monitor local (Odoo, Docker Compose, PostgreSQL y disco), abre el panel Owl 3 y cambia el proyecto activo. |
+| `2 Construir` | Crea módulos paso a paso (con vista previa), diseña/audita sitios web y en Senior muestra el grafo de dependencias. |
+| `3 Revisar` | Ejecuta la revisión integral (`check`: manifiestos, XML, seguridad y estilo OCA), la revisión incremental por huella de módulo y, en Semi/Senior, la comparación contra una copia anterior. |
+| `4 Probar` | Distingue los 5 estados reales de pruebas (ausentes, descubrimiento pendiente, importación detectada, ejecutadas con errores o superadas) y lanza el laboratorio desechable en Docker. |
+| `5 Entregar` | Evalúa riesgos y bloqueos de entrega (si faltan fuentes de Odoo, sugiere cargarlas directo con `Ctrl+N`/`n`) y exporta el paquete de producción Multi-stage (`.tar.gz + .env`). |
+| `6 Asistente` · `/` | Responde con reglas, cuestionamiento, guías y conocimiento local verificado (`odoo-workbench learn`); opcionalmente usa Ollama local si defines `ODOO_WORKBENCH_ASSISTANT=ollama`. Con `/` accedes además a utilidades ocasionales (`/fuentes`, `/actualizaciones`, `/extensiones`). |
 
-La opción 6 distingue ausencia de archivos, descubrimiento pendiente e importación estática detectable. Las importaciones dinámicas o clases no reconocidas requieren verificación en Odoo. El panel nunca deduce una ejecución satisfactoria al leer el código.
-
-El asistente usa reglas y guías locales por defecto. Pregunta qué falta en la configuración actual y propone alternativas y un contraejemplo. Las búsquedas del catálogo local no son búsquedas en vivo. Si eliges `ODOO_WORKBENCH_ASSISTANT=ollama`, la opción 16
-envía la pregunta y las referencias al servidor Ollama local. Si falla la conexión se ofrece el plan sin modelo.
-Evita incluir secretos en las consultas. Las recomendaciones no se ejecutan automáticamente.
-
-`ODOO_WORKBENCH_ROLE` controla la creación de módulos y la actualización de guías tanto desde Textual como desde los comandos asociados.
-`reader` bloquea la creación, `developer` (predeterminado) permite crear con confirmación y
-`maintainer` añade la aplicación de actualizaciones locales. Un valor desconocido restringe la escritura.
-Cambiar el nivel visual nunca concede acceso. Estos controles locales no sustituyen los permisos del sistema
-operativo, Odoo o CI ni restringen todos los comandos administrativos independientes.
+`ODOO_WORKBENCH_ROLE` controla los permisos reales en TUI y CLI:
+`reader` bloquea toda escritura (`Exit 4`), `developer` (predeterminado) permite crear módulos, probar en Docker y exportar con confirmación, y `maintainer` añade la sincronización de guías gestionadas y extensiones locales. Cambiar el nivel visual (`Ctrl+L`) nunca concede permisos.
 
 ### Añadir una extensión local
 
-Guarda una receta en `~/.config/odoo-workbench/extensions/ventas.json`. Usa solo tareas sin datos sensibles.
+Guarda una receta declarativa en `~/.config/odoo-workbench/extensions/ventas.json` (sin datos sensibles):
 
 ```json
 {"label":"Plan de ventas","version":"1.0.0","action":"plan","task":"Mejorar ventas"}
 ```
 
-Las acciones admitidas son `plan`, `web` y `search`. Desde el perfil de acceso de mantenimiento,
-abre **20**, comprueba la lista y confirma con **1**. Después selecciona **21**.
-El nombre de archivo identifica la receta y solo se acepta una versión numérica superior en tres partes.
-No se ejecutan scripts de extensiones. La sincronización también comprueba las copias gestionadas existentes
-de la guía para agentes. Respeta las ediciones manuales. El programa se actualiza mediante la instalación
-versionada habitual, sin descargas automáticas desde la interfaz.
+Las acciones admitidas son `plan`, `web` y `search`. Desde el rol `maintainer`, busca `/actualizaciones` en la TUI, comprueba la vista previa y confirma con `1`; después búscala con `/extensiones`. No se ejecutan scripts arbitrarios desde extensiones.
 
 ### Consultar una duda sin salir de la terminal
 
@@ -152,11 +139,12 @@ odoo-dev plan "Reporte de ventas" -v 19 --full --text | less
 odoo-dev plan "Reporte de ventas" -v 19 --json
 ```
 
-El código de salida **0** indica que la consulta terminó correctamente.
-El **1** indica un control fallido o una operación que no se pudo completar.
-El **2** indica un problema en los argumentos. Escribe las opciones largas
-completas. Por ejemplo, `test` solo prepara el plan hasta que añades `--run`.
-Un plan elaborado con éxito todavía necesita pruebas y autorización de entrega.
+El código de salida **0** indica que la consulta o vista previa terminó correctamente.
+El **1** indica un control fallido o bloqueo de calidad/seguridad (`BLOCKED`).
+El **2** indica un problema en los argumentos (`USAGE`).
+El **3** indica un requisito faltante del entorno (`ENVIRONMENT`, por ejemplo Docker o fuentes).
+El **4** indica permiso denegado (`DENIED`, por ejemplo `ODOO_WORKBENCH_ROLE=reader` intentando escribir).
+Escribe las opciones largas completas. Por ejemplo, `test` solo prepara el plan hasta que añades `--run`, y `ship` muestra vista previa hasta que añades `--apply`.
 
 ### Comprobar la instalación
 
@@ -169,8 +157,8 @@ odoo-dev sources
 odoo-dev ux "cobranza de facturas" -v 19
 ```
 
-1. En `doctor`, busca `ok: true`, una lista de errores vacía y `operations: 31`
-   para esta edición. `adapters_installed` indica si están disponibles MCP y el
+1. En `doctor`, busca `ok: true`, una lista de errores vacía y `operations: 32`
+   para esta edición (`31` clásicas + `odoo_check`). `adapters_installed` indica si están disponibles MCP y el
    laboratorio Docker. La CLI básica funciona por separado.
 2. En `sources`, confirma que la versión que usas apunta a tu copia del código
    fuente. Puedes consultar el catálogo aunque te falten otras series.
@@ -187,8 +175,8 @@ de Odoo, porque otros módulos pueden haberla heredado.
 
 ## Usar Odoo Dev con tu IA
 
-La **CLI** es el comando `odoo-dev`. La **skill** explica al asistente cuándo
-usarlo. El **MCP** permite que un cliente compatible consulte las 31 operaciones
+La **CLI** es el comando `odoo-workbench` (alias `odoo-dev`). La **skill** explica al asistente cuándo
+usarlo. El **MCP** permite que un cliente compatible consulte las 32 operaciones
 de lectura. Elige la vía que tenga disponible la IA. Repetir la misma consulta
 por varias vías consume contexto sin aportar otra comprobación.
 
@@ -265,7 +253,7 @@ el servidor de Odoo 20 instalado. La consulta equivalente es la siguiente.
 odoo-dev ux "facturas" -v 20 --view list --widget relative_date --field-type date --json
 ```
 
-En el panel MCP comprueba que el cliente tenga **31 herramientas habilitadas** para
+En el panel MCP comprueba que el cliente tenga **32 herramientas habilitadas** para
 `odoo-skills`. El resultado local de `doctor` cuenta las operaciones del motor.
 Una conversación abierta puede tener otro inventario. Evita que la IA afirme
 haber usado MCP si la consulta llegó por terminal.
@@ -273,8 +261,8 @@ haber usado MCP si la consulta llegó por terminal.
 Para comprobar la lógica que cargó tu IA, pídele que llame a
 `get_development_blueprint` para un informe de cobranza en 19 y que muestre
 `challenge.counterexample`. Si la CLI devuelve ese campo y el cliente solo
-muestra las 31 herramientas sin el campo, reconecta su servidor MCP y abre
-una sesión nueva. El número de herramientas puede seguir igual entre mejoras.
+muestra las herramientas anteriores sin el campo o sin `odoo_check`, reconecta su servidor MCP y abre
+una sesión nueva.
 
 ### Pídele un trabajo real
 
@@ -696,7 +684,11 @@ Para obtener una revisión por área puedes pedirle esto a tu IA.
 > fallos reproducidos de los riesgos y dime qué falta probar. Trabaja en local.
 
 ```bash
-odoo-dev analyze ./addons -v 19 --before ./anterior
+# Revisión unificada en un solo paso (manifiestos, XML, seguridad, estilo e impacto opcional)
+odoo-workbench check ./addons -v 19 --since HEAD --strict
+
+# Análisis detallado y vista por área
+odoo-workbench analyze ./addons -v 19 --before ./anterior
 ```
 
 Este comando incluye las comprobaciones de `preflight`. Si estás diseñando,
@@ -806,6 +798,43 @@ para conocer todos los requisitos de entrega.
 aplicables y todavía falta la validación de entrega. El equipo debe configurar
 `gate` en su CI protegido. La CLI no despliega por sí sola ni impone ese control
 en servidores ajenos. Sigue el [procedimiento de evidencia y entrega](installation-and-delivery.md).
+
+## Empaquetar y entregar a producción
+
+Cuando un proyecto pasa las revisiones y pruebas, puedes empaquetarlo para llevarlo
+a un servidor de producción sin arrastrar carpetas de desarrollo, archivos `.git` ni
+secretos incrustados. `odoo-workbench ship` (y `odoo-workbench stack export`) funciona
+tanto con proyectos creados con `workspace init` como con repositorios existentes
+(`addons/custom`, `addons/OCA`, `mnt/addons`, etc.) y autodetecta la serie de Odoo.
+
+```bash
+# Vista previa segura (calcula dimensionamiento y puerta de seguridad sin escribir nada)
+odoo-workbench ship .
+
+# Exportar paquete real (.tar.gz + .env.production.example)
+odoo-workbench ship . --apply
+
+# Exportar con perfil específico, recursos y plantillas opcionales de CI/CD y Kubernetes
+odoo-workbench stack export . --profile docker --cpus 4 --ram-gb 8
+odoo-workbench stack export . --profile cloud --cpus 4 --ram-gb 8 --pg-ram-gb 8 --with-ci
+odoo-workbench stack export . --profile bigdata --cpus 8 --ram-gb 16 --pg-ram-gb 16 --with-k8s
+```
+
+### Perfiles de despliegue y dimensionamiento automático
+
+| Perfil | Cuándo usarlo | Qué calcula y configura |
+| --- | --- | --- |
+| `docker` | Servidor único con Odoo + PostgreSQL en contenedores privados | `odoo.conf` (workers, `limit_memory_*`, `max_cron_threads`, `db_maxconn`) y PostgreSQL 17 (`shared_buffers`, `effective_cache_size`, `work_mem`, `max_connections`) en red privada |
+| `cloud` | PostgreSQL gestionado/separado (RDS, Cloud SQL, servidor DB dedicado) | Omite contenedor DB local, exige TLS (`db_sslmode=require`) y dimensiona Odoo y PostgreSQL por separado (`--pg-ram-gb`) |
+| `bigdata` | Alto volumen transaccional o analítico **sin forzar ClickHouse** | Tuning agresivo de PostgreSQL 17 (`random_page_cost=1.1`, workers paralelos), soporte opcional de réplica (`ODOO_DB_REPLICA_HOST`) y `--local-db` opcional |
+
+### Seguridad del contenedor y auto-upgrade inteligente
+
+- **Dockerfile Multi-stage (`# syntax=docker/dockerfile:1`):** separa compilación de dependencias Python (`deps-builder`), copia de addons y cálculo de huellas (`addons-stage`) e imagen final (`runtime`) con `USER odoo`, sin compiladores ni secretos en capas.
+- **Addons inmutables en `/opt/odoo-addons`:** evita la trampa del volumen anónimo `VOLUME ["/mnt/extra-addons"]` de la imagen oficial de Odoo que mantiene código antiguo al recrear contenedores.
+- **Configuración runtime segura (sin `sed`):** `docker/entrypoint.py` renderiza `/tmp/odoo-runtime.conf` con permisos `0600` sobre `tmpfs` (`noexec,size=64m`) y hashea `admin_passwd` a PBKDF2-SHA512 al arrancar.
+- **Auto-upgrade selectivo sin Git en producción (`ODOO_AUTO_UPGRADE=true`):** durante el build se guarda la huella SHA-256 de cada archivo `.py`/`.xml`/`.csv` de cada módulo en `/opt/odoo-addons/.addon-hashes.json`. Al arrancar o hacer `./deploy.sh redeploy`, `entrypoint.py` toma un bloqueo `pg_advisory_lock(79104219)`, compara contra `ir_config_parameter` (`odoo_workbench.addon_hashes`) y ejecuta `odoo -u <solo_modificados> --stop-after-init` únicamente sobre módulos ya instalados que cambiaron, aunque no se haya incrementado la versión en `__manifest__.py`.
+- **Variables reajustables sin reconstruir imagen:** los límites de workers, memoria y puertos se controlan desde `.env.production` y se aplican con `./deploy.sh redeploy`.
 
 ## Documentar y consultar casos
 
@@ -944,8 +973,8 @@ Las etiquetas pueden cambiar según el cliente. Consulta las referencias de
 | Síntoma | Primera comprobación |
 | --- | --- |
 | La terminal no encuentra `odoo-dev` | Desde Odoo Dev prueba `.venv/bin/odoo-dev doctor --json`. Si funciona, revisa el PATH o activa el entorno. |
-| Veo 25 herramientas y el motor informa 31 | Comprueba la ruta del servidor en el cliente, reconecta y abre una conversación nueva. Repite la consulta de UX. |
-| El cliente muestra 31, pero desconoce `view_type` | Verifica la firma de `get_development_blueprint`. Puede haber otra copia de la misma edición o una sesión con parámetros antiguos. |
+| Veo menos herramientas y el motor informa 32 | Comprueba la ruta del servidor en el cliente, reconecta y abre una conversación nueva. Repite la consulta de UX. |
+| El cliente muestra 32, pero desconoce `view_type` | Verifica la firma de `get_development_blueprint`. Puede haber otra copia de la misma edición o una sesión con parámetros antiguos. |
 | Falta la fuente local | Revisa `odoo-dev sources -v 19`. Indica la raíz de Odoo que contiene `odoo/release.py`. |
 | No aparece un método | Revisa el proveedor con `--addon`, sus dependencias, el checkout y el registro instalado. Evita crear una API a partir de una suposición. |
 | El análisis de impacto sale vacío | Comprueba la raíz común de los addons, el commit de partida y los archivos incluidos en Git. |
@@ -954,4 +983,4 @@ Las etiquetas pueden cambiar según el cliente. Consulta las referencias de
 Para incorporar una solución al catálogo, documenta el fallo, la versión, la
 corrección y la prueba que evita repetirlo. Sigue la
 [guía de mantenimiento](maintenance.md). Para más opciones consulta
-[la referencia de las 31 herramientas](../README.md#available-mcp-tools).
+[la referencia de las 32 herramientas](../README.md#available-mcp-tools).

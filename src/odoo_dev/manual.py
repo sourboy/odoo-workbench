@@ -8,12 +8,13 @@ from .guidance import normalize
 ALIASES = {
     "kiro": "usar odoo dev", "agentes": "usar odoo dev", "skills": "usar odoo dev",
     "formatos": "primera consulta", "toon": "primera consulta", "compact": "primera consulta",
-    "inicio": "primera consulta", "ia": "usar odoo dev", "mcp": "usar odoo dev",
+    "inicio": "primera consulta", "tui": "primera consulta", "ia": "usar odoo dev", "mcp": "usar odoo dev",
     "fuentes": "instalar", "instalacion": "instalar", "plan": "planificar",
     "modulos": "crear un modulo", "vistas": "interfaz", "ux": "interfaz", "widgets": "interfaz",
     "debug": "diagnostico", "bigdata": "diagnostico", "clickhouse": "diagnostico",
-    "seguridad": "revisar antes", "analisis": "revisar antes", "obsidian": "documentar",
-    "actualizacion": "actualizar", "errores": "resolver problemas",
+    "seguridad": "revisar antes", "analisis": "revisar antes", "check": "revisar antes", "panel": "revisar antes",
+    "ship": "empaquetar", "export": "empaquetar", "produccion": "empaquetar", "despliegue": "empaquetar", "docker": "empaquetar",
+    "obsidian": "documentar", "actualizacion": "actualizar", "errores": "resolver problemas",
 }
 
 

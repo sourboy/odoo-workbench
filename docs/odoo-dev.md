@@ -4,23 +4,24 @@
 
 ```text
 Terminal (odoo-workbench / odoo-dev, Typer + Rich) ─┐
-Panel visual Owl 3 (solo lectura)                   ├──▶ odoo_dev.* (motor Python puro)
-Servidor MCP opcional (odoo-skills-mcp)             │    ├── api (31 operaciones + 52 skills)
-                                                    │    ├── project / style / security / impact
-CLI local → new (scaffold) / lab Docker opcional ───┘    └── workspace / hub / stack / maintain
+TUI interactiva (Textual, 6 etapas / 5 directas)    ├──▶ odoo_dev.core + operations (motor puro)
+Panel visual Owl 3 (solo lectura)                   │    ├── api (32 operaciones + 52 skills)
+Servidor MCP opcional (odoo-skills-mcp)             │    ├── project / style / security / impact
+CLI local → new / check / test / ship / stack ──────┘    └── workspace / hub / stack / bundle / lab
 ```
 
-El paquete distribuible es `odoo-dev-toolkit` y publica los comandos
+El paquete distribuible es `odoo-dev-toolkit` (versión actual **`0.0.1`**) y publica los comandos
 `odoo-workbench`, `odoo-dev`, `odoo-dev-toolkit` y `odoo-skills-mcp` por
-compatibilidad. El paquete Python `odoo_dev` contiene el motor desacoplado de
-la CLI, el subpaquete `odoo_dev.cli` (única capa que importa Typer y Rich),
-el panel Owl 3, el catálogo empaquetado y la skill breve de entrada. La instalación
-base requiere Python 3.10+, `defusedxml`, `rich`, `toon-format` y `typer`.
+compatibilidad. El paquete Python `odoo_dev` contiene el núcleo puro (`odoo_dev.core`),
+el motor desacoplado de la CLI, el subpaquete `odoo_dev.cli` (única capa que importa
+Typer, Rich y Textual), el panel Owl 3, el catálogo empaquetado y la skill breve de entrada.
+La instalación base requiere Python 3.10+, `defusedxml`, `rich`, `textual`, `toon-format` y `typer`.
 `odoo_skills_mcp` conserva el servidor, el asistente de configuración y las
-importaciones anteriores. Las 31 operaciones de lectura se registran desde el mismo
-diccionario de funciones. El servidor conserva el prompt `new_module_workflow`.
-Crear archivos y arrancar contenedores son operaciones exclusivas de uso local.
-Consulta la [guía de distribución para equipos](team-distribution.md) y el
+importaciones anteriores. Las 32 operaciones de lectura (`31` del catálogo + `odoo_check`)
+se registran en solo lectura (`readOnlyHint=True`). El servidor conserva el prompt `new_module_workflow`.
+Crear archivos, empaquetar producción (`ship`/`stack export`) y arrancar contenedores son operaciones exclusivas de uso local.
+Consulta la [guía de arquitectura](arquitectura.md), los [casos de uso](casos-de-uso.md),
+la [guía de distribución para equipos](team-distribution.md) y el
 [asistente de instalación y la política de entrega](installation-and-delivery.md).
 
 | Instalación desde el repositorio | Resultado |
