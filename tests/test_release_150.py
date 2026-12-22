@@ -152,27 +152,30 @@ class Release150DeskTests(unittest.IsolatedAsyncioTestCase):
         app = Desk(self.store, self.root)
         async with app.run_test(size=(100, 30)) as pilot:
             await self.choose(pilot, "1")
-            for hidden in ("14", "17", "19", "20", "21", "24"):
-                self.assertNotIn(hidden, app.items)
-            self.assertIn("1", app.items)
-            self.assertIn("6", app.items)
-            self.assertIn("7", app.items)
-            self.assertIn("16", app.items)
+            self.assertEqual(len(app.items), 6)
+            for hidden in ("14", "17", "19", "20", "21", "24", "25"):
+                self.assertNotIn(hidden, app.all_actions)
+            self.assertIn("1", app.all_actions)
+            self.assertIn("6", app.all_actions)
+            self.assertIn("7", app.all_actions)
+            self.assertIn("16", app.all_actions)
 
     async def test_developer_can_preview_cancel_and_see_five_state_test_status(self):
         app = Desk(self.store, self.root)
         async with app.run_test(size=(110, 34)) as pilot:
             await self.choose(pilot, "2")
-            self.assertIn("24", app.items)
-            preview = await self.choose(pilot, "24")
+            self.assertIn("24", app.all_actions)
+            await self.choose(pilot, "4")
+            preview = await self.choose(pilot, "2")
             self.assertIn("odoo:19.0", preview)
             self.assertIn("install → upgrade", preview)
             # Cancel safely
             await self.choose(pilot, "0")
-            # Simulate recorded passed run and verify option 6 shows Superadas en Odoo 19.0
+            # Simulate recorded passed run and verify stage 4 -> 1 shows Superadas en Odoo 19.0
             self.store.put(
                 f"lab-tests:19.0:{self.root}",
                 {"demo_app": {"series": "19.0", "runtime_validation": "passed", "tests": 3, "ok": True}},
             )
-            status_text = await self.choose(pilot, "6")
+            await self.choose(pilot, "4")
+            status_text = await self.choose(pilot, "1")
             self.assertIn("Superadas en Odoo 19.0 (3 pruebas)", status_text)

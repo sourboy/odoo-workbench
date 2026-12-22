@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from odoo_dev.cli.desk import Desk
+from odoo_dev.cli.desk import Desk, LOGO_LINES
 from odoo_dev.cli.desk_actions import perform, update_info
 from odoo_dev.workbench_state import Store, incremental
 
@@ -34,20 +34,22 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
         app = Desk(self.store, self.root)
         async with app.run_test(size=(75, 24)) as pilot:
             await self.choose(pilot, "1")
-            self.assertIn("Entrega pendiente", await self.choose(pilot, "7"))
-            self.assertNotIn("14", app.items)
-            self.assertIn("Pruebas detectadas", await self.choose(pilot, "6"))
-            self.assertIn("riesgo estático", await self.choose(pilot, "15"))
-            await self.choose(pilot, "22")
+            # Business profile sees 5 direct actions + Salir (no nested submenus)
+            self.assertEqual(len(app.items), 6)
+            self.assertNotIn("14", app.all_actions)
+            self.assertIn("Entrega pendiente", await self.choose(pilot, "3"))
+            self.assertIn("Pruebas detectadas", await self.choose(pilot, "/pruebas"))
+            self.assertIn("riesgo estático", await self.choose(pilot, "/historial"))
+            await pilot.press("ctrl+t")
             self.assertEqual(app.theme, self.store.get("theme"))
-            await self.choose(pilot, "16")
+            await self.choose(pilot, "5")
             self.assertIn("Ventas", await self.choose(pilot, "ventas"))
         restored = Desk(self.store, self.root / "prefs")
         async with restored.run_test() as pilot:
             self.assertEqual(restored.level, "1")
             self.assertIsNone(restored.project)
-            await self.choose(pilot, "10")
-            key = next(k for k,p in restored.paths.items() if p == self.root)
+            await pilot.press("ctrl+p")
+            key = next(k for k, p in restored.paths.items() if p == self.root)
             await self.choose(pilot, key)
             self.assertEqual(restored.project, self.project)
 
@@ -55,43 +57,57 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
         app = Desk(self.store, self.root)
         async with app.run_test(size=(113, 36)) as pilot:
             await self.choose(pilot, "2")
+            # Tech profiles see 6 consolidated workflow stages + Salir
+            self.assertEqual(len(app.items), 7)
             await self.choose(pilot, "2")
+            await self.choose(pilot, "1")
             await self.choose(pilot, "cancelado")
             await self.choose(pilot, "0")
             self.assertFalse((self.folder / "cancelado").exists())
             await self.choose(pilot, "2")
+            await self.choose(pilot, "1")
             await self.choose(pilot, "nuevo")
-            self.assertIn("Módulo creado", await self.choose(pilot, "1"))
+            created = await self.choose(pilot, "1")
+            self.assertIn("Módulo creado", created)
+            self.assertIn("Siguiente paso sugerido", created)
             self.assertTrue((self.folder / "nuevo/__manifest__.py").exists())
-            self.assertIn("errores", await self.choose(pilot, "4"))
+            # Process chaining: pressing "n" + Enter runs unified review (code + security + style)
+            review_out = await self.choose(pilot, "n")
+            self.assertIn("errores", review_out)
+            self.assertIn("seguridad", review_out)
 
     async def test_intermediate(self):
         app = Desk(self.store, self.root)
         async with app.run_test(size=(95, 30)) as pilot:
             await self.choose(pilot, "3")
-            await self.choose(pilot, "3")
+            await self.choose(pilot, "2")
+            await self.choose(pilot, "2")
             await self.choose(pilot, "1")
             self.assertIn("Sitio web", await self.choose(pilot, "ventas"))
-            self.assertIn("Revisados: 1", await self.choose(pilot, "18"))
-            self.assertIn("Reutilizados: 1", await self.choose(pilot, "18"))
-            self.assertNotIn("14", app.items)
+            await self.choose(pilot, "3")
+            self.assertIn("Revisados: 1", await self.choose(pilot, "2"))
+            await self.choose(pilot, "3")
+            self.assertIn("Reutilizados: 1", await self.choose(pilot, "2"))
+            self.assertNotIn("14", app.all_actions)
 
     async def test_senior(self):
         app = Desk(self.store, self.root)
         async with app.run_test(size=(118, 36)) as pilot:
             await self.choose(pilot, "4")
-            self.assertIn("relaciones", await self.choose(pilot, "14"))
-            await self.choose(pilot, "7")
+            await self.choose(pilot, "2")
+            self.assertIn("relaciones", await self.choose(pilot, "3"))
+            await self.choose(pilot, "5")
+            await self.choose(pilot, "1")
             result = await self.choose(pilot, "")
             self.assertIn("Entrega bloqueada", result)
-            self.assertIn("23", result)
-            await self.choose(pilot, "23")
+            # Missing sources automatically chains next step to source picker ("23")
+            await self.choose(pilot, "n")
             self.assertEqual(app.field, "source")
             await pilot.press("escape")
-            await self.choose(pilot, "11")
+            await pilot.press("ctrl+l")
             await self.choose(pilot, "1")
             self.assertEqual(app.level, "1")
-            self.assertNotIn("14", app.items)
+            self.assertNotIn("14", app.all_actions)
 
     def test_permissions_and_extensions(self):
         with patch.dict(os.environ, ODOO_WORKBENCH_ROLE="reader"):
@@ -140,9 +156,10 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
             async with app.run_test(size=(98, 30)) as pilot:
                 await pilot.press("down", "enter")
                 self.assertEqual(app.level, "2")
-                await self.choose(pilot, "11")
+                await pilot.press("ctrl+l")
                 await self.choose(pilot, "1")
-                await self.choose(pilot, "9")
+                # Business profile: option 4 opens the executive panel directly
+                await self.choose(pilot, "4")
                 self.assertTrue(browser.call_args.args[0].endswith("/#resumen"))
                 conn = HTTPConnection(*app.server.server_address, timeout=3)
                 try:
@@ -159,10 +176,10 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
             app = Desk(self.store, self.root)
             async with app.run_test() as pilot:
                 await self.choose(pilot, "4")
-                self.assertNotIn("2", app.items)
-                await self.choose(pilot, "11")
+                self.assertNotIn("2", app.all_actions)
+                await pilot.press("ctrl+l")
                 await self.choose(pilot, "2")
-                self.assertNotIn("2", app.items)
+                self.assertNotIn("2", app.all_actions)
 
     def test_optional_model_offline(self):
         with patch.dict(os.environ, ODOO_WORKBENCH_ASSISTANT="ollama"), patch(
@@ -173,7 +190,7 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
     async def test_partial_confirmation_never_writes(self):
         app = Desk(self.store, self.root)
         async with app.run_test() as pilot:
-            for key in ("2", "2", "pedido", "cr"):
+            for key in ("2", "2", "1", "pedido", "cr"):
                 await self.choose(pilot, key)
             self.assertFalse((self.folder / "pedido").exists())
             self.assertEqual(app.mode, "confirm")
@@ -225,15 +242,33 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotEqual(caught.exception.code, 0)
                 self.assertEqual(dest.read_bytes(), orig)
 
-    async def test_grouped_navigation(self):
+    def test_logo_has_four_lines_with_octopus_and_proper_d_ascender(self):
+        rendered = "".join(text for text, _ in LOGO_LINES).splitlines()
+        self.assertEqual(len(rendered), 4)
+        self.assertEqual(rendered[0], "   ▄███▄                 ██")
+        self.assertTrue(rendered[1].startswith("   █◕█◕█     "))
+        self.assertTrue(rendered[2].startswith("  ▄█████▄    "))
+        self.assertTrue(rendered[3].startswith(" ▄▀  █  ▀▄   "))
+
+    async def test_progressive_stage_navigation_and_live_search(self):
         app = Desk(self.store, self.root)
-        async with app.run_test() as pilot:
+        async with app.run_test(size=(100, 32)) as pilot:
+            await self.choose(pilot, "3")
+            # 6 clean stages + Salir, every stage has at most 3 distinct use cases
+            self.assertEqual(len(app.items), 7)
+            for _, _, keys in app.stage_map.values():
+                self.assertLessEqual(len(keys), 3)
+            # Live search across all stages with leading '/'
+            await self.choose(pilot, "/exportar")
+            self.assertEqual(app.mode, "export_profile")
+            await pilot.press("escape")
+            self.assertEqual(app.mode, "home")
+            # Switch to business profile via Ctrl+L: 5 direct actions, zero nested clutter
+            await pilot.press("ctrl+l")
             await self.choose(pilot, "1")
-            await pilot.press("ctrl+g")
-            await self.choose(pilot, "4")
-            self.assertEqual(app.mode, "area")
-            self.assertNotIn("23", app.items)
-            self.assertIn("Entrega pendiente", await self.choose(pilot, "7"))
+            self.assertEqual(len(app.items), 6)
+            self.assertNotIn("23", app.all_actions)
+            self.assertIn("Entrega pendiente", await self.choose(pilot, "3"))
 
     def test_monitor_does_not_use_remote_context(self):
         from odoo_dev.environment_status import _containers, _postgres, _odoo
@@ -250,13 +285,14 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
         app = Desk(self.store, self.root)
         async with app.run_test() as pilot:
             await self.choose(pilot, "4")
-            await self.choose(pilot, "23")
+            await self.choose(pilot, "/fuentes")
             app.entry.value = str(fake)
             await pilot.press("enter")
             await pilot.pause()
             self.assertEqual(self.store.get("source:19.0"), str(fake))
-            await self.choose(pilot, "7")
+            # Loading sources sets next_action to delivery analysis ("7")
+            await self.choose(pilot, "n")
             answer = await self.choose(pilot, "")
             self.assertIn("Entrega bloqueada", answer)
             self.assertIn("Riesgo", answer)
-            self.assertNotIn("Elige 23", answer)
+            self.assertNotIn("falta validar las fuentes", answer)

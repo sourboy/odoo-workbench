@@ -142,10 +142,10 @@ def wordmark():
     if ui.width < 55 or not ui.color:
         return "Odoo Workbench"
     return "\n".join(ui.ink(line, tone) for line, tone in zip((
-        "            ██",
-        "  ▄██▄   ▄████  ▄██▄   ▄██▄",
-        " █▀  ▀█ █▀  ██ █▀  ▀█ █▀  ▀█   W O R K B E N C H",
-        " ▀█▄▄█▀ ▀█▄▄██ ▀█▄▄█▀ ▀█▄▄█▀",
+        "   ▄███▄                 ██",
+        "   █◕█◕█       ▄██▄   ▄████  ▄██▄   ▄██▄",
+        "  ▄█████▄     █▀  ▀█ █▀  ██ █▀  ▀█ █▀  ▀█   W O R K B E N C H",
+        " ▄▀  █  ▀▄    ▀█▄▄█▀ ▀█▄▄██ ▀█▄▄█▀ ▀█▄▄█▀",
     ), ("bright_magenta", "bright_magenta", "bright_blue", "bright_cyan")))
 
 
