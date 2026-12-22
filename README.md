@@ -31,20 +31,37 @@ Un único motor Python puro alimenta cuatro superficies sincronizadas:
 
 ## Empezar desde la terminal
 
-Requisitos: **Python 3.10+** (y `uv` opcional).
+Requisitos: **Python 3.10+** (o **`uv`**). No necesitas clonar el repositorio para usarlo.
+
+### Instalación en 1 solo comando
 
 ```bash
-# 1. Instalar desde el repositorio (editable con MCP y laboratorio Docker)
-uv sync --locked --extra mcp --extra lab
-bash scripts/link-agents.sh
+# Opción 1 · Recomendada (uv tool — aislada, rápida y actualizable)
+uv tool install git+https://github.com/sourboy/odoo-workbench.git
 
-# O instalación mínima con pip
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -e .
+# Con servidor MCP + laboratorio Docker incluidos:
+uv tool install "odoo-dev-toolkit[mcp,lab] @ git+https://github.com/sourboy/odoo-workbench.git"
 
-# 2. Comprobar instalación
+# Opción 2 · Con pipx
+pipx install git+https://github.com/sourboy/odoo-workbench.git
+
+# Opción 3 · Script directo estilo Laravel (macOS / Linux — funciona aunque no tengas uv ni pipx)
+curl -fsSL https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.sh | bash
+# Con MCP + Docker + enlace automático a agentes IA:
+curl -fsSL https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.sh | bash -s -- --full --link-agents
+
+# Opción 4 · Windows PowerShell (1 comando)
+irm https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.ps1 | iex
+```
+
+*(Si el repositorio es privado, añade `--ssh` al script o usa `git+ssh://git@github.com/sourboy/odoo-workbench.git`. Para desarrollo editable local, usa `uv sync --locked --extra mcp --extra lab && bash scripts/link-agents.sh`. Al publicar `0.1.0` en PyPI y Homebrew Tap también funcionarán `uv tool install odoo-dev-toolkit` y `brew install sourboy/tap/odoo-workbench`.)*
+
+Comprueba tu instalación y abre el escritorio:
+
+```bash
 odoo-workbench --version
 odoo-workbench doctor
+odoo-workbench
 ```
 
 ---

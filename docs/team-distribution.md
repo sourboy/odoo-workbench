@@ -41,27 +41,63 @@ Artefactos generados en `dist/packages/0.0.1/`:
 
 ---
 
-## 2. Instalar en los equipos del equipo
+## 2. Instalar en los equipos del equipo (en 1 solo comando)
 
-### Opción A — `uv tool` (recomendada, aislada y global)
+### Opción A — `uv tool` directo desde GitHub (recomendada, sin clonar)
 
 ```bash
-# Instalación base (TUI + CLI + Panel Owl 3 + Skills)
+# Base (TUI + CLI + Panel Owl 3 + Skills)
+uv tool install git+https://github.com/sourboy/odoo-workbench.git
+
+# Completa con MCP y laboratorio Docker
+uv tool install "odoo-dev-toolkit[mcp,lab] @ git+https://github.com/sourboy/odoo-workbench.git"
+
+# Si el repositorio es privado (vía SSH)
+uv tool install git+ssh://git@github.com/sourboy/odoo-workbench.git
+
+# Actualizar en 1 comando
+uv tool upgrade odoo-dev-toolkit
+```
+
+### Opción B — Script instalador de 1 línea (macOS, Linux y Windows)
+
+Detecta automáticamente `uv`, `pipx` o crea un entorno virtual aislado sin tocar Python del sistema:
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.sh | bash
+# Con MCP + Docker + enlace a agentes IA (añade --ssh si el repo es privado):
+curl -fsSL https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.sh | bash -s -- --full --link-agents
+# Desinstalar:
+curl -fsSL https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.sh | bash -s -- --uninstall
+```
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.ps1 | iex
+# Con MCP + Docker:
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/sourboy/odoo-workbench/main/scripts/install.ps1))) -Full -LinkAgents
+```
+
+### Opción C — Desde wheel offline (`uv tool`, `pipx` o `pip`)
+
+```bash
 uv tool install ./dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl
-
-# Instalación completa con MCP y laboratorio Docker
+# o con extras:
 uv tool install './dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl[mcp,lab]'
-```
-
-### Opción B — `pipx` o `pip` en entorno virtual
-
-```bash
+# o con pipx:
 pipx install ./dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl
-# o dentro de un venv del equipo:
-python3 -m pip install ./dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl
 ```
 
-### Opción C — Desarrollo editable desde el repositorio
+### Opción D — PyPI y Homebrew Tap (listos para `0.1.0`)
+
+- **PyPI:** tras `uv build && twine upload dist/packages/0.1.0/*`, cualquier usuario podrá instalar con `uv tool install odoo-dev-toolkit` o `pipx install odoo-dev-toolkit`.
+- **Homebrew (macOS/Linux):** copia [packaging/homebrew/odoo-workbench.rb](../packaging/homebrew/odoo-workbench.rb) al repositorio `sourboy/homebrew-tap` en `Formula/odoo-workbench.rb` con la URL y el `sha256` del release `v0.1.0` para habilitar:
+  ```bash
+  brew install sourboy/tap/odoo-workbench
+  ```
+
+### Opción E — Desarrollo editable desde el repositorio
 
 ```bash
 uv sync --locked --extra mcp --extra lab
