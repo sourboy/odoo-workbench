@@ -7,6 +7,8 @@ from .sources import series
 from .workflows import workflow
 
 PROFILE = ".odoo-dev-project.json"
+WORKSPACE_MARKER = ".odoo-dev.json"
+STACK_MANIFEST = "odoo-stack.json"
 
 
 def profile(version, choice="auto", steps=""):
@@ -17,6 +19,24 @@ def profile(version, choice="auto", steps=""):
     else:
         order = workflow(choice=choice, steps=steps)["steps"]
     return {"schema": 1, "series": series(version), "workflow": choice, "steps": order}
+
+
+def _fallback_series(folder):
+    """Detect Odoo series from workspace or stack metadata when no project profile exists."""
+    for filename in (WORKSPACE_MARKER, STACK_MANIFEST):
+        candidate = folder / filename
+        if not candidate.is_file() or candidate.is_symlink():
+            continue
+        try:
+            if candidate.stat().st_size > 65536:
+                continue
+            data = json.loads(read_source(candidate))
+            raw = data.get("series") if isinstance(data, dict) else None
+            if isinstance(raw, str) and raw.strip():
+                return profile(raw)
+        except (KeyError, TypeError, ValueError, RecursionError, OSError):
+            continue
+    return None
 
 
 def load_profile(directory):
@@ -37,7 +57,22 @@ def load_profile(directory):
                 return data
             except (KeyError, TypeError, ValueError, RecursionError, OSError) as exc:
                 raise ValueError(f"Perfil inválido en {PROFILE}. Revísalo o usa --no-project.") from exc
+        detected = _fallback_series(folder)
+        if detected:
+            return detected
         if (folder / ".git").exists() or folder == Path.home():
+            break
+    return None
+
+
+def find_workspace_root(directory=None):
+    """Return the enclosing workspace root when inside a workspace created by odoo-dev."""
+    start = Path(directory or ".").expanduser().resolve()
+    for folder in (start, *start.parents):
+        marker = folder / WORKSPACE_MARKER
+        if marker.is_file() and not marker.is_symlink():
+            return folder
+        if folder == Path.home():
             break
     return None
 

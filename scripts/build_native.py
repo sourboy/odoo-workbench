@@ -81,6 +81,10 @@ def pyinstaller_command(
         "odoo-dev-toolkit",
         "--collect-submodules",
         "odoo_dev",
+        "--collect-submodules",
+        "typer",
+        "--collect-all",
+        "textual",
     ]
     for module in EXCLUDED_OPTIONAL:
         cmd.extend(["--exclude-module", module])

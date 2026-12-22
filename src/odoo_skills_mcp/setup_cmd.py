@@ -170,7 +170,7 @@ def _print_block(key: str, binary: str, skills_dir: str) -> None:
 def _print_header(binary: str, skills_dir: str) -> None:
     print()
     print("╔══════════════════════════════════════════════════════════╗")
-    print("║           odoo-skills-mcp — Setup Helper                ║")
+    print("║        Odoo Workbench (odoo-skills-mcp) — Setup          ║")
     print("╚══════════════════════════════════════════════════════════╝")
     print()
     print(f"  Binary:     {binary}")

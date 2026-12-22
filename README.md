@@ -1,13 +1,24 @@
-# Odoo Dev
+# Odoo Workbench (Odoo Dev)
 
 Motor Python para desarrollar y auditar módulos de Odoo 15–20.0. La CLI
-`odoo-dev`, las skills y el servidor MCP opcional comparten las mismas reglas.
+`odoo-workbench` (alias `odoo-dev`), el panel visual Owl 3, las skills y el servidor MCP opcional comparten un único motor y las mismas reglas.
+
+[Arquitectura de la versión 1.4.0 y guía para añadir operaciones](docs/arquitectura-1.4.md)
 
 ### Explora la consola
 
-Escribe `odoo-dev` para ver la versión, las guías y las series de Odoo disponibles
-en tu equipo. En `odoo-dev menu` usa **↑ ↓** y **Enter**, o elige por número.
-**M** abre el manual. Puedes consultar incluso las acciones de entrega sin ejecutarlas.
+Escribe **`odoo-workbench`** o `odoo-dev` en una terminal interactiva. Textual abre el escritorio con teclado y ratón.
+Elige Sin programación, Junior, Semisenior o Senior. **Ctrl+G** agrupa las acciones por área. Puedes introducir un número y pulsar Enter, filtrar por nombre
+o usar las flechas. Esc vuelve al inicio y Ctrl+Q sale. Con **9** abres el panel local de lectura, **10** cambia
+el proyecto, **11** el perfil, **12** abre el manual y **22** cambia el tema. El panel termina al cambiar de proyecto
+o salir. El perfil sin programación abre el resumen ejecutivo.
+
+Usa `odoo-workbench tui` para abrir Textual explícitamente. `odoo-workbench menu` mantiene el menú clásico de
+sesión, también disponible con `ODOO_WORKBENCH_UI=classic`, `TERM=dumb` o `NO_COLOR`. Las salidas redirigidas
+y los comandos directos no abren el escritorio. El análisis de archivos no ejecuta pruebas ni autoriza entregas.
+
+Consulta [el manual de la terminal](docs/manual-de-uso.md#preferencias-acciones-y-acceso) para configurar memoria
+local, historial, acceso, monitor, análisis incremental, asistente y extensiones versionadas.
 
 ```bash
 odoo-dev --help                 # Todos los comandos por área
@@ -90,9 +101,10 @@ ejecuta `odoo-dev inspect ./addons`. Ajusta la ruta a tus addons propios.
 
 Para mantener MCP y usar también el laboratorio de pruebas, instalar
 `python -m pip install -e '.[mcp,lab]'` o `uv sync --locked --extra mcp --extra lab`.
-La distribución conserva el nombre `odoo-skills-mcp` por compatibilidad.
+El paquete distribuible es `odoo-dev-toolkit` y publica los comandos `odoo-workbench`,
+`odoo-dev` y `odoo-skills-mcp` por compatibilidad. Consulta la [guía de distribución para equipos](docs/team-distribution.md).
 Con el entorno editable en `.venv`, `bash scripts/link-agents.sh` enlaza
-el comando y la skill breve para los asistentes locales compatibles.
+los comandos y la skill breve para los asistentes locales compatibles.
 
 La [guía de arquitectura e instalación](docs/odoo-dev.md) cubre Python, CI,
 la conexión de asistentes, la revisión de proyectos y el laboratorio Docker.
@@ -696,11 +708,11 @@ skills/business/odoo_bigdata_patterns/
 ### From a wheel (share with teammates)
 
 ```bash
-cd /path/to/odoo-skills
-pip install build && python -m build --outdir dist/packages
-# → dist/packages/odoo_dev_toolkit-1.2.0-py3-none-any.whl
+cd /path/to/odoo-workbench
+pip install build && python -m build --outdir dist/packages/0.0.1
+# → dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl
 
-pip install 'dist/packages/odoo_dev_toolkit-1.2.0-py3-none-any.whl[mcp,lab]'
+pip install 'dist/packages/0.0.1/odoo_dev_toolkit-0.0.1-py3-none-any.whl[mcp,lab]'
 ```
 
 ### Standalone native bundle (PyInstaller)

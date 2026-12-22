@@ -11,7 +11,8 @@ from .case_checks import case_checks
 from .ux import experience_plan
 from .workflows import workflow
 from .addons import find_addons
-from .addon_validation import validate_addon as validate_addon_path
+from .operations import engine
+from .operations.website import bundled_skills as _find_default_skills_dir
 from .scaffold import addon_file_paths, addon_files
 from .review_guidance import review_text
 from .sizing import infrastructure_baseline
@@ -28,21 +29,6 @@ from pathlib import Path
 #   2. ODOO_SKILLS_EXTRA_DIRS     → extra skill roots, os.pathsep-separated
 #   3. Bundled package resources  → wheel or native binary
 #   4. Local source checkout      → repo-root skills/ for editable development
-
-def _find_default_skills_dir() -> Path:
-    # Prefer the wheel or frozen application over an unrelated sibling directory.
-    bundled = Path(__file__).parent / "skills"
-    if bundled.is_dir():
-        return bundled
-    source_skills = Path(__file__).resolve().parents[2] / "skills"
-    if source_skills.is_dir():
-        return source_skills
-
-    raise FileNotFoundError(
-        "Could not find the skills/ directory. "
-        "Re-install the package or run from the repository root."
-    )
-
 
 def _find_skill_roots() -> list[Path]:
     candidates: list[Path] = []
@@ -671,7 +657,7 @@ def get_addon_template(odoo_version: str, name: str = "example_items", filename:
 def validate_addon(addon_path: str, odoo_version: str) -> str:
     """Inspect a local addon manifest, Python, XML, ACL CSV and version rules without running Odoo."""
     try:
-        result = validate_addon_path(Path(addon_path), odoo_version)
+        result = engine.read("validate-addon", addon_path, odoo_version)
     except (OSError, ValueError) as exc:
         result = {"error": str(exc)}
     return json.dumps(result, ensure_ascii=False)
@@ -758,27 +744,23 @@ def inspect_project(project_path: str, full: bool = False, odoo_version: str = "
                     graph_depth: int = 2) -> str:
     """Inventory local addons. Provide graph_target and odoo_version for a bounded reverse dependency map."""
     if graph_target:
-        from .odoo_graph import build_graph, summarize
         try:
-            graph = build_graph(project_path, odoo_version)
-            return json.dumps(summarize(graph, graph_target, graph_depth), ensure_ascii=False)
+            return json.dumps(engine.read("graph", project_path, odoo_version,
+                                          symbol=graph_target, depth=graph_depth), ensure_ascii=False)
         except (OSError, ValueError, SyntaxError, RecursionError):
             return json.dumps({"error": "Check symbol, graph depth, series and local addon sources."})
-    from .project import inspect_project as inspect
-    return json.dumps(inspect(Path(project_path), full=full), ensure_ascii=False)
+    return json.dumps(engine.read("inspect", project_path, full=full), ensure_ascii=False)
 
 
 def review_project(project_path: str, odoo_version: str) -> str:
     """Audit local addons including defensive Python and ACL checks. Static checks cannot certify deployment."""
-    from .project import review_project as review
-    return json.dumps(review(Path(project_path), odoo_version), ensure_ascii=False)
+    return json.dumps(engine.read("review", project_path, odoo_version), ensure_ascii=False)
 
 
 def get_change_impact(project_path: str, previous_path: str, odoo_version: str, strict: bool = False) -> str:
     """Compare two local addon trees for downstream regressions. Never runs Git, Docker or addons."""
-    from .impact import analyze_changes
     try:
-        result = analyze_changes(Path(project_path), Path(previous_path), odoo_version, strict=strict)
+        result = engine.read("impact", project_path, odoo_version, before=previous_path, strict=strict)
     except (OSError, ValueError) as exc:
         result = {"error": str(exc)}
     return json.dumps(result, ensure_ascii=False)
@@ -799,11 +781,10 @@ def verify_odoo_api(odoo_version: str, project_path: str = "", source: str = "",
                     methods: str = "", fields: str = "", addons: str = "", previous_version: str = "",
                     previous_source: str = "", previous_path: str = "") -> str:
     """Check project usages or a model and comma-separated members against local source. Compare two series."""
-    from .native import verify
     def names(text):
         return [v.strip() for v in text.split(",") if v.strip()]
     try:
-        result = verify(odoo_version, source=source, project=project_path, model=model, methods=names(methods),
+        result = engine.read("verify", odoo_version, source=source, project=project_path, model=model, methods=names(methods),
                         fields=names(fields), addons=names(addons), previous_version=previous_version,
                         previous_source=previous_source, before=previous_path)
     except (ValueError, OSError, TypeError) as exc:
@@ -814,8 +795,7 @@ def verify_odoo_api(odoo_version: str, project_path: str = "", source: str = "",
 def get_module_risk(project_path: str, odoo_version: str, record_count: int = 0, previous_path: str = "",
                     previous_version: str = "", strict: bool = False) -> str:
     """Assess database, filestore, volume and access risks. Return mitigation steps without running code."""
-    from .risk import assess_risk
-    return json.dumps(assess_risk(project_path, odoo_version, count=record_count, before=previous_path,
+    return json.dumps(engine.read("risk", project_path, odoo_version, count=record_count, before=previous_path,
                                   previous_version=previous_version, strict=strict), ensure_ascii=False)
 
 
@@ -823,14 +803,10 @@ def review_odoo_change(project_path: str, odoo_version: str = "", previous_path:
                        previous_version: str = "", previous_source: str = "", record_count: int = 0,
                        workflow_name: str = "", include_analysis: bool = False) -> str:
     """Review local sources and return prioritised actions by skill. include_analysis adds stages, graph counts and static test discovery. Never deploy."""
-    from .preflight import preflight
     try:
-        result = preflight(project_path, odoo_version, source=source, before=previous_path,
-                           previous_version=previous_version, previous_source=previous_source,
-                           count=record_count, choice=workflow_name)
-        if include_analysis:
-            from .improvements import analyze
-            result = analyze(result)
+        result = engine.read("assess", project_path, odoo_version, source=source, before=previous_path,
+                             previous_version=previous_version, previous_source=previous_source,
+                             count=record_count, choice=workflow_name, detailed=include_analysis)
     except (ValueError, TypeError, OSError, SyntaxError, RecursionError) as exc:
         result = {"error": str(exc), "ok": False, "release_status": "blocked"}
     return json.dumps(result, ensure_ascii=False)
@@ -838,45 +814,84 @@ def review_odoo_change(project_path: str, odoo_version: str = "", previous_path:
 
 def check_odoo_workspace(project_path: str) -> str:
     """Check a local workspace, source, edition and addon paths. Never write, run Odoo or query PostgreSQL."""
-    from .workspace import check
     try:
-        result = check(project_path)
+        result = engine.read("workspace-check", project_path)
     except (ValueError, OSError, TypeError, SyntaxError, RecursionError) as exc:
         result = {"error": str(exc)}
     return json.dumps(result, ensure_ascii=False)
 
 
+from .core.dispatcher import dispatch as _core_dispatch
+from .core.ops_daily import build_default_registry as _build_core_registry
+import functools
+import inspect
+
+
+def _project_readonly_tool(registry, op):
+    sig = inspect.signature(op.handler, eval_str=True)
+    public_params = [p for name, p in sig.parameters.items() if name not in op.local_only]
+
+    @functools.wraps(op.handler)
+    def tool_fn(**kwargs) -> str:
+        try:
+            res = _core_dispatch(registry, op.name, kwargs, readonly=True)
+            payload = res.to_dict()
+        except (ValueError, TypeError, OSError, PermissionError, SyntaxError, RecursionError) as exc:
+            payload = {"error": str(exc), "ok": False, "status": "error"}
+        return json.dumps(payload, ensure_ascii=False)
+
+    tool_fn.__signature__ = inspect.Signature(public_params, return_annotation=str)  # type: ignore[attr-defined]
+    tool_fn.__annotations__ = {p.name: p.annotation for p in public_params}
+    tool_fn.__annotations__["return"] = str
+    tool_fn.__name__ = op.mcp_name or f"odoo_{op.name}"
+    tool_fn.__doc__ = op.help or op.handler.__doc__
+    if hasattr(tool_fn, "__wrapped__"):
+        del tool_fn.__wrapped__
+    return tool_fn
+
+
+_CORE_REGISTRY = _build_core_registry()
+_CORE_MCP_TOOLS = {
+    (op.mcp_name or f"odoo_{op.name}"): _project_readonly_tool(_CORE_REGISTRY, op)
+    for op in _CORE_REGISTRY.mcp_operations()
+}
+globals().update(_CORE_MCP_TOOLS)
+
+
 # Public read-only operations. Only these names can be called through a transport.
-OPERATIONS = {fn.__name__: fn for fn in (
-    list_skills,
-    read_skill,
-    read_skill_reference,
-    list_skill_references,
-    search_skills,
-    find_skill_for_task,
-    get_odoo_rules,
-    get_code_examples,
-    get_skill_status,
-    check_version_compatibility,
-    get_audit_checklist,
-    get_skill_section,
-    detect_odoo_version,
-    get_infrastructure_baseline,
-    get_bigdata_decision,
-    get_anti_patterns,
-    find_existing_addons,
-    get_debugging_plan,
-    get_addon_template,
-    validate_addon,
-    get_development_blueprint,
-    get_case_template,
-    inspect_project,
-    review_project,
-    get_change_impact,
-    get_workflow,
-    list_odoo_sources,
-    check_odoo_workspace,
-    review_odoo_change,
-    verify_odoo_api,
-    get_module_risk,
-)}
+OPERATIONS = {
+    **{fn.__name__: fn for fn in (
+        list_skills,
+        read_skill,
+        read_skill_reference,
+        list_skill_references,
+        search_skills,
+        find_skill_for_task,
+        get_odoo_rules,
+        get_code_examples,
+        get_skill_status,
+        check_version_compatibility,
+        get_audit_checklist,
+        get_skill_section,
+        detect_odoo_version,
+        get_infrastructure_baseline,
+        get_bigdata_decision,
+        get_anti_patterns,
+        find_existing_addons,
+        get_debugging_plan,
+        get_addon_template,
+        validate_addon,
+        get_development_blueprint,
+        get_case_template,
+        inspect_project,
+        review_project,
+        get_change_impact,
+        get_workflow,
+        list_odoo_sources,
+        check_odoo_workspace,
+        review_odoo_change,
+        verify_odoo_api,
+        get_module_risk,
+    )},
+    **_CORE_MCP_TOOLS,
+}

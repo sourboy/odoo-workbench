@@ -3,9 +3,9 @@ name: odoo-dev
 description: Usa Odoo Dev para crear o revisar addons Odoo 15–20, buscar alternativas OCA, comprobar métodos ORM, migrar versiones, diseñar vistas OWL o QWeb, diseñar y auditar sitios web o portales, depurar errores de permisos, analizar reportes masivos con ClickHouse y evaluar cambios antes de desplegar Odoo. Actívala también ante «se rompió el informe al renombrar un campo» si el proyecto es Odoo. Omítela en SQL, Docker o Python sin relación con Odoo y en consultas funcionales sin desarrollo.
 ---
 
-# Trabajar en un proyecto Odoo
+# Trabajar en un proyecto Odoo con Odoo Workbench
 
-Usa una sola vía. Prefiere la CLI local `odoo-dev` o `python -m odoo_dev`. Si solo hay MCP usa `get_development_blueprint` y `review_odoo_change` con `include_analysis=true`. Si falta la herramienta, declara el límite. No inventes una ejecución.
+Usa una sola vía. Prefiere la CLI local `odoo-workbench` (o `odoo-dev` / `python -m odoo_dev`). Si solo hay MCP usa `get_development_blueprint` y `review_odoo_change` con `include_analysis=true`. Si falta la herramienta, declara el límite. No inventes una ejecución.
 
 ## Elegir la siguiente comprobación
 

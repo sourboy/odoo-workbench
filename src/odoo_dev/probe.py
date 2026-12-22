@@ -414,7 +414,11 @@ def _call_readonly(target: dict, model: str, method: str, *, args: list | None =
         }
         status, data = _http_json(target, f"/json/2/{model}/{method}", payload, headers=headers, timeout=timeout)
         if status == 401 or status == 403:
-            raise PermissionError("Autenticación o permisos rechazados por Odoo (JSON-2).")
+            raise PermissionError(
+                "Autenticación o permisos rechazados por Odoo (JSON-2). "
+                "En Odoo 19+ JSON-2 exige una API Key de usuario (Mi perfil → Seguridad de cuenta → Claves API); "
+                "si usas contraseña prueba --protocol xmlrpc."
+            )
         if status != 200:
             raise ValueError(f"Odoo (JSON-2) respondió HTTP {status}.")
         return "json2", data.get("result", data)
@@ -614,54 +618,6 @@ def probe_search(model: str, *, domain_json: str = "[]", fields_csv: str = "id,d
     records = rows if isinstance(rows, list) else []
     return {**meta, "ok": True, "status": "ok", "protocol_used": proto, "model": model,
             "count": len(records), "records": records}
-
-
-def configure(parser) -> None:
-    subs = parser.add_subparsers(dest="probe_action")
-
-    def target_opts(cmd):
-        cmd.add_argument("--profile", default="", help="Perfil guardado en probe-profiles.json.")
-        cmd.add_argument("--url", default="", help="URL base de Odoo (http:// solo loopback o https://).")
-        cmd.add_argument("--db", default="", help="Nombre de la base de datos.")
-        cmd.add_argument("--token-env", default="", help="Variable de entorno con API key o contraseña.")
-        cmd.add_argument("--login", default="", help="Usuario de Odoo (requerido en XML-RPC).")
-        cmd.add_argument("--protocol", default="", choices=("", *PROTOCOLS), help="auto, json2 (19+) o xmlrpc (15–18).")
-        cmd.add_argument("--timeout", type=int, default=20, help="Tiempo límite en segundos (3–60).")
-
-    prof = subs.add_parser("profile", help="Gestionar perfiles locales de solo lectura (sin guardar secretos).")
-    prof.add_argument("profile_op", nargs="?", default="list", choices=("list", "add", "remove"))
-    prof.add_argument("profile_name", nargs="?", default="", help="Nombre corto del perfil, ej. dev19.")
-    prof.add_argument("--url", default="", help="URL base de Odoo.")
-    prof.add_argument("--db", default="", help="Base de datos de Odoo.")
-    prof.add_argument("--token-env", default="", help="Nombre de la variable de entorno del secreto.")
-    prof.add_argument("--login", default="", help="Usuario de Odoo (opcional en JSON-2).")
-    prof.add_argument("--protocol", default="auto", choices=PROTOCOLS)
-
-    chk = subs.add_parser("check", help="Confirmar versión del servidor, protocolo y acceso de solo lectura.")
-    target_opts(chk)
-
-    mods = subs.add_parser("modules", help="Listar módulos y versiones instaladas en la instancia.")
-    target_opts(mods)
-    mods.add_argument("--state", default="installed", choices=("installed", "uninstalled", "to upgrade", "all"))
-    mods.add_argument("--filter", dest="filter_text", default="", help="Filtrar por nombre técnico.")
-    mods.add_argument("--limit", type=int, default=50)
-
-    flds = subs.add_parser("fields", help="Inspeccionar campos reales (fields_get) de un modelo.")
-    flds.add_argument("model", help="Nombre técnico del modelo, ej. res.partner.")
-    target_opts(flds)
-    flds.add_argument("--filter", dest="filter_text", default="", help="Filtrar por nombre o etiqueta.")
-
-    vw = subs.add_parser("view", help="Leer la arquitectura XML efectiva (get_view) de un modelo.")
-    vw.add_argument("model", help="Nombre técnico del modelo, ej. sale.order.")
-    vw.add_argument("--type", dest="view_type", default="form", choices=VIEW_TYPES)
-    target_opts(vw)
-
-    srch = subs.add_parser("search", help="Consultar registros acotados en solo lectura (search_read).")
-    srch.add_argument("model", help="Nombre técnico del modelo, ej. res.partner.")
-    srch.add_argument("--domain", default="[]", help='Dominio JSON, ej. \'[["is_company","=",true]]\'.')
-    srch.add_argument("--fields", default="id,display_name", help="Campos separados por coma.")
-    srch.add_argument("--limit", type=int, default=20)
-    target_opts(srch)
 
 
 def execute(args) -> dict:

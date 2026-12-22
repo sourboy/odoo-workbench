@@ -7,58 +7,6 @@ from .console import ask
 from .sources import list_sources
 
 
-def add_options(parser):
-    commands = parser.add_subparsers(dest="operation")
-
-    def sub(name, description):
-        cmd = commands.add_parser(name, help=description, description=description)
-        return cmd
-
-    sub("guide", "Leer el manual paso a paso.")
-    hub_cmd = sub("hub", "Organizar un Hub multi-proyecto (core, enterprise, catalog, knowledge, projects).")
-    hub_cmd.add_argument("hub_action", nargs="?", choices=("status", "init"), default="status",
-                         help="status (por defecto) o init para crear y activar el Hub.")
-    hub_cmd.add_argument("directory", nargs="?", default="",
-                         help=f"Ruta del Hub (por defecto {hub.DEFAULT_HUB} en init, o el Hub activo en status).")
-    hub_cmd.add_argument("--preview", action="store_true", help="Mostrar el plan del Hub sin escribir.")
-    init = sub("init", "Preparar un proyecto nuevo (directo con '.' o dentro de --home / Hub) sin tocar PostgreSQL externo.")
-    init.add_argument("name", nargs="?", default="",
-                      help="Nombre técnico (ej. tienda_norte) o '.' para inicializar en la carpeta actual.")
-    init.add_argument("-v", "--odoo-version", required=True)
-    init.add_argument("--here", action="store_true",
-                      help="Inicializar directamente en la carpeta actual vacía (equivale a pasar '.').")
-    init.add_argument("--name", dest="project_name", default="",
-                      help="Nombre técnico explícito cuando usas '.' o --here.")
-    init.add_argument("--docker", action="store_true",
-                      help="Generar entorno local endurecido con Docker Compose (no requiere fuentes locales).")
-    init.add_argument("--hub", default="",
-                      help="Usar un Hub específico (crea en <HUB>/projects/ y habilita su catálogo).")
-    init.add_argument("--no-hub", action="store_true",
-                      help="Crear un proyecto suelto ignorando el Hub activo.")
-    init.add_argument("--with-enterprise", action="store_true",
-                      help="Reutilizar enterprise/<serie> del Hub en solo lectura.")
-    init.add_argument("--with-shared", action="store_true",
-                      help="Reutilizar catalog/shared-addons/<serie> del Hub en solo lectura.")
-    init.add_argument("--use-oca", action="append", default=[],
-                      help="Reutilizar catalog/oca/<serie>/<REPO> del Hub en solo lectura. Repetible.")
-    init.add_argument("--source", default="", help="Fuente completa alternativa para esta serie.")
-    init.add_argument("--preview", action="store_true", help="Mostrar el plan sin escribir.")
-    init.add_argument("--port", type=int, help="Puerto HTTP local.")
-    init.add_argument("--pg-host", default="127.0.0.1", help="127.0.0.1 o directorio del socket Unix local.")
-    init.add_argument("--pg-port", type=int, default=5432)
-    edition = init.add_mutually_exclusive_group()
-    edition.add_argument("--enterprise", default="", help="Directorio que contiene web_enterprise.")
-    edition.add_argument("--community-only", action="store_true", help="Rechazar fuentes con web_enterprise.")
-    init.add_argument("--oca", action="append", default=[], help="Ruta de un repositorio OCA. Repetible.")
-    init.add_argument("--home", default=None, help=f"Carpeta común de proyectos (por defecto <HUB>/projects o {workspace.HOME}).")
-    list_cmd = sub("list", "Ver nombre, serie, puerto y base por proyecto.")
-    list_cmd.add_argument("--home", default=None, help=f"Carpeta común de proyectos (por defecto <HUB>/projects o {workspace.HOME}).")
-    list_cmd.add_argument("--no-hub", action="store_true", help=f"Listar {workspace.HOME} ignorando el Hub activo.")
-    for op, text in (("check", "Comprobar las rutas y el perfil sin cambios."),
-                     ("refresh", "Actualizar addons_path tras añadir o retirar repositorios.")):
-        sub(op, text).add_argument("directory", nargs="?", default=".")
-
-
 def _parse_wizard_location(choice, default_home):
     raw = choice.strip()
     if raw == ".":

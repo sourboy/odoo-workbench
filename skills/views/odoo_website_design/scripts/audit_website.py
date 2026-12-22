@@ -27,7 +27,7 @@ import sys
 
 MARKUP_SUFFIXES = {".xml", ".html", ".htm"}
 STYLE_SUFFIXES = {".scss", ".css"}
-SKIP_DIRS = {".git", "node_modules", "__pycache__", "lib", "tests"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", "lib", "tests", ".secrets"}
 HEADING = re.compile(r"^h([1-6])$")
 HEX_IN_STYLE = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(")
 EXTERNAL = re.compile(r"^(https?:)?//", re.IGNORECASE)

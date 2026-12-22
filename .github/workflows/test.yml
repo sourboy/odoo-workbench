@@ -89,6 +89,18 @@ jobs:
           .venv/bin/odoo-dev doctor --json
           .venv/bin/odoo-dev instructions
           .venv/bin/python -m unittest discover -s tests -v
+      - name: Verify the installed terminal from a fresh user directory
+        run: |
+          set -eu
+          worker=$(mktemp -d)
+          cp tests/test_desk.py tests/test_delivery.py tests/test_guided_menu.py tests/test_panel.py tests/test_operations.py "$worker/"
+          cd "$worker"
+          export HOME="$worker/home" ODOO_DEV_SOURCES="$worker/unregistered.json"
+          mkdir "$HOME"
+          unset PYTHONPATH
+          "$GITHUB_WORKSPACE/.venv/bin/odoo-workbench" --version
+          "$GITHUB_WORKSPACE/.venv/bin/python" -I -c 'import odoo_dev; assert "site-packages" in odoo_dev.__file__'
+          "$GITHUB_WORKSPACE/.venv/bin/python" -m unittest -v test_desk test_guided_menu test_panel test_operations
       - name: Test the same distribution with optional adapters
         run: |
           uv sync --locked --no-install-project --extra mcp --extra lab --python "${{ matrix.python }}"

@@ -222,3 +222,20 @@ class TestItemSecurity(TransactionCase):
             '"[(\'company_id\', \'in\', company_ids)]"\n'
         )
     return {path: files[path] for path in addon_file_paths(version)}
+
+def create_addon(path, version, *, dry_run=False):
+    """Single write boundary for guided and direct scaffold commands."""
+    from .access import require
+    target = f"{major_version(version)}.0"
+    files = addon_files(path.name, version)
+    if path.exists() or path.is_symlink() or not path.parent.is_dir():
+        raise ValueError("Elige una carpeta nueva dentro de un directorio existente.")
+    if not dry_run:
+        require("create")
+        path.mkdir()
+        for name, content in files.items():
+            file = path / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            with file.open("x", encoding="utf-8") as out:
+                out.write(content)
+    return {"ok": True, "path": str(path), "series": target, "files": sorted(files)}

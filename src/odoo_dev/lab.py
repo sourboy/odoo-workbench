@@ -11,6 +11,34 @@ from .guidance import major_version
 from .project import MODULE, manifest, review_project
 
 
+def _extract_error_highlights(log: str, limit: int = 5) -> list[str]:
+    """Extract concise, sanitized Odoo failure lines without leaking secrets or raw full logs."""
+    patterns = (
+        r"(?:odoo\.tools\.convert\.ParseError|ParseError|ValidationError|UserError|AccessError|AssertionError|KeyError|ValueError|AttributeError|ProgrammingError|ImportError|SyntaxError):.*",
+        r"Field ['\"][^'\"]+['\"] does not exist.*",
+        r"View error context:.*",
+        r"(?:FAIL|ERROR): [\w.]+\.test_\w+.*",
+        r"CRITICAL\s+\S+\s+.*",
+    )
+    combined = re.compile("|".join(patterns))
+    seen: set[str] = set()
+    highlights: list[str] = []
+    for raw_line in log.splitlines():
+        line = re.sub(r"[\x00-\x1f\x7f-\x9f]", " ", raw_line).strip()
+        if not line:
+            continue
+        match = combined.search(line)
+        if not match:
+            continue
+        snippet = re.sub(r"\s+", " ", match.group(0))[:220]
+        if snippet not in seen:
+            seen.add(snippet)
+            highlights.append(snippet)
+            if len(highlights) >= limit:
+                break
+    return highlights
+
+
 def outcome(log: str, status: int, series: str) -> dict:
     """Unknown log formats and zero discovered tests fail closed."""
     runs = re.findall(r"(\d+) failed, (\d+) error\(s\) of (\d+) tests?\b", log)
@@ -20,9 +48,14 @@ def outcome(log: str, status: int, series: str) -> dict:
     failed_tests = sorted(set(re.findall(r"\b(?:FAIL|ERROR): ([\w.]+\.test_\w+)\b", log)))
     passed = bool(status == 0 and not errors and not failed_tests and observed == series and runs
                   and all(int(failed) == int(err) == 0 and int(total) > 0 for failed, err, total in runs))
-    return {"ok": passed, "exit_code": status, "observed_series": observed,
+    info = {"ok": passed, "exit_code": status, "observed_series": observed,
             "tests": int(runs[-1][2]) if runs else None, "errors_in_log": errors,
             "failed_tests": failed_tests}
+    if not passed:
+        highlights = _extract_error_highlights(log)
+        if highlights:
+            info["error_summary"] = highlights
+    return info
 
 
 def _copy_addon(source, target):
@@ -152,6 +185,8 @@ def _run(client, cleanup, workspace, result):
         check = outcome(log, status, result["series"])
         result["results"].append({"stage": stage, **check})
         if not check["ok"]:
-            result["error"] = f"{stage} failed or did not prove positive test discovery on the expected series."
+            detail = (check.get("error_summary") or [""])[0]
+            base_msg = f"{stage} failed or did not prove positive test discovery on the expected series."
+            result["error"] = f"{base_msg} Cause: {detail}" if detail else base_msg
             return
     result.update(ok=True, runtime_validation="passed")

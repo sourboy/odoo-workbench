@@ -13,6 +13,22 @@ Se revisó el paquete como aplicación Python. Las pruebas de interfaz invocaron
 | Un registro con `FAIL:` y un resumen de cero fallos podía producir un resultado positivo. Se aceptaba también un segundo encabezado con otra serie. | Un fallo explícito o series incompatibles invalidan la ejecución aunque el proceso termine con código cero. | `test_toolkit.py` incluye cinco contradicciones y un control con dos encabezados de la misma serie. |
 | El inventario dependía de la validación que lo consumía. El asistente de proyectos y el de instalación se importaban mutuamente. | Se aislaron la lectura en `inventory.py` y las preguntas comunes en `console.py`. Se mantienen las importaciones anteriores desde `project.py`. | `test_import_graph.py` comprueba el orden de importación sin ejecutar los módulos analizados. |
 
+## Edición 1.5.0 — Diagnóstico real de Odoo 19, impacto sin falsos positivos y TUI por objetivos
+
+- **Diagnóstico accionable en laboratorio Docker (`lab.py` y `cli_views.py`):** cuando falla `install` o `upgrade` en Odoo real, `outcome()` extrae hasta cinco líneas sanitizadas con la causa (`ParseError`, `ValidationError`, campos inexistentes o pruebas fallidas) sin exponer secretos ni logs completos.
+- **Validación estática de campos XML locales (`addon_validation.py`):** detecta `<field name="...">` inexistentes en vistas propias de modelos definidos localmente (con número de línea real) tanto en `review` y `validate-addon` como en la revisión incremental (`18`).
+- **Impacto sin falsos positivos entre módulos independientes (`impact.py`):** descarta coincidencias por nombre de campo en vistas `ir.ui.view` cuyo `<field name="model">` pertenece a otro modelo en un addon sin dependencia del proveedor.
+- **TUI Textual v1.5.0 (`desk.py`, `desk_actions.py`, `operations/engine.py`):** nueva operación local `test-run` (con confirmación explícita y bloqueo para `reader`), opción `24` (*Probar módulo en Odoo (Docker)*), estado de pruebas en 5 niveles en opción `6`, atajo `/` de búsqueda rápida y menú simplificado para el perfil *Sin programación*.
+- **Enrutamiento y `probe` en Odoo 19 (`ux.py`, `probe.py`):** las consultas sobre descuentos/tarifas enrutan a **Ventas** en vez de Contactos, y los rechazos 401/403 de JSON-2 indican cómo generar la API Key o usar `--protocol xmlrpc`.
+- **Evolución 1.3.0 / 1.4.0 consolidada:** incluye TUI Textual, memoria de sesión, motor central en `src/odoo_dev/operations/` (18 operaciones), permisos compartidos (`access.py`) y pruebas de descubrimiento (`test_discovery.py`). Ver [docs/arquitectura-1.4.md](arquitectura-1.4.md).
+
+## Edición 1.2.0 — Odoo Workbench, Typer + Rich y Arquitectura Limpia
+
+- **Migración completa a Typer + Rich en capa aislada (`src/odoo_dev/cli/`):** la definición de comandos vive separada por dominio en `cli/commands/` (`onboarding`, `planning`, `analysis`, `ops`, `knowledge`), con `cli/runtime.py` (`OdooTyper`, `OdooDevGroup`, opciones globales y salida `human|json|compact|toon`), `cli/dispatch.py` (registro `HANDLERS`) y `cli/project_picker.py`. `test_import_graph.py` verifica el DAG recursivo y prohíbe importar `typer`, `click` o `rich` desde el motor puro.
+- **Identidad unificada Odoo Workbench (`src/odoo_dev/brand.py`):** compartida entre terminal (`odoo-workbench` y alias `odoo-dev`), Panel Owl 3, servidor MCP (`odoo-skills-mcp`) y skill de entrada, verificada en `tests/test_workbench_integration.py`.
+- **Usabilidad diaria (`tests/test_cli_usability.py`):** alias estándar `new` para `scaffold`, detección automática de serie desde `.odoo-dev-project.json`, `.odoo-dev.json` y `odoo-stack.json`, enrutado automático a `addons/custom/<modulo>` dentro de workspaces, selector interactivo de proyectos en TTY y errores accionables con opciones válidas sin repetir valores del usuario.
+- **Empaquetado y auditoría:** `uv.lock` sincronizado (95 paquetes), `bandit -q --ignore-nosec -r src skills server.py` con 0 hallazgos, `scripts/privacy.py` sin fugas, `twine check` aprobado y wheel probado en entorno virtual limpio fuera del repositorio. Mediana de arranque medida en Python 3.10: bienvenida 87 ms, `--help` 91 ms, `docs vistas` 117 ms, `doctor --format compact` 139 ms.
+
 ## Edición 1.2.0 — perfil de proyecto, actualización de guías y binario nativo
 
 - **Perfil portátil por proyecto:** `odoo-dev init` guarda `.odoo-dev-project.json` con serie y flujo sin rutas ni secretos; `apply_profile` hereda preferencias dentro del repositorio, respeta `-v` explícito y `--no-project`, y nunca afecta a `gate`.

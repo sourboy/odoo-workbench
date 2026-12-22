@@ -22,6 +22,9 @@ link_if_free() {
   ln -s "$source" "$destination"
 }
 link_if_free "$binary" "$HOME/.local/bin/odoo-dev"
+if [[ -x "$root/.venv/bin/odoo-workbench" ]]; then
+  link_if_free "$root/.venv/bin/odoo-workbench" "$HOME/.local/bin/odoo-workbench"
+fi
 link_if_free "$skill" "$HOME/.agents/skills/odoo-dev"
 for agent in .claude .copilot; do
   if [[ -d "$HOME/$agent" ]]; then

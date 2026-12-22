@@ -1,23 +1,30 @@
-"""Spanish command reference derived from the same argument parsers as the CLI."""
-import argparse
+"""Spanish command reference derived directly from the Typer/Click command tree."""
 import difflib
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
 import sys
 
-from .console import Screen, select_option
+try:
+    from typer import _click as click
+    from typer._click import exceptions as click_exc
+except ImportError:  # pragma: no cover - Typer < 0.29
+    import click
+    from click import exceptions as click_exc
+
 from .agent_output import FORMATS, decision, serialize
+from .console import Screen, select_option
 
 
 GROUPS = {
-    "Primeros pasos": "doctor install init setup menu docs workspace stack sources workflow",
+    "Primeros pasos": "doctor install init setup menu tui docs workspace stack sources workflow",
     "Diseño y desarrollo": "plan design reuse ux scaffold guard",
-    "Diagnóstico e impacto": "inspect panel probe debug graph impact risk analyze",
-    "Seguridad y entrega": "verify validate-addon style review security maintain test preflight gate audit-compose",
+    "Diagnóstico e impacto": "check inspect panel probe debug graph impact risk analyze",
+    "Seguridad y entrega": "ship verify validate-addon style review security maintain test preflight gate audit-compose",
     "Conocimiento e IA": "ask search read wiki learn update instructions tools call help",
 }
 
 EXAMPLES = {
+    "check": "check . --since HEAD", "ship": "ship . --apply",
     "doctor": "doctor --json", "setup": "setup --json", "menu": "menu",
     "instructions": "instructions", "tools": "tools",
     "ask": 'ask "Cómo agregar un campo calculado" -v 19',
@@ -31,6 +38,7 @@ EXAMPLES = {
     "stack": "stack init ./addons -v 19", "stack init": "stack init ./addons -v 19",
     "stack lock": "stack lock ./addons", "stack check": "stack check ./addons",
     "stack dockerfile": "stack dockerfile ./addons",
+    "stack export": "stack export . --dry-run",
     "sources": "sources ./fuentes", "workflow": 'workflow "Migrar de 17 a 19"',
     "plan": 'plan "Informe de ventas" -v 19 --operation report',
     "design": 'design "Exportar facturas" -v 19 --workflow bigdata --record-count 500000',
@@ -82,19 +90,19 @@ NOTES = {
     "probe": "Inspección estrictamente de solo lectura (XML-RPC 15–18 y JSON-2 19+). Nunca guarda secretos en disco.",
     "panel": "Visor web local 100 % de solo lectura en Owl 3 (Signals). Usa --serve en 127.0.0.1 o --export panel.html offline.",
     "style": "Comprueba convenciones OCA de Python, traducciones, XML y manifiesto sin ejecutar código.",
-    "scaffold": "Crea una carpeta nueva. No instala el módulo en una base de datos.",
+    "scaffold": "Crea una carpeta nueva. También puedes usar 'odoo-dev new mi_modulo'. Dentro de un proyecto detecta versión y addons/custom automáticamente.",
     "audit-compose": "Recibe el JSON de docker compose config --format json. IMAGEN debe incluir su digest.",
 }
 
 LABELS = {
-    "format": "FORMATO", "agent": "CLIENTE", "path": "RUTA", "directory": "CARPETA", "task": "TAREA", "folder": "CARPETA",
+    "format": "FORMATO", "fmt": "FORMATO", "agent": "CLIENTE", "path": "RUTA", "directory": "CARPETA", "task": "TAREA", "folder": "CARPETA",
     "symbol": "SÍMBOLO", "mode": "MODO", "name": "NOMBRE", "project_name": "NOMBRE", "skill": "SKILL",
     "arguments": "JSON", "odoo_version": "SERIE", "from_version": "ORIGEN", "topic": "TEMA",
     "record_count": "FILAS", "workflow": "FLUJO", "config": "ARCHIVO", "depth": "N",
     "before": "RUTA", "source": "RUTA", "base": "COMMIT", "from_source": "RUTA",
     "dashboard": "HTML", "obsidian": "BÓVEDA", "model": "MODELO", "method": "MÉTODO",
     "question": "PREGUNTA", "host": "URL", "timeout": "SEG",
-    "profile": "PERFIL", "url": "URL", "db": "BD", ("token_" + "env"): "VAR_ENV", "login": "USUARIO",
+    "profile": "PERFIL", "url": "URL", "db": "BD", ("token_" + "env"): "VAR_ENV", "env_var": "VAR_ENV", "login": "USUARIO",
     "protocol": "PROTO", "view_type": "TIPO", "domain": "DOMINIO", "fields": "CAMPOS", "limit": "N",
     "base_image": "IMAGEN", "output": "ARCHIVO", "lang": "IDIOMA", "addons": "ADDONS", "verify": "CARPETA",
     "hub_action": "ACCIÓN", "hub": "RUTA", "use_oca": "REPO", "export": "HTML",
@@ -132,6 +140,10 @@ HINTS = {
 HINTS["choose"] = HINTS["workflow"]
 
 
+class UsageError(Exception):
+    """An invalid invocation, handled once at the command boundary."""
+
+
 @lru_cache(maxsize=1)
 def installed_version():
     try:
@@ -140,46 +152,85 @@ def installed_version():
         return "desarrollo"
 
 
-def children(parser):
-    return next((a.choices for a in parser._actions if isinstance(a, argparse._SubParsersAction)), {})
+def children(command):
+    """Return subcommands of a Typer/Click Group (or compatibility wrapper)."""
+    target = getattr(command, "command", command)
+    commands = getattr(target, "commands", None)
+    if isinstance(commands, dict):
+        return dict(commands)
+    return {}
 
 
-def _usage(action):
-    label = LABELS.get(action.dest, action.dest.upper())
-    if action.nargs in ("+", "*"):
+def _usage_arg(param) -> str:
+    label = LABELS.get(param.name or "", (param.name or "").upper())
+    if param.nargs == -1:
         label += " …"
-    return label if action.required else "[" + label + "]"
+    return label if param.required else "[" + label + "]"
 
 
-def help_page(parser, *, plain=False):
+def _param_choices(param):
+    td = getattr(param, "type_descriptor", None)
+    if td is not None and getattr(td, "choices", None):
+        return tuple(str(c) for c in td.choices if str(c))
+    ptype = getattr(param, "type", None)
+    if ptype is not None and getattr(ptype, "choices", None):
+        return tuple(str(c) for c in ptype.choices if str(c))
+    return ()
+
+
+def help_page(command, *, plain=False, prog=None):
+    target = getattr(command, "command", command)
     ui = Screen(plain=plain)
-    cmd = parser.prog.removeprefix("odoo-dev").strip()
-    sub = children(parser)
+    full_prog = prog or getattr(target, "name", None) or "odoo-dev"
+    cmd = full_prog.removeprefix("odoo-dev").strip()
+    sub = children(target)
     ui.banner(cmd or installed_version())
     if not cmd:
         ui.line("odoo-dev COMANDO [opciones]   ·   Ayuda con odoo-dev help COMANDO")
+        ui.heading("Inicio rápido (día a día)")
+        ui.pair("workspace", "Crear o abrir un proyecto Odoo.", 19)
+        ui.pair("init", "Fijar versión de Odoo en esta carpeta.", 19)
+        ui.pair("new", "Crear un módulo nuevo (alias de scaffold).", 19)
+        ui.pair("plan", "Planificar un cambio antes de programar.", 19)
+        ui.pair("review", "Revisar tu módulo antes de entregar.", 19)
         for number, (section, names) in enumerate(GROUPS.items(), 1):
             ui.heading(f"{number:02d}   {section}")
             for name in names.split():
-                ui.pair(name, sub[name].description, 19)
+                if name in sub:
+                    ui.pair(name, sub[name].help or "", 19)
         ui.heading("Accesos rápidos")
         ui.pair("--format", "human · json · compact · toon", 19)
         ui.pair("--dry-run", "Vista previa sin aplicar cambios.", 19)
         ui.pair("--no-input", "Omitir los asistentes interactivos.", 19)
-        ui.pair("--version", "Versión de Odoo Dev.", 19)
+        ui.pair("--version", "Versión de Odoo Workbench.", 19)
         ui.pair("--help", "Ver esta lista.", 19)
         ui.line("Consulta odoo-dev docs formatos para automatizar y odoo-dev docs ia para conectar asistentes.")
         return str(ui)
 
-    if parser.description:
-        ui.line(parser.description)
-    args = [a for a in parser._actions if not isinstance(a, argparse._SubParsersAction)]
-    pos = [a for a in args if not a.option_strings]
-    syntax = [parser.prog, *(_usage(a) for a in pos)]
+    if target.help:
+        ui.line(target.help)
+    params = list(getattr(target, "params", ()))
+    pos = [p for p in params if getattr(p, "param_type_name", "") == "argument"]
+    opts = [p for p in params if getattr(p, "param_type_name", "") == "option"]
+    if not any("--help" in getattr(p, "opts", ()) for p in opts):
+        from types import SimpleNamespace
+        opts = [
+            SimpleNamespace(
+                name="help",
+                opts=["-h", "--help"],
+                is_flag=True,
+                required=False,
+                help=HINTS["help"],
+                param_type_name="option",
+            ),
+            *opts,
+        ]
+    syntax = [full_prog, *(_usage_arg(p) for p in pos)]
     if sub:
-        syntax.append("[ACCIÓN]" if cmd == "workspace" else "ACCIÓN")
-    syntax.extend(a.option_strings[-1] + " " + LABELS.get(a.dest, a.dest.upper()) for a in args
-                  if a.required and a.option_strings)
+        syntax.append("[ACCIÓN]" if cmd in ("workspace", "probe", "stack", "maintain") else "ACCIÓN")
+    for p in opts:
+        if p.required and p.opts:
+            syntax.append(p.opts[-1] + " " + LABELS.get(p.name or "", (p.name or "").upper()))
     ui.heading("Uso")
     ui.line(" ".join(syntax) + " [opciones]", color="1;36")
     if cmd in NOTES:
@@ -195,97 +246,90 @@ def help_page(parser, *, plain=False):
     if sub:
         ui.heading("Acciones")
         for name, child in sub.items():
-            ui.pair(name, child.description or "", 16)
-    for title, items in (("Argumentos", pos), ("Opciones", [a for a in args if a.option_strings])):
+            ui.pair(name, child.help or "", 16)
+    for title, items in (("Argumentos", pos), ("Opciones", opts)):
         if items:
             ui.heading(title)
-        for a in items:
-            label = ", ".join(a.option_strings) or _usage(a)
-            if a.option_strings and a.nargs != 0:
-                label += " " + LABELS.get(a.dest, a.dest.upper())
-            hint = HINTS["help"] if a.dest == "help" else a.help or HINTS.get(a.dest, "")
-            if a.choices and a.dest != "name":
-                hint += " Valores · " + ", ".join(a.choices) + "."
+        for p in items:
+            if getattr(p, "param_type_name", "") == "option":
+                label = ", ".join(p.opts)
+                if not getattr(p, "is_flag", False):
+                    label += " " + LABELS.get(p.name or "", (p.name or "").upper())
+            else:
+                label = _usage_arg(p)
+            hint = HINTS["help"] if p.name == "help" else (getattr(p, "help", None) or HINTS.get(p.name or "", ""))
+            choices = _param_choices(p)
+            if choices and p.name != "name":
+                hint += " Valores · " + ", ".join(choices) + "."
             ui.pair(label, hint, 27)
     return str(ui)
 
 
-class ConsoleParser(argparse.ArgumentParser):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, allow_abbrev=False, **kwargs)
-
-        self.add_argument("--version", action="version", version="Odoo Dev " + installed_version(),
-                          help=HINTS["version"])
-        if self.prog != "odoo-dev":
-            # Subparsers must preserve a flag passed before the nested command.
-            options = self.add_mutually_exclusive_group()
-            default = argparse.SUPPRESS if self.prog.count(" ") > 1 else False
-            options.add_argument("--json", action="store_true", default=default, help=HINTS["json"])
-            options.add_argument("--text", action="store_true", default=default, help="Salida para personas.")
-            options.add_argument("--format", choices=FORMATS, default=default,
-                                 help="compact resume decisiones en JSON. toon usa los mismos datos.")
-            self.add_argument("--no-input", action="store_true", default=default,
-                              help="Sin asistentes interactivos. No autoriza acciones.")
-            self.add_argument("--dry-run", action="store_true", default=default,
-                              help="Vista previa sin aplicar cambios, usar Docker ni consultar Context7.")
-
-    def format_help(self):
-        return help_page(self)
-
-    def error(self, message):
-        # argparse usually repeats the complete value. Never echo a user's payload.
-        raise UsageError(message)
-
-
-class UsageError(Exception):
-    """An invalid invocation, handled once at the command boundary."""
-
-
 def _explain(root, argv, exc):
-    page = root
+    page = getattr(root, "command", root)
+    prog = "odoo-dev"
     suggestion = ""
+    aliases = getattr(page, "_aliases", {})
     for word in argv[1:] if argv[:1] == ["help"] else argv:
         commands = children(page)
         if not commands or word.startswith("-"):
             break
-        if word not in commands:
+        resolved = aliases.get(word, word)
+        if resolved not in commands:
             match = difflib.get_close_matches(word, commands, n=1, cutoff=0.6)
             if match:
-                suggestion = f"¿Quisiste decir {page.prog} {match[0]}?"
-            return page.prog, "Comando desconocido.", suggestion
-        page = commands[word]
+                suggestion = f"¿Quisiste decir {prog} {match[0]}?"
+            return prog, "Comando desconocido.", suggestion
+        page = commands[resolved]
+        prog = f"{prog} {resolved}"
+        aliases = getattr(page, "_aliases", {})
+
     raw = str(exc)
     if raw in ("Invalid Compose JSON", "Falta el JSON de Compose en la entrada estándar."):
-        return page.prog, "Revisa el servicio, el digest y la plataforma. Usa docker compose config --format json.", ""
+        return prog, "Revisa el servicio, el digest y la plataforma. Usa docker compose config --format json.", ""
+
     # Only interpolate known flag names, never values from the command line.
-    flags = [flag for a in page._actions for flag in a.option_strings]
+    flags = [opt for p in getattr(page, "params", ()) if getattr(p, "param_type_name", "") == "option" for opt in getattr(p, "opts", ())]
+    param_obj = getattr(exc, "param", None)
+    param_opt = ""
+    if getattr(param_obj, "param_type_name", "") == "option" and getattr(param_obj, "opts", ()):
+        param_opt = next((o for o in param_obj.opts if o.startswith("--")), param_obj.opts[-1])
+
     missing = [flag for flag in flags if flag.startswith("--") and flag in raw]
-    option = next((flag for flag in missing if raw.startswith("argument " + flag)), "")
-    if "required" in raw:
-        needed = ", ".join(missing) or "un argumento obligatorio"
-        message = "Falta " + needed + "."
-    elif "invalid int value" in raw:
+    option = param_opt or next((flag for flag in missing if raw.startswith("argument " + flag)), "")
+
+    if isinstance(exc, click_exc.MissingParameter) or "required" in raw.lower() or "missing option" in raw.lower() or "missing argument" in raw.lower():
+        needed = param_opt or ", ".join(missing) or "un argumento obligatorio"
+        if needed == "--odoo-version":
+            message = "Falta --odoo-version (ej. -v 19). Fíjala una vez con 'odoo-dev init . -v 19' o entra en un proyecto."
+        else:
+            message = "Falta " + needed + "."
+    elif isinstance(exc, click_exc.BadParameter) and _param_choices(param_obj):
+        choices = ", ".join(_param_choices(param_obj))
+        message = f"Valor desconocido. Opciones válidas: {choices}."
+    elif "is not a valid integer" in raw or "invalid int value" in raw:
         message = "Se esperaba un número entero" + (" en " + option if option else "") + "."
-    elif "expected one argument" in raw:
+    elif "requires an argument" in raw or "expected one argument" in raw:
         message = "Falta el valor de " + (option or "una opción") + "."
-    elif "invalid choice" in raw:
-        message = "Valor desconocido. Comprueba las opciones disponibles."
-    elif "not allowed with" in raw:
+    elif "invalid choice" in raw or "is not one of" in raw:
+        choices = ", ".join(_param_choices(param_obj)) if param_obj else ""
+        message = f"Valor desconocido. Opciones válidas: {choices}." if choices else "Valor desconocido. Comprueba las opciones disponibles."
+    elif "not allowed with" in raw or "Elige un solo formato" in raw or "incompatibles" in raw:
         message = "Estas opciones son incompatibles. Elige solo una."
-    elif page.prog.endswith("audit-compose"):
+    elif prog.endswith("audit-compose"):
         message = "Revisa el JSON de Compose, el servicio, la plataforma y el digest de la imagen."
     else:
         message = "Argumentos incorrectos. Escribe las opciones completas."
-    return page.prog, message, suggestion
+    return prog, message, suggestion
 
 
-def usage_error(root, argv, exc):
+def usage_error(root, argv, exc, *, extra_hint=""):
     prog, message, suggestion = _explain(root, argv, exc)
     hint = prog + " --help"
     data = {"ok": False, "error": message, "help": hint}
     if suggestion:
         data["suggestion"] = suggestion
-    if argv[0] in ("analyze", "preflight", "gate"):
+    if argv and argv[0] in ("analyze", "preflight", "gate"):
         data["release_status"] = "blocked"
     flags = argv[:argv.index("--")] if "--" in argv else argv
     fmt = next((v.split("=", 1)[1] for v in flags if v.startswith("--format=")), "")
@@ -294,7 +338,7 @@ def usage_error(root, argv, exc):
     if fmt == "json" or "--json" in flags and fmt not in ("compact", "toon"):
         print(serialize(data, "json"))
     elif fmt in ("compact", "toon"):
-        command = argv[0] if argv[0] in children(root) else "unknown"
+        command = argv[0] if argv and argv[0] in children(root) else "unknown"
         print(serialize(decision(command, data, failed=True), fmt))
     else:
         ui = Screen(sys.stderr)
@@ -302,6 +346,8 @@ def usage_error(root, argv, exc):
         ui.line(message)
         if suggestion:
             ui.line(suggestion)
+        if extra_hint:
+            ui.line(extra_hint)
         ui.line(hint, color="1;36")
         print(ui, file=sys.stderr, end="")
     raise SystemExit(2) from None
@@ -320,14 +366,16 @@ def menu(root, *, interactive=True):
         print(ui, end="")
         return
     from .manual import lookup, render
+
     try:
         while True:
             areas = [(str(i), title) for i, title in enumerate(GROUPS, 1)]
-            areas.extend([("m", "Manual por capítulos"), ("0", "Salir")])
+            manual_key = str(len(areas) + 1)
+            areas.extend([(manual_key, "Manual por capítulos"), ("0", "Volver")])
             answer = select_option("Explorar ayuda · Solo lectura", areas, "  Área › ")
             if answer in ("0", "q", "salir", ""):
                 return
-            if answer == "m":
+            if answer in ("m", manual_key):
                 print(render(lookup([])))
                 topic = input("  Capítulo o tema [Enter para volver] › ").strip()
                 if topic:
@@ -335,15 +383,23 @@ def menu(root, *, interactive=True):
                         print(render(lookup([topic])))
                     except ValueError as exc:
                         print(exc)
-            elif answer in {str(i) for i in range(1, len(GROUPS)+1)}:
-                title = list(GROUPS)[int(answer)-1]
+            elif answer in {str(i) for i in range(1, len(GROUPS) + 1)}:
+                title = list(GROUPS)[int(answer) - 1]
                 names = GROUPS[title].split()
-                choices = [(str(i), name.ljust(17) + children(root)[name].description)
-                           for i, name in enumerate(names, 1)]
+                subs = children(root)
+                choices = [
+                    (str(i), name.ljust(17) + (subs[name].help or ""))
+                    for i, name in enumerate(names, 1)
+                    if name in subs
+                ]
                 choice = select_option(title, choices, "  Comando o número [Enter para volver] › ")
-                name = dict(enumerate(names, 1)).get(int(choice), "") if choice.isdecimal() and len(choice)<3 else choice
-                if name in names:
-                    children(root)[name].print_help()
+                name = (
+                    dict(enumerate(names, 1)).get(int(choice), "")
+                    if choice.isdecimal() and len(choice) < 3
+                    else choice
+                )
+                if name in names and name in subs:
+                    print(help_page(subs[name], prog=f"odoo-dev {name}"), end="")
                 elif not name:
                     continue
                 else:

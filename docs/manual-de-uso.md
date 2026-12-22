@@ -1,13 +1,14 @@
-# Manual de uso de Odoo Dev
+# Manual de uso de Odoo Workbench (Odoo Dev)
 
 Imagina que tu equipo necesita una pantalla de cobranza. Antes de crear otro
 módulo, quieres saber qué ofrece Odoo, qué vista conviene heredar y cómo
 comprobar que el cambio respeta permisos y reportes. Este manual recorre ese
 ejemplo desde la primera consulta hasta la revisión del cambio.
 
-**Si ya tienes Odoo Dev instalado**, empieza en la primera sección. Puedes usar
-la terminal o pedirle a tu IA que ejecute el mismo recorrido. Los ejemplos
-utilizan Odoo 19 y una terminal de macOS o Linux. Cambia la serie por la real.
+**Si ya tienes Odoo Workbench instalado**, empieza en la primera sección. Puedes usar
+`odoo-workbench` o su alias `odoo-dev` en la terminal, abrir el panel visual Owl 3
+(`odoo-workbench panel . --serve`) o pedirle a tu IA que ejecute el mismo recorrido.
+Los ejemplos utilizan Odoo 19 y una terminal de macOS o Linux. Cambia la serie por la real.
 
 | Quiero… | Ir a |
 | --- | --- |
@@ -25,14 +26,63 @@ utilizan Odoo 19 y una terminal de macOS o Linux. Cambia la serie por la real.
 
 ## Primera consulta
 
-Si acabas de instalar la herramienta, escribe `odoo-dev` en la terminal.
-La bienvenida muestra la versión instalada, el inventario de guías, las operaciones
-y las series con fuentes locales válidas. Prueba el ejemplo desde cualquier carpeta.
-En `odoo-dev menu` elige un área con **↑ ↓** y **Enter**. **Esc** vuelve al nivel
-anterior. También puedes escribir el número o el nombre del comando y pulsar Enter.
-En terminales estrechas, sin color o sin soporte de flechas, usa la selección escrita.
-Pulsa **M** y Enter para abrir el manual o **0** y Enter para salir. Cada opción
-muestra ayuda y ejemplos. El menú jamás inicia una instalación o un despliegue.
+Escribe **`odoo-workbench`** o `odoo-dev` en una terminal interactiva. Textual abre el escritorio con teclado y ratón.
+Elige Sin programación, Junior, Semisenior o Senior. **Ctrl+G** agrupa las acciones por área. Puedes introducir un número y pulsar Enter, filtrar por nombre
+o usar las flechas. Esc vuelve al inicio y Ctrl+Q sale. Con **9** abres el panel local de lectura, **10** cambia
+el proyecto, **11** el perfil, **12** abre el manual y **22** cambia el tema. El panel termina al cambiar de proyecto
+o salir. El perfil sin programación abre el resumen ejecutivo.
+
+Usa `odoo-workbench tui` para abrir Textual explícitamente. `odoo-workbench menu` mantiene el menú clásico de
+sesión, también disponible con `ODOO_WORKBENCH_UI=classic`, `TERM=dumb` o `NO_COLOR`. Las salidas redirigidas
+y los comandos directos no abren el escritorio. El análisis de archivos no ejecuta pruebas ni autoriza entregas.
+
+### Preferencias, acciones y acceso
+
+Al entrar, Workbench intenta reconocer la carpeta actual. Si no puede identificarla, selecciona con **10** el proyecto reciente o una carpeta nueva. Antes de crear un módulo, verifica la ruta, la versión y los archivos. Solo la opción **1** o una selección explícita confirma. Enter vacío cancela.
+Los ajustes, el índice incremental y las últimas 500 operaciones con métricas breves se guardan en
+`~/.config/odoo-workbench/session.db`. Es una base SQLite local sin cifrado propio. Incluye rutas, versiones
+y las recetas activadas. El historial no guarda el contenido de consultas ni el código de los módulos.
+Para empezar de cero, cierra la aplicación y mueve esa base a otra carpeta privada.
+
+| Opción | Uso |
+| --- | --- |
+| 13 y 14 | Semisenior y Senior comparan con una copia anterior. Senior puede consultar además el grafo. |
+| 15 | Últimas 50 acciones del proyecto. Se registra la versión de Workbench y, para comparaciones técnicas, las huellas de los módulos y su referencia. |
+| 16 | El asistente prepara un plan local. Continúa con «y …» para incorporar la pregunta anterior durante la sesión. |
+| 17 | Lectura de versión declarada por Odoo, carga y disco. Con el extra lab comprueba disponibilidad de PostgreSQL local y lee estado y memoria de Compose por carpeta. No inicia servicios ni consulta contextos remotos. |
+| 18 | Revisión incremental para desarrolladores. Lee huellas por módulo y revisa cambios, dependencias y consumidores. No sustituye al análisis completo de entrega. |
+| 19 | Guías y comprobaciones verificadas de la serie desde las fuentes configuradas con `odoo-dev learn`. |
+| 20 | Verifica el catálogo integrado y muestra actualizaciones de guías gestionadas y recetas locales. |
+| 21 | Ejecuta una receta declarativa activada. |
+| 22 | Alterna cuatro temas. Ctrl+T también cambia el tema. |
+| 23 | Selecciona fuentes locales de la serie para el escritorio. Si faltan, el análisis de entrega permanece bloqueado. |
+
+La opción 6 distingue ausencia de archivos, descubrimiento pendiente e importación estática detectable. Las importaciones dinámicas o clases no reconocidas requieren verificación en Odoo. El panel nunca deduce una ejecución satisfactoria al leer el código.
+
+El asistente usa reglas y guías locales por defecto. Pregunta qué falta en la configuración actual y propone alternativas y un contraejemplo. Las búsquedas del catálogo local no son búsquedas en vivo. Si eliges `ODOO_WORKBENCH_ASSISTANT=ollama`, la opción 16
+envía la pregunta y las referencias al servidor Ollama local. Si falla la conexión se ofrece el plan sin modelo.
+Evita incluir secretos en las consultas. Las recomendaciones no se ejecutan automáticamente.
+
+`ODOO_WORKBENCH_ROLE` controla la creación de módulos y la actualización de guías tanto desde Textual como desde los comandos asociados.
+`reader` bloquea la creación, `developer` (predeterminado) permite crear con confirmación y
+`maintainer` añade la aplicación de actualizaciones locales. Un valor desconocido restringe la escritura.
+Cambiar el nivel visual nunca concede acceso. Estos controles locales no sustituyen los permisos del sistema
+operativo, Odoo o CI ni restringen todos los comandos administrativos independientes.
+
+### Añadir una extensión local
+
+Guarda una receta en `~/.config/odoo-workbench/extensions/ventas.json`. Usa solo tareas sin datos sensibles.
+
+```json
+{"label":"Plan de ventas","version":"1.0.0","action":"plan","task":"Mejorar ventas"}
+```
+
+Las acciones admitidas son `plan`, `web` y `search`. Desde el perfil de acceso de mantenimiento,
+abre **20**, comprueba la lista y confirma con **1**. Después selecciona **21**.
+El nombre de archivo identifica la receta y solo se acepta una versión numérica superior en tres partes.
+No se ejecutan scripts de extensiones. La sincronización también comprueba las copias gestionadas existentes
+de la guía para agentes. Respeta las ediciones manuales. El programa se actualiza mediante la instalación
+versionada habitual, sin descargas automáticas desde la interfaz.
 
 ### Consultar una duda sin salir de la terminal
 
@@ -448,12 +498,19 @@ La lógica de cobranza se diseña aparte.
 ```bash
 demo=$(mktemp -d)
 mkdir "$demo/addons"
-odoo-dev scaffold "$demo/addons/demo_cobros" -v 19
+odoo-workbench new "$demo/addons/demo_cobros" -v 19
 odoo-dev validate-addon "$demo/addons/demo_cobros" -v 19 --json
 odoo-dev inspect "$demo/addons" --full
 odoo-dev review "$demo/addons" -v 19 --strict
+odoo-dev style "$demo/addons" -v 19 --strict
 odoo-dev test "$demo/addons/demo_cobros" -v 19
 ```
+
+> **Atajo dentro de un workspace:** si ya estás dentro de un proyecto creado con
+> `odoo-workbench workspace init` (o inicializado con `odoo-workbench init . -v 19`),
+> basta con escribir `odoo-workbench new demo_cobros` sin indicar `-v`: detecta la serie
+> del proyecto y crea el módulo directamente en `addons/custom/demo_cobros`. `new` es el
+> alias corto de `scaffold`.
 
 **Qué debes ver.** El inventario detecta un addon. La validación de esta
 plantilla revisa 11 archivos. El último comando muestra el plan de instalación

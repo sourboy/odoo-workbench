@@ -140,22 +140,6 @@ def catalog(folder, mode, *, version="", query="", commit=""):
             "scope": "Estado declarado por el autor. Contrasta la revisión, el contexto y la prueba antes de reutilizar."}
 
 
-def configure(command):
-    actions = command.add_subparsers(dest="mode", required=True)
-    for mode, description in (("new", "Crear un borrador sin sobrescribir."), ("check", "Revisar estructura y enlaces."),
-                              ("index", "Mostrar índice Markdown."), ("search", "Buscar antecedentes en una serie.")):
-        sub = actions.add_parser(mode, help=description, description=description)
-        sub.add_argument("directory", type=Path)
-        if mode in ("new", "search"):
-            sub.add_argument("-v", "--odoo-version", required=True)
-        if mode == "new":
-            sub.add_argument("--id", required=True)
-            sub.add_argument("--title", required=True)
-        if mode == "search":
-            sub.add_argument("--query", required=True)
-            sub.add_argument("--commit", default="")
-
-
 def execute(args):
     if args.mode == "new":
         return new_case(args.directory, args.id, args.title, args.odoo_version, dry_run=args.dry_run)

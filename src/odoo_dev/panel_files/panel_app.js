@@ -1,4 +1,4 @@
-/* Owl 3 Read-Only Visual Architecture, DevOps, Security & Tests Panel for Odoo Dev */
+/* Owl 3 Read-Only Visual Architecture, DevOps, Security & Tests Panel for Odoo Workbench */
 (function (global) {
   "use strict";
 
@@ -9,12 +9,14 @@
       <div>
         <header class="topbar">
           <div class="brand">
-            <h1>Odoo Dev · Centro Visual</h1>
+            <h1>Odoo Workbench · Centro Visual</h1>
             <span class="badge" t-out="'Odoo ' + this.data().series"/>
             <span class="badge" t-out="this.data().environment.kind_label"/>
             <span class="badge info">Solo lectura</span>
           </div>
           <div class="top-actions">
+            <button class="btn" type="button" t-on-click="this.toggleView"
+                    t-out="this.executive() ? 'Vista técnica' : 'Resumen ejecutivo'"/>
             <span class="status-note" t-out="this.statusNote()"/>
             <button t-if="this.data().live_api" class="btn" type="button" t-on-click="this.refreshLive">
               Refrescar lectura
@@ -22,7 +24,20 @@
           </div>
         </header>
 
-        <nav class="tabs" role="tablist" aria-label="Secciones del panel">
+        <main t-if="this.executive()" class="container">
+          <section class="card">
+            <div class="kpi-label" t-out="this.data().environment.root_label"/>
+            <h2>Entrega pendiente de verificación</h2>
+            <p t-out="'Módulos revisados: ' + this.data().tests_and_i18n.addon_count"/>
+            <p t-out="'Observaciones de seguridad y estilo: ' + this.data().security_and_style.total"/>
+            <p t-out="'Módulos con importación de pruebas detectada: ' + this.data().tests_and_i18n.with_tests"/>
+            <p class="notice warning">No se ejecutaron pruebas ni se comparó con la versión anterior.</p>
+            <p t-if="this.data().tests_and_i18n.addon_count === 0">Comprueba la carpeta seleccionada antes de evaluar los resultados.</p>
+            <h3>Próximo paso</h3>
+            <p>Solicita al equipo que revise los avisos, compare los cambios y confirme las pruebas en Odoo.</p>
+          </section>
+        </main>
+        <nav t-if="!this.executive()" class="tabs" role="tablist" aria-label="Secciones del panel">
           <button type="button" role="tab" t-att-class="this.tabClass('env')"
                   t-att-aria-selected="this.tabSelected('env')" t-on-click="this.setTab('env')">
             Mapa del ambiente
@@ -47,7 +62,8 @@
           </button>
         </nav>
 
-        <main class="container">
+        <main t-if="!this.executive()" class="container">
+          <p class="muted">Archivos actuales · Sin comparación anterior · Pruebas sin ejecutar. Para comparar, usa analyze con --before.</p>
           <div class="kpis">
             <div class="card">
               <div class="kpi-label">Organización</div>
@@ -147,7 +163,7 @@
             <div class="card">
               <h2>Topología DevOps: local → CI</h2>
               <p class="muted spaced">Aislamiento de contenedores, secretos fuera de Git, montajes de solo lectura y compuertas de entrega.</p>
-              <svg class="svg-box" viewBox="0 0 980 230" role="img" aria-label="Diagrama DevOps Odoo Dev">
+              <svg class="svg-box" viewBox="0 0 980 230" role="img" aria-label="Diagrama DevOps Odoo Workbench">
                 <line t-foreach="this.data().devops.edges" t-as="edge" t-key="edge.id" class="dn-edge"
                       t-att-x1="edge.x1" t-att-y1="edge.y1" t-att-x2="edge.x2" t-att-y2="edge.y2"/>
                 <g t-foreach="this.data().devops.nodes" t-as="dn" t-key="dn.id">
@@ -296,8 +312,8 @@
                         <span class="mono" t-out="m.i18n_label"/>
                       </td>
                       <td>
-                        <span t-att-class="m.test_methods > 0 ? 'badge ok' : 'badge warn'"
-                              t-out="m.test_methods > 0 ? 'Tests detectados' : 'Sin tests'"/>
+                        <span t-att-class="m.discovery === 'imported' ? 'badge info' : 'badge warn'"
+                              t-out="m.discovery_label"/>
                       </td>
                     </tr>
                   </tbody>
@@ -340,7 +356,12 @@
       </div>
     `;
 
+    toggleView() {
+      this.executive.set(!this.executive());
+    }
+
     setup() {
+      this.executive = signal(global.location.hash === "#resumen");
       this.data = signal(this.props.initialData);
       this.activeTab = signal("env");
       this.statusNote = signal("Instantánea local cargada");

@@ -169,6 +169,13 @@ def _matches(filename, text, index):
                     yield number, item
 
 
+_XML_VIEW_MODEL = re.compile(r"""<field\s+name=["']model["']\s*>\s*([a-z0-9_.]+)\s*</field>""")
+
+
+def _xml_view_models(text: str) -> set[str]:
+    return set(_XML_VIEW_MODEL.findall(text))
+
+
 def _references(root, after, contracts):
     """Look for literal uses of at-risk names. Never return a source line or literal values."""
     index = defaultdict(list)
@@ -192,8 +199,22 @@ def _references(root, after, contracts):
             text = read_source(root / filename)
             if hashlib.sha256(text.encode()).hexdigest() != addon.files[filename]:
                 raise ValueError(f"File changed during analysis: {filename}. Retry.")
+            view_models = _xml_view_models(text) if filename.endswith(".xml") else set()
             for line_no, item in _matches(filename, text, index):
                 if consumer == item["addon"] and item["change"] == "definition":
+                    continue
+                # Avoid attributing a field name inside an XML view of an unrelated model
+                # in an independent addon that does not reference the provider model.
+                if (
+                    filename.endswith(".xml")
+                    and item["kind"] == "field"
+                    and item["owner"]
+                    and view_models
+                    and item["owner"] not in view_models
+                    and item["owner"] not in text
+                    and consumer != item["addon"]
+                    and item["addon"] not in addon.depends
+                ):
                     continue
                 hits.append({"consumer": consumer, "file": filename, "line": line_no,
                              "provider": item["addon"], "kind": item["kind"],

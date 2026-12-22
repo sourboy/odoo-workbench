@@ -437,27 +437,6 @@ def write_snapshot_manifest(folder: Path, *, database: str, series: str) -> Path
     return dest
 
 
-def configure(parser) -> None:
-    subs = parser.add_subparsers(dest="maintain_action")
-
-    upg = subs.add_parser("upgrade", help="Detectar módulos cambiados y preparar/ejecutar actualización -u selectiva.")
-    upg.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    upg.add_argument("--base", default="HEAD", help="Referencia Git base para detectar módulos modificados.")
-    upg.add_argument("--addons", default="", help="Lista explícita de addons separados por coma.")
-    upg.add_argument("--run", action="store_true", help="Ejecutar la actualización en el workspace local.")
-
-    tr = subs.add_parser("i18n", help="Auditar archivos i18n/*.po (sin traducir, fuzzy, msgid duplicados, idioma faltante).")
-    tr.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    tr.add_argument("--addon", default="", help="Limitar al nombre técnico de un addon.")
-    tr.add_argument("--lang", default="", help="Comprobar que existe i18n/<lang>.po (ej. es).")
-    tr.add_argument("--strict", action="store_true", help="Fallar también ante cadenas sin traducir o fuzzy.")
-
-    snap = subs.add_parser("snapshot", help="Planificar respaldo coordinado BD + filestore o verificar huellas SHA-256.")
-    snap.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    snap.add_argument("--output", type=Path, default=None, help="Carpeta destino para el respaldo local.")
-    snap.add_argument("--verify", type=Path, default=None, help="Verificar huellas SHA-256 de una carpeta de respaldo.")
-
-
 def execute(args) -> dict:
     op = getattr(args, "maintain_action", None)
     if not op or op == "i18n":

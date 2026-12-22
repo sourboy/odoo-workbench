@@ -40,6 +40,9 @@ class SecurityTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("docker"), "Docker Compose required")
     def test_development_compose_has_limited_privileges_and_cannot_be_promoted(self):
+        probe = subprocess.run(["docker", "compose", "version"], capture_output=True, timeout=10)
+        if probe.returncode:
+            self.skipTest("Docker CLI presente sin complemento Compose. CI exige docker compose version.")
         compose = ROOT / "skills/devops/odoo_infrastructure/assets/compose.dev.yaml"
         proc = subprocess.run(["docker", "compose", "-f", str(compose), "config", "--format", "json"],
                               check=True, text=True, capture_output=True, timeout=15)

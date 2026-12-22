@@ -87,7 +87,7 @@ def _module(query):
         ("crm", r"crm|leads?|oportunidad\w*|pipeline|embudo"),
         ("project", r"proyectos?|tareas?|projects?|tasks?|partes de horas|timesheets?"),
         ("stock", r"inventarios?|stock|almacen\w*|albaran\w*|transferencias?|picking"),
-        ("sale", r"ventas?|pedidos?|cotizaci\w*|presupuestos?|sales?|orders?"),
+        ("sale", r"ventas?|pedidos?|cotizaci\w*|presupuestos?|sales?|orders?|descuentos?|tarifas?|tarifarios?|pricelists?|promocion\w*|cupon\w*|discounts?"),
         ("base", r"contactos?|clientes?|proveedores?|partners?|contacts?"),
     ):
         if re.search(r"\b(?:" + pattern + r")\b", query):
@@ -182,6 +182,16 @@ def website_guidance():
 def experience_plan(task, operation, profile, *, view="", widget="", field_type="", source=None):
     query = normalize(task)
     field_type = field_type.strip().lower()
+    if WEBSITE.search(query) and not (view or widget or field_type):
+        site = website_guidance()
+        portal = bool(re.search(r"\bportal\b", query))
+        layout = ("Resumen, lista por estado y detalle con acceso solo a los datos del cliente."
+                  if portal else "Propuesta de valor, beneficios, prueba social y formulario breve de contacto.")
+        return {"module": "website", "view": "portal" if portal else "website",
+                "reference": site["reference"], "website": site, "layout": layout,
+                "menu": "Portal del cliente" if portal else "Sitio web", "widgets": [],
+                "series": profile["version"] if profile else None,
+                "status": "guidance" if profile else "missing_series", "runtime_validation": "not-run"}
     module = _module(query)
     journal_items = bool(re.search(r"\b(account\.move\.line|apuntes? contables?|journal items?|movimientos? contables?)\b", query))
     if journal_items:
@@ -285,6 +295,11 @@ def experience_plan(task, operation, profile, *, view="", widget="", field_type=
 
 
 def ux_summary(plan):
+    if plan["module"] == "website":
+        site = plan["website"]
+        return "\n".join([f"Odoo {plan['series'] or 'por confirmar'} · {plan['menu']}", plan["layout"],
+                          "Sitio web · " + site["reference"], site["layout"], site["theme"],
+                          "Auditoría · " + site["audit"], "Comprueba · " + site["verify"]])
     rows = [f"Odoo {plan['series']} · {plan['menu']}", plan["entry_view"], "Datos · " + plan["layout"],
             "Filtros · " + plan["filters"],
             f"Lista <{plan['list_root']}> · Kanban {plan['kanban_template']} · {plan['owl_version']}"]

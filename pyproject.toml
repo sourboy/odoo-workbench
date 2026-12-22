@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "odoo-dev-toolkit"
-version = "1.2.0"
-description = "Odoo development toolkit for Python, CLI, AI agents and optional MCP clients"
+version = "0.0.1"
+description = "Odoo Workbench (odoo-dev): CLI, read-only Owl 3 panel, Python engine, AI skills and optional MCP server"
 readme = "README.md"
 authors = [
     { name = "Victor Alfonso Moran Gil", email = "sourboy7@gmail.com" },
@@ -28,14 +28,20 @@ classifiers = [
 dependencies = [
     "defusedxml>=0.7.1,<1",
     "rich>=13.9,<16",
+    "textual>=2,<7",
     "toon-format>=1.2,<2",
+    "typer>=0.12,<1",
 ]
 
 [project.optional-dependencies]
 mcp = ["mcp[cli]>=1.0.0,<2.0.0"]
-lab = ["docker>=7.1,<8"]
+lab = [
+    "docker>=7.1,<8",
+    "psycopg[binary]>=3.2,<4",
+]
 dev = [
     "build",
+    "hatchling",
     "twine",
 ]
 
@@ -45,6 +51,7 @@ ci = ["bandit>=1.9.4,<2", "hatchling"]
 
 # ── CLI command installed into PATH ───────────────────────────────────────────
 [project.scripts]
+odoo-workbench = "odoo_dev.cli:main"
 odoo-dev = "odoo_dev.cli:main"
 odoo-dev-toolkit = "odoo_dev.cli:main"
 odoo-skills-mcp = "odoo_skills_mcp.server:main"

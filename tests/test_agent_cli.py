@@ -191,6 +191,7 @@ class AgentCLI(unittest.TestCase):
                     self.assertFalse(dest.exists())
                     self.assertFalse((self.root / "registry.json").exists())
 
+    @patch.dict(os.environ, ODOO_WORKBENCH_ROLE="maintainer")
     def test_client_install_update_and_foreign_files(self):
         for agent in skill_install.AGENTS:
             work = self.root / agent

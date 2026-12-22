@@ -5,18 +5,6 @@ from .console import Screen, ask
 from .skill_install import AGENTS, detect_clients, destinations, install_skill, sync_skills
 
 
-def configure(install, update):
-    for command in (install, update):
-        command.add_argument("--agent", action="append", choices=tuple(AGENTS),
-                              help="Elige un cliente. Se puede repetir.")
-        command.add_argument("--local", action="store_true", help="Limitar a esta carpeta de proyecto.")
-    install.add_argument("--skills", action="store_true", help="Instalar únicamente la guía de entrada.")
-    install.add_argument("--detected", action="store_true", help="Elegir los clientes detectados.")
-    install.add_argument("--yes", action="store_true", help="Confirmar la selección de --detected.")
-    install.add_argument("--update", action="store_true", help="Actualizar copias gestionadas sin ediciones propias.")
-    update.add_argument("--apply", action="store_true", help="Aplicar las actualizaciones de las copias gestionadas.")
-
-
 def install_guides(args):
     if args.agent and args.detected:
         raise ValueError("Elige --agent o --detected.")

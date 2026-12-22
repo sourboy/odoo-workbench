@@ -197,20 +197,6 @@ def supplement(version):
     return "\n".join(parts) + "\n"
 
 
-def configure(parser):
-    sub = parser.add_subparsers(dest="mode", required=True)
-    for mode, help_text in (
-        ("enable", "Activar una carpeta privada por serie y comprobarla."),
-        ("sync", "Volver a comprobar las notas y las fuentes sin guardar su contenido."),
-        ("status", "Consultar el estado sin leer las notas."),
-        ("disable", "Desactivar la carpeta de una serie."),
-    ):
-        cmd = sub.add_parser(mode, help=help_text, description=help_text)
-        cmd.add_argument("-v", "--odoo-version", required=mode in ("enable", "disable"), default="")
-        if mode == "enable":
-            cmd.add_argument("directory", type=Path)
-
-
 def execute(args):
     if os.name != "posix" and args.mode != "status":
         return {"ok": False, "error": "El lector privado de notas requiere permisos POSIX. Usa Linux, macOS o WSL."}

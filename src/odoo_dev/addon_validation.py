@@ -3,6 +3,7 @@ import ast
 import csv
 import io
 from pathlib import Path, PurePosixPath
+import re
 
 from defusedxml import ElementTree as ET
 from defusedxml.common import DefusedXmlException
@@ -11,6 +12,56 @@ from .guidance import major_version
 from .inventory import MAX_FILE_BYTES
 
 CHECKED_SUFFIXES = {".py", ".xml", ".csv"}
+
+_BASE_MODEL_FIELDS = {
+    "id", "create_date", "create_uid", "write_date", "write_uid",
+    "display_name", "name", "active",
+}
+_MIXIN_FIELDS = {
+    "mail.thread": {
+        "message_ids", "message_follower_ids", "message_partner_ids",
+        "message_main_attachment_id", "website_message_ids", "message_has_error",
+        "message_needaction", "message_is_follower", "message_attachment_count",
+        "has_message", "rating_ids",
+    },
+    "mail.activity.mixin": {
+        "activity_ids", "activity_state", "activity_summary", "activity_type_id",
+        "activity_user_id", "activity_date_deadline", "my_activity_date_deadline",
+        "activity_exception_decoration", "activity_exception_icon",
+    },
+    "image.mixin": {"image_1920", "image_1024", "image_512", "image_256", "image_128"},
+    "avatar.mixin": {"image_1920", "image_1024", "image_512", "image_256", "image_128",
+                     "avatar_1920", "avatar_1024", "avatar_512", "avatar_256", "avatar_128"},
+    "portal.mixin": {"access_url", "access_token", "access_warning"},
+    "utm.mixin": {"campaign_id", "medium_id", "source_id"},
+}
+
+
+def _top_level_view_fields(arch) -> list[str]:
+    """Collect field names referenced directly on the view's own model (skipping nested o2m subviews)."""
+    names: list[str] = []
+
+    def walk(elem) -> None:
+        if elem.tag == "field":
+            fname = (elem.get("name") or "").strip()
+            if fname and "." not in fname:
+                names.append(fname)
+            # Do not descend into nested <list>/<form>/<kanban> subviews of relational fields.
+            return
+        for child in elem:
+            walk(child)
+
+    for child in arch:
+        walk(child)
+    return names
+
+
+def _find_xml_field_line(source: str, field_name: str) -> int | None:
+    pattern = re.compile(rf"""<field\b[^>]*\bname\s*=\s*["']{re.escape(field_name)}["']""")
+    for lineno, line in enumerate(source.splitlines(), 1):
+        if pattern.search(line):
+            return lineno
+    return None
 
 
 def validate_addon(root: Path, version: str) -> dict:
@@ -82,7 +133,11 @@ def validate_addon(root: Path, version: str) -> dict:
     from .ux import view_warnings
     declared_fields = {}
     required_readonly = set()
+    local_defined_models = set()
+    local_model_parents = {}
+    local_model_delegates = set()
     xml_docs = {}
+    xml_sources = {}
     models = set()
     acl_models = set()
     checked = set()
@@ -117,9 +172,20 @@ def validate_addon(root: Path, version: str) -> dict:
                     if node.func.attr == "sudo" and not node.args and not node.keywords:
                         report(relative, "security.sudo", "Verify access, record scope and company before elevation.", node.lineno, "warning")
                 if isinstance(node, ast.ClassDef):
-                    owner, _, _ = model_info(node)
+                    owner, parents, delegates = model_info(node)
                     # Transient wizards often open a record already created by the action.
                     persistent = any(ast.unparse(base) == "models.Model" for base in node.bases)
+                    has_explicit_name = any(
+                        isinstance(s, ast.Assign)
+                        and any(isinstance(t, ast.Name) and t.id == "_name" for t in s.targets)
+                        for s in node.body
+                    )
+                    if owner and "tests" not in relative.parts:
+                        if has_explicit_name:
+                            local_defined_models.add(owner)
+                        local_model_parents.setdefault(owner, set()).update(parents)
+                        if delegates:
+                            local_model_delegates.add(owner)
                     for stmt in node.body:
                         if (owner and isinstance(stmt, ast.Assign) and isinstance(stmt.targets[0], ast.Name)
                                 and "tests" not in relative.parts and field_type(stmt.value)):
@@ -142,6 +208,7 @@ def validate_addon(root: Path, version: str) -> dict:
         elif path.suffix == ".xml":
             try:
                 xml_docs[path] = ET.fromstring(source, forbid_dtd=True)
+                xml_sources[path] = source
             except DefusedXmlException:
                 report(relative, "xml.unsafe", "DTDs and entity declarations are forbidden in addon XML.")
                 continue
@@ -192,6 +259,18 @@ def validate_addon(root: Path, version: str) -> dict:
     for model in sorted(models - acl_models):
         report("__manifest__.py", "acl.review", f"Confirm intended access for {model}; no matching loaded ACL CSV entry detected.", severity="warning")
 
+    pure_local_allowed = {}
+    for model_name in local_defined_models:
+        if model_name in local_model_delegates:
+            continue
+        parents = local_model_parents.get(model_name, set()) - {model_name}
+        if all(p in _MIXIN_FIELDS for p in parents):
+            allowed_names = set(_BASE_MODEL_FIELDS)
+            for p in parents:
+                allowed_names.update(_MIXIN_FIELDS[p])
+            allowed_names.update(fname for (m, fname) in declared_fields if m == model_name)
+            pure_local_allowed[model_name] = allowed_names
+
     # Compare menu references only to definitions in the same manifest sequence.
     local_ids = {n.get("id").removeprefix(root.name + ".") for path in loaded if path in xml_docs
                  for n in xml_docs[path].iter() if n.get("id")}
@@ -202,9 +281,24 @@ def validate_addon(root: Path, version: str) -> dict:
         for node in xml_docs[path].iter():
             if node.tag == "record" and node.get("model") == "ir.ui.view":
                 owner = (node.findtext("field[@name='model']") or "").strip()
+                has_inherit = node.find("field[@name='inherit_id']") is not None
                 for arch in node.findall("field[@name='arch']"):
                     for rule, message in view_warnings(arch, owner, declared_fields, major, required_readonly):
                         report(path.relative_to(root), rule, message, severity="warning")
+                    if owner in pure_local_allowed and not has_inherit:
+                        allowed_names = pure_local_allowed[owner]
+                        reported_unknown = set()
+                        for fname in _top_level_view_fields(arch):
+                            if fname not in allowed_names and fname not in reported_unknown:
+                                reported_unknown.add(fname)
+                                lineno = _find_xml_field_line(xml_sources.get(path, ""), fname)
+                                report(
+                                    path.relative_to(root),
+                                    "xml.unknown_field",
+                                    f"El campo '{fname}' no está declarado en el modelo local '{owner}'.",
+                                    lineno,
+                                    "error",
+                                )
             if node.tag == "menuitem":
                 for attr in ("parent", "action"):
                     ref = (node.get(attr) or "").removeprefix(root.name + ".")

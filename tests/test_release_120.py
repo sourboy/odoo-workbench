@@ -112,6 +112,7 @@ class Release120Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             project_profile.load_profile(project)
 
+    @patch.dict(os.environ, ODOO_WORKBENCH_ROLE="maintainer")
     def test_install_detected_and_update_workflow(self):
         # Create fake client folder in isolated HOME.
         (self.root / ".kiro").mkdir()

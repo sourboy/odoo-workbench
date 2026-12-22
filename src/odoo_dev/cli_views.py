@@ -12,8 +12,15 @@ from .ux import ux_summary
 def _doctor(ui, data):
     ui.banner("Instalación")
     ui.badge("CATÁLOGO VERIFICADO" if data["ok"] else "REVISAR CATÁLOGO", "good" if data["ok"] else "bad")
+    ui.pair("Producto", f"{data.get('product', 'Odoo Workbench')} {data.get('version', '')}".strip())
     ui.pair("Contenido", f"{data['skills']} guías · {data['reviewed_documents']} documentos revisados")
     ui.pair("Motor", f"Python {data['python']} · {data['operations']} operaciones")
+    if data.get("surfaces"):
+        ui.heading("Superficies integradas")
+        labels = {"cli": "Terminal CLI", "panel": "Panel Owl 3", "skills": "Guías / Skills", "mcp": "Servidor MCP"}
+        for key, label in labels.items():
+            ready = data["surfaces"].get(key)
+            ui.pair(label, "Disponible" if ready else "Opcional sin instalar ([mcp])")
     ui.heading("Componentes opcionales")
     for name, present in data["adapters_installed"].items():
         ui.pair(name.upper(), "Paquete disponible" if present else "Paquete sin instalar")
@@ -121,12 +128,23 @@ def _graph(ui, data):
     ui.line(data["scope"])
 
 
-def _review(ui, data):
-    ui.banner("Revisión estática")
+_REVIEW_TITLES = {
+    "review": "Revisión estática",
+    "style": "Estilo OCA",
+    "security": "Revisión de seguridad",
+    "validate-addon": "Validación de módulo",
+}
+
+
+def _review(ui, data, *, title="Revisión estática"):
+    ui.banner(title)
     ui.badge("REVISAR" if not data["ok"] else "ANÁLISIS COMPLETADO", "bad" if not data["ok"] else "info")
     issues = data["findings"]
     errors = sum(i["severity"] == "error" for i in issues)
-    ui.line(f"{errors} errores · {len(issues) - errors} avisos · Pruebas sin ejecutar")
+    scanned = data.get("files")
+    files_part = f"{scanned} archivos · " if isinstance(scanned, int) else ""
+    ui.line(f"{files_part}{errors} errores · {len(issues) - errors} avisos · Pruebas sin ejecutar")
+    ui.line("Solo archivos actuales. Para comparar cambios usa analyze con --before. Entrega pendiente.")
     if not data["ok"]:
         ui.heading("Requiere corrección o revisión")
     for row in sorted(issues, key=lambda i: i["severity"] != "error")[:12]:
@@ -138,6 +156,51 @@ def _review(ui, data):
         ui.heading("Validación pendiente")
         for check in data["checks"]:
             ui.line("· " + check)
+
+
+def _scaffold(ui, data):
+    from pathlib import Path
+    ui.banner("Nuevo módulo")
+    is_preview = bool(data.get("dry_run"))
+    ui.badge("VISTA PREVIA" if is_preview else "MÓDULO CREADO", "info" if is_preview else "good")
+    raw_path = data.get("path", "")
+    display_path = raw_path
+    try:
+        rel_p = Path(raw_path).resolve().relative_to(Path.cwd().resolve())
+        display_path = str(rel_p)
+    except (OSError, ValueError):
+        pass
+    ui.pair("Carpeta", display_path)
+    if data.get("series"):
+        ui.pair("Odoo", data["series"])
+    files = data.get("files", [])
+    ui.pair("Archivos", f"{len(files)} archivos " + ("planificados" if is_preview else "creados"))
+    for rel in files:
+        ui.line("· " + rel, indent=4)
+    if not is_preview and display_path:
+        ver = f" -v {data['series'].split('.')[0]}" if data.get("series") else ""
+        ui.heading("Siguientes pasos")
+        ui.line(f"odoo-dev review {display_path}{ver}", color="1;36")
+        ui.line(f"odoo-dev style {display_path}{ver}", color="1;36")
+
+
+def _workspace(ui, data):
+    if not isinstance(data, dict) or "example" not in data:
+        ui.banner("Espacio de trabajo")
+        ui.line(str(data))
+        return
+    ui.banner("Espacio de trabajo")
+    series_list = data.get("series") or ()
+    ui.pair("Versiones", ", ".join(series_list) if isinstance(series_list, (list, tuple)) else str(series_list))
+    sources = data.get("sources") or {}
+    ui.pair("Fuentes locales", ", ".join(sorted(sources)) if sources else "Sin registrar (puedes usar --docker)")
+    if data.get("hub"):
+        ui.pair("Hub activo", data["hub"])
+    ui.heading("Crear tu primer proyecto")
+    ui.pair("En esta carpeta", data["example"], 21)
+    ui.pair("Con nombre", data["example_named"], 21)
+    ui.pair("Multi-proyecto", data["example_hub"], 21)
+    ui.pair("Guía paso a paso", data["guide"], 21)
 
 
 def _inspect(ui, data):
@@ -226,6 +289,8 @@ def _lab(ui, data):
                 f"{step['tests'] or 0} pruebas · " + ("Correcto" if step["ok"] else "Revisar"))
         for name in step["failed_tests"]:
             ui.line(name)
+        for line in step.get("error_summary", [])[:3]:
+            ui.line("· " + line, indent=4)
 
 
 def _summary(title, body, data):
@@ -456,17 +521,52 @@ def _stack(ui, data):
         for f in data["findings"]:
             ui.pair(f["rule"], f"[{f['severity']}] {f['file']} · {f['message']}")
         return
-    status_label = {"created": "CREADO", "locked": "COMMITS FIJADOS",
-                    "would_create": "VISTA PREVIA", "would_lock": "VISTA PREVIA"}.get(data.get("status", ""), "OK")
-    ui.badge(status_label, "good" if data.get("status") in ("created", "locked") else "info")
+    status_label = {
+        "created": "CREADO",
+        "locked": "COMMITS FIJADOS",
+        "exported": "PAQUETE EXPORTADO",
+        "would_create": "VISTA PREVIA",
+        "would_lock": "VISTA PREVIA",
+        "would_export": "VISTA PREVIA",
+    }.get(data.get("status", ""), "OK")
+    ui.badge(status_label, "good" if data.get("status") in ("created", "locked", "exported") else "info")
     ui.pair("Odoo", data.get("series", ""))
     if data.get("base_image"):
         ui.pair("Imagen base", data["base_image"])
-    if data.get("path"):
+    if data.get("archive"):
+        if data.get("profile"):
+            db_mode = "PostgreSQL en Compose" if data.get("include_db") else "PostgreSQL separado (TLS)"
+            ui.pair("Perfil", f"{data['profile']} · {db_mode}")
+        if data.get("sizing"):
+            o = data["sizing"]["odoo"]
+            p = data["sizing"]["postgresql"]
+            ui.pair(
+                "Dimensionamiento",
+                f"workers={o['workers']} · cron={o['max_cron_threads']} · db_maxconn={o['db_maxconn']} · "
+                f"PG shared_buffers={p['shared_buffers']} / max_conn={p['max_connections']}",
+            )
+        if data.get("security_gate"):
+            sg = data["security_gate"]
+            gate_txt = "Omitida" if sg.get("skipped") else f"OK ({sg.get('addons_checked', 0)} módulos, {sg.get('warnings', 0)} avisos)"
+            ui.pair("Puerta seguridad", gate_txt)
+        ui.pair("Comprimido", data["archive"])
+        ui.pair("Plantilla .env", data.get("env_file", ""))
+        extras = [lbl for flag, lbl in ((data.get("with_ci"), "CI/CD"), (data.get("with_k8s"), "Kubernetes")) if flag]
+        extra_str = f" · Extras: {', '.join(extras)}" if extras else ""
+        ui.pair("Contenido", f"{data.get('addon_count', 0)} módulo(s) · {data.get('files_packaged', 0)} archivo(s){extra_str}")
+        ui.pair("Imagen", "Multi-stage (runtime sin compiladores ni caché pip)")
+        ui.pair("Configuración", "Python en runtime (tmpfs + /run/secrets, .env redeployable sin sed)")
+        if data.get("config_saved"):
+            ui.pair("Preferencias", "Guardadas en .odoo-dev-deploy.json (sin secretos)")
+        if data.get("archive_sha256"):
+            ui.pair("SHA-256", data["archive_sha256"][:16] + "…")
+    elif data.get("path"):
         ui.pair("Archivo", data["path"])
     for repo in data.get("repositories", []):
         sha = (repo.get("commit") or "sin git")[:12]
         ui.pair(f"{repo['kind']}/{repo['name']}", f"{repo['path']} · {sha}")
+    for warn in data.get("warnings", []):
+        ui.line("Aviso · " + warn, color="1;33")
     if data.get("dockerfile"):
         ui.heading("Dockerfile")
         for line in data["dockerfile"].splitlines():
@@ -511,7 +611,7 @@ def _maintain(ui, data):
 
 VIEWS = {"install": _install, "update": _install, "init": _init, "test": _lab, "gate": _gate, "reuse": _reuse,
          "doctor": _doctor, "design": _design, "plan": _plan, "debug": _debug, "ask": _ask, "probe": _probe,
-         "stack": _stack, "maintain": _maintain,
+         "stack": _stack, "maintain": _maintain, "scaffold": _scaffold, "workspace": _workspace,
          "sources": _sources, "security": _review, "style": _review, "review": _review, "validate-addon": _review,
          "graph": _graph, "inspect": _inspect, "search": _search, "tools": _tools}
 
@@ -527,6 +627,10 @@ def present(action, result, *, stream=None):
             ui.line("Entrega bloqueada.")
         ui.heading("Consultar opciones y ejemplos")
         ui.line(f"odoo-dev help {action}", color="1;36")
+    elif action in _REVIEW_TITLES:
+        _review(ui, result, title=_REVIEW_TITLES[action])
+    elif action == "workspace" and isinstance(result, str):
+        return result if result.endswith("\n") else result + "\n"
     else:
         VIEWS[action](ui, result)
     return str(ui)

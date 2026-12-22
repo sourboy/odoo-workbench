@@ -13,7 +13,6 @@ build, whose template compiler needs ``new Function`` and therefore 'unsafe-eval
 """
 from __future__ import annotations
 
-import ast
 import base64
 from functools import lru_cache
 import hashlib
@@ -26,18 +25,15 @@ import webbrowser
 
 from . import hub, workspace
 from .inventory import inspect_project, read_source
+from .test_discovery import inspect_tests
 from .maintain import maintain_i18n
-from .odoo_graph import build_graph
-from .project import review_project
+from .operations import engine
 from .project_profile import load_profile
-from .risk import assess_risk
-from .security_review import security_review
 from .sources import series
-from .style import style_review
 
 ASSETS_DIR = Path(__file__).with_name("panel_files")
 ALLOWED_HOSTS = {"127.0.0.1", "localhost", "::1"}
-RISK_LABELS = {"low": "Bajo", "medium": "Medio", "high": "Alto", "critical": "Crítico"}
+RISK_LABELS = {"unknown": "Sin evaluar", "low": "Bajo", "medium": "Medio", "high": "Alto", "critical": "Crítico"}
 
 
 def _display_path(path: Path, base: Path | None = None) -> str:
@@ -73,33 +69,6 @@ def csp_policy() -> str:
         f"script-src {_script_hash(owl_js)} {_script_hash(app_js)}; "
         "img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
     )
-
-
-def _count_test_metrics(addon_dir: Path) -> dict:
-    tests_dir = addon_dir / "tests"
-    if not tests_dir.is_dir() or tests_dir.is_symlink():
-        return {"test_files": 0, "test_classes": 0, "test_methods": 0}
-    files = 0
-    classes = 0
-    methods = 0
-    for py in sorted(tests_dir.glob("test_*.py")):
-        if py.is_symlink() or not py.is_file():
-            continue
-        files += 1
-        try:
-            tree = ast.parse(read_source(py))
-        except (OSError, SyntaxError, ValueError):
-            continue
-        for node in tree.body:
-            if isinstance(node, ast.ClassDef):
-                methods_in_cls = sum(
-                    1 for item in node.body
-                    if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and item.name.startswith("test_")
-                )
-                if methods_in_cls or any("Case" in ast.unparse(b) for b in node.bases if hasattr(ast, "unparse")):
-                    classes += 1
-                methods += methods_in_cls
-    return {"test_files": files, "test_classes": classes, "test_methods": methods}
 
 
 def _resolve_target_context(target: str | Path, odoo_version: str = "") -> dict:
@@ -349,7 +318,8 @@ def collect_panel_data(target: str | Path = ".", odoo_version: str = "", *, live
     ver = ctx["series"]
     addons_dir: Path = ctx["addons_dir"]
 
-    scan = inspect_project(addons_dir, _review=True) if addons_dir.is_dir() else {"addon_count": 0, "addons": []}
+    checks = engine.read("overview", addons_dir, ver) if addons_dir.is_dir() else {}
+    scan = checks.get("inventory", {"addon_count": 0, "addons": []})
     has_addons = bool(scan.get("addon_count"))
 
     # 1. Environment & DevOps
@@ -363,9 +333,7 @@ def collect_panel_data(target: str | Path = ".", odoo_version: str = "", *, live
     with_tests = total_test_methods = 0
 
     if has_addons:
-        sec = security_review(addons_dir, ver)
-        proj = review_project(addons_dir, ver)
-        sty = style_review(addons_dir, ver)
+        sec, proj, sty = checks["security"], checks["review"], checks["style"]
         sec_rules = {f["rule"] for f in sec["findings"]}
 
         idx_counter = 0
@@ -410,8 +378,8 @@ def collect_panel_data(target: str | Path = ".", odoo_version: str = "", *, live
         i18n_by_addon = {r["addon"]: r for r in i18n_data["reports"]}
         for addon_meta in scan["addons"]:
             folder = addons_dir / addon_meta["path"]
-            t_metrics = _count_test_metrics(folder)
-            if t_metrics["test_methods"] > 0:
+            t_metrics = inspect_tests(folder)
+            if t_metrics["discovery"] == "imported":
                 with_tests += 1
             total_test_methods += t_metrics["test_methods"]
             rep = i18n_by_addon.get(addon_meta["name"], {"po_files": []})
@@ -431,14 +399,19 @@ def collect_panel_data(target: str | Path = ".", odoo_version: str = "", *, live
                 "i18n_label": i18n_label,
             })
 
-        graph = build_graph(addons_dir, ver)
-        risk_rep = assess_risk(addons_dir, ver)
-        risk_level = risk_rep["level"]
-        risk_factors = [f"{f['file']}:{f['line'] or '?'} · {f['message']}" for f in risk_rep["findings"][:10]]
+        try:
+            graph = engine.read("graph", addons_dir, ver, raw=True)
+            risk_rep = engine.read("risk", addons_dir, ver)
+            risk_level = risk_rep["level"]
+            risk_factors = [f"{f['file']}:{f['line'] or '?'} · {f['message']}" for f in risk_rep["findings"][:10]]
+        except (ValueError, SyntaxError, OSError, RecursionError):
+            graph = {"nodes": [], "links": []}
+            risk_level = "unknown"
+            risk_factors = ["Análisis incompleto. Revisa sintaxis, inventario y permisos antes de comparar."]
     else:
         graph = {"nodes": [], "links": []}
-        risk_level = "low"
-        risk_factors = []
+        risk_level = "unknown"
+        risk_factors = ["Sin módulos para evaluar."]
 
     checklist = [
         {
@@ -449,8 +422,8 @@ def collect_panel_data(target: str | Path = ".", odoo_version: str = "", *, live
         },
         {
             "id": "tests_present",
-            "title": "Todos los módulos propios cuentan con tests automatizados",
-            "detail": f"{with_tests} de {len(modules_table)} módulos tienen métodos test_*.",
+            "title": "Importación estática de pruebas en todos los módulos",
+            "detail": f"{with_tests} de {len(modules_table)} módulos con importación detectada. Ejecución pendiente.",
             "ok": has_addons and with_tests == len(modules_table),
         },
         {
@@ -477,6 +450,7 @@ def collect_panel_data(target: str | Path = ".", odoo_version: str = "", *, live
         "environment": env_section,
         "devops": devops_section,
         "graph": {
+            "complete": risk_level != "unknown",
             "node_count": len(graph["nodes"]),
             "edge_count": len(graph["links"]),
             "nodes": graph["nodes"][:400],
@@ -521,7 +495,7 @@ def render_panel_html(snapshot: dict) -> str:
 <meta name="classification" content="odoo-dev-private-map">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{csp_policy()}">
-<title>Odoo Dev · Centro Visual Owl 3 ({snapshot['series']})</title>
+<title>Odoo Workbench · Centro Visual Owl 3 ({snapshot['series']})</title>
 <style>{css}</style>
 </head>
 <body>
@@ -679,23 +653,6 @@ def make_panel_server(target: str | Path = ".", odoo_version: str = "", host: st
     return server
 
 
-def configure(parser) -> None:
-    parser.add_argument("path", nargs="?", default=".",
-                        help="Carpeta del proyecto, mono-ambiente, Hub o addons (por defecto '.').")
-    parser.add_argument("-v", "--odoo-version", default="",
-                        help="Serie de Odoo (ej. 18 o 19; se detecta sola en un workspace o Hub).")
-    parser.add_argument("--export", default="",
-                        help="Guardar el panel Owl 3 autocontenido en un archivo .html offline (0600).")
-    parser.add_argument("--serve", action="store_true",
-                        help="Levantar el servidor local de solo lectura en http://127.0.0.1:PUERTO.")
-    parser.add_argument("--host", default="127.0.0.1",
-                        help="Interfaz loopback local (solo 127.0.0.1, localhost o ::1).")
-    parser.add_argument("--port", type=int, default=8765,
-                        help="Puerto HTTP local en loopback (por defecto 8765).")
-    parser.add_argument("--open", action="store_true",
-                        help="Abrir el navegador local automáticamente al iniciar --serve.")
-
-
 def panel_summary(result: dict) -> str:
     if result.get("mode") == "export":
         prefix = "Vista previa de exportación (sin escribir)" if result.get("dry_run") else "Panel Owl 3 exportado"
@@ -707,10 +664,11 @@ def panel_summary(result: dict) -> str:
     sec = result["security_and_style"]
     tst = result["tests_and_i18n"]
     return "\n".join([
-        f"Centro Visual Owl 3 (solo lectura) · Odoo {result['series']} · {env['kind_label']}",
+        f"Odoo Workbench · Centro Visual Owl 3 (solo lectura) · Odoo {result['series']} · {env['kind_label']}",
         f"Raíz · {env['root_label']} ({env['mode_label']})",
         f"Seguridad y estilo · {sec['security_errors']} errores, {sec['security_warnings']} avisos, {sec['style_total']} observaciones OCA",
         f"Tests detectados · {tst['with_tests']}/{tst['addon_count']} módulos ({tst['total_test_methods']} métodos test_*) · ejecución: {result['runtime_validation']}",
+        "Entrega pendiente. Sin comparación anterior. Usa analyze con --before para revisar cambios.",
         "Para abrir en navegador usa: odoo-dev panel --serve (o exporta offline con --export panel.html).",
     ])
 
@@ -725,7 +683,7 @@ def execute(args) -> dict | str:
         url = panel_url(args.host.strip(), server.server_address[1])
         print(f"Centro Visual Owl 3 (SOLO LECTURA) escuchando en {url} · Pulsa Ctrl+C para detener.", flush=True)
         if args.open:
-            webbrowser.open(url)
+            webbrowser.open(url + "/#resumen" if getattr(args, "executive", False) else url)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

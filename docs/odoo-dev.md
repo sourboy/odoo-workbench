@@ -1,24 +1,27 @@
-# Odoo Dev para equipos y asistentes
+# Odoo Workbench (Odoo Dev) para equipos y asistentes
 
 ## Un solo motor
 
 ```text
-Python / odoo-dev / adaptador MCP → odoo_dev.api → guías y reglas por serie
-                                    odoo_dev.project → inspección y revisión
-                                    odoo_dev.impact → impacto entre addons
-CLI local → scaffold / lab opcional → recursos temporales en Docker
+Terminal (odoo-workbench / odoo-dev, Typer + Rich) ─┐
+Panel visual Owl 3 (solo lectura)                   ├──▶ odoo_dev.* (motor Python puro)
+Servidor MCP opcional (odoo-skills-mcp)             │    ├── api (31 operaciones + 52 skills)
+                                                    │    ├── project / style / security / impact
+CLI local → new (scaffold) / lab Docker opcional ───┘    └── workspace / hub / stack / maintain
 ```
 
-El nombre de distribución sigue siendo `odoo-skills-mcp` para conservar los
-entornos existentes. El paquete Python `odoo_dev` contiene el motor, la CLI,
-el catálogo empaquetado y una skill breve de entrada. La instalación mínima
-solo requiere Python 3.10+ y defusedxml. `odoo_skills_mcp` conserva el servidor,
-el asistente de configuración y las importaciones anteriores. Las 31 operaciones
-de lectura se registran desde el mismo
+El paquete distribuible es `odoo-dev-toolkit` y publica los comandos
+`odoo-workbench`, `odoo-dev`, `odoo-dev-toolkit` y `odoo-skills-mcp` por
+compatibilidad. El paquete Python `odoo_dev` contiene el motor desacoplado de
+la CLI, el subpaquete `odoo_dev.cli` (única capa que importa Typer y Rich),
+el panel Owl 3, el catálogo empaquetado y la skill breve de entrada. La instalación
+base requiere Python 3.10+, `defusedxml`, `rich`, `toon-format` y `typer`.
+`odoo_skills_mcp` conserva el servidor, el asistente de configuración y las
+importaciones anteriores. Las 31 operaciones de lectura se registran desde el mismo
 diccionario de funciones. El servidor conserva el prompt `new_module_workflow`.
 Crear archivos y arrancar contenedores son operaciones exclusivas de uso local.
-El [asistente de instalación y la política de entrega](installation-and-delivery.md)
-incluyen las rutas por serie, selección del flujo y controles de evidencia.
+Consulta la [guía de distribución para equipos](team-distribution.md) y el
+[asistente de instalación y la política de entrega](installation-and-delivery.md).
 
 | Instalación desde el repositorio | Resultado |
 | --- | --- |

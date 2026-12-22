@@ -12,12 +12,12 @@ def create_server():
     except ModuleNotFoundError as exc:
         if exc.name != "mcp":
             raise
-        raise SystemExit("MCP adapter missing. Use odoo-dev or install the optional [mcp] extra from the same Odoo Dev distribution.") from exc
+        raise SystemExit("MCP adapter missing. Use odoo-workbench (odoo-dev) or install the optional [mcp] extra from the same Odoo Workbench distribution.") from exc
 
     mcp = FastMCP(
         "odoo-skills",
         instructions=(
-            "Odoo development knowledge base. Start with get_development_blueprint(task, "
+            "Odoo Workbench knowledge base (Odoo 15–20). Start with get_development_blueprint(task, "
             "odoo_version) for native extensions, reports and high-volume workloads. "
             "Offer get_workflow choices and respect preferences. Use list_odoo_sources and verify_odoo_api "
             "before relying on native APIs. For migrations verify both trees. Ask for missing source paths. "

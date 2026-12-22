@@ -118,12 +118,17 @@ def _discover_repositories(root: Path, series: str) -> tuple[list[dict], list[st
     repos: list[dict] = []
     warnings: list[str] = []
     seen_addons: dict[str, str] = {}
+    seen_dirs: set[Path] = set()
 
     def register(name: str, kind: str, folder: Path) -> None:
         if folder.is_symlink():
             raise ValueError(f"Enlace simbólico no permitido en {folder}.")
         if not folder.is_dir():
             return
+        resolved = folder.resolve()
+        if resolved in seen_dirs:
+            return
+        seen_dirs.add(resolved)
         addons, warn = _scan_addons_in_repo(folder, series)
         warnings.extend(warn)
         if not addons and kind != "custom":
@@ -144,20 +149,68 @@ def _discover_repositories(root: Path, series: str) -> tuple[list[dict], list[st
             entry["branch"] = git_meta["branch"]
         repos.append(entry)
 
+    def child_map(parent: Path) -> dict[str, Path]:
+        if not parent.is_dir() or parent.is_symlink():
+            return {}
+        return {entry.name.lower(): entry for entry in sorted(parent.iterdir()) if not entry.name.startswith(".")}
+
+    def register_tree(container: Path | None, kind: str, fallback_name: str = "") -> None:
+        """Register either direct addons in container or nested addon repositories inside it."""
+        if container is None or not container.is_dir() or container.is_symlink():
+            return
+        if container.resolve() in seen_dirs:
+            return
+        direct_addons, _ = _scan_addons_in_repo(container, series)
+        if direct_addons:
+            name = fallback_name or container.name.lower()
+            if not REPO_NAME_RE.fullmatch(name):
+                name = kind
+            register(name, kind, container)
+            return
+        for child in sorted(container.iterdir()):
+            if child.name.startswith(".") or not child.is_dir():
+                continue
+            if child.is_symlink():
+                raise ValueError(f"Enlace simbólico no permitido en {child}.")
+            if not REPO_NAME_RE.fullmatch(child.name):
+                raise ValueError(f"Nombre de repositorio inválido: {child.name!r}.")
+            register(child.name, kind, child)
+
     addons_root = root / "addons"
     if addons_root.is_dir() and not addons_root.is_symlink():
-        register("enterprise", "enterprise", addons_root / "enterprise")
-        register("custom", "custom", addons_root / "custom")
-        for kind in ("oca", "third-party"):
-            parent = addons_root / kind
-            if parent.is_dir() and not parent.is_symlink():
-                for child in sorted(parent.iterdir()):
-                    if child.name.startswith(".") or not child.is_dir():
-                        continue
-                    if not REPO_NAME_RE.fullmatch(child.name):
-                        raise ValueError(f"Nombre de repositorio inválido: {child.name!r}.")
-                    register(child.name, kind, child)
-    else:
+        kids = child_map(addons_root)
+        if "enterprise" in kids:
+            register("enterprise", "enterprise", kids["enterprise"])
+        if "custom" in kids:
+            register("custom", "custom", kids["custom"])
+        if "shared" in kids:
+            shared_dir = kids["shared"]
+            if shared_dir.is_dir() and not shared_dir.is_symlink():
+                shared_addons, _ = _scan_addons_in_repo(shared_dir, series)
+                if shared_addons:
+                    register("shared", "custom", shared_dir)
+        register_tree(kids.get("oca"), "oca", "oca")
+        register_tree(kids.get("third-party"), "third-party")
+        register_tree(kids.get("odoo-apps"), "third-party", "odoo-apps")
+        # Direct addons directly inside addons/ (e.g., addons/my_module/__manifest__.py)
+        direct_in_addons, _ = _scan_addons_in_repo(addons_root, series)
+        if direct_in_addons:
+            register("addons", "custom", addons_root)
+
+    mnt_root = root / "mnt"
+    if not repos and mnt_root.is_dir() and not mnt_root.is_symlink():
+        mnt_kids = child_map(mnt_root)
+        for folder_key, kind, repo_label in (
+            ("enterprise", "enterprise", "enterprise"),
+            ("addons", "custom", "addons"),
+            ("addons-customize", "custom", "addons-customize"),
+            ("custom", "custom", "custom"),
+            ("oca", "oca", "oca"),
+            ("third-party", "third-party", "third-party"),
+        ):
+            register_tree(mnt_kids.get(folder_key), kind, repo_label)
+
+    if not repos:
         # Plain addon repository or folder containing addon directories directly.
         addons, warn = _scan_addons_in_repo(root, series)
         warnings.extend(warn)
@@ -417,31 +470,6 @@ def stack_dockerfile(project: Path, *, base_image: str = "", output: Path | None
     return {"ok": True, "status": "created", "path": str(dest), "series": spec["series"],
             "base_image": image, "digest_pinned": bool(DIGEST_RE.search(image)),
             "runtime_validation": "not-run"}
-
-
-def configure(parser) -> None:
-    subs = parser.add_subparsers(dest="stack_action")
-
-    init = subs.add_parser("init", help="Crear odoo-stack.json con los repositorios del proyecto.")
-    init.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    init.add_argument("-v", "--odoo-version", required=True)
-    init.add_argument("--base-image", default="", help="Imagen Docker base (ej. odoo:19.0 o con @sha256:...).")
-    init.add_argument("--force", action="store_true", help="Regenerar odoo-stack.json si ya existe.")
-
-    lock = subs.add_parser("lock", help="Fijar commits SHA y huellas de manifiestos en odoo-stack.lock.json.")
-    lock.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    lock.add_argument("--allow-dirty", action="store_true", help="Permitir fijar aunque haya cambios sin commit.")
-
-    chk = subs.add_parser("check", help="Verificar deriva de commits, ramas y manifiestos frente al lockfile.")
-    chk.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    chk.add_argument("--strict", action="store_true", help="Fallar también ante avisos (ej. imagen sin digest).")
-
-    df = subs.add_parser("dockerfile", help="Generar un Dockerfile reproducible y endurecido (USER odoo, sin secretos).")
-    df.add_argument("path", type=Path, nargs="?", default=Path.cwd())
-    df.add_argument("--base-image", default="", help="Imagen base opcional con @sha256:...")
-    df.add_argument("--output", type=Path, default=None, help="Archivo de destino dentro del proyecto.")
-    df.add_argument("--force", action="store_true", help="Sobrescribir Dockerfile existente.")
-    df.add_argument("--strict", action="store_true", help="Exigir imagen base con digest @sha256:...")
 
 
 def execute(args) -> dict:
