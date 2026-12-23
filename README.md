@@ -21,11 +21,11 @@ Un único motor Python puro alimenta cuatro superficies sincronizadas:
 
 | Documento | Qué encontrarás |
 |---|---|
-| **[Casos de uso (`docs/casos-de-uso.md`)](docs/casos-de-uso.md)** | Mapa unificado de los 6 flujos en TUI, CLI, Panel y MCP, perfiles y roles |
-| **[Manual de uso (`docs/manual-de-uso.md`)](docs/manual-de-uso.md)** | Recorrido completo paso a paso (disponible offline con `odoo-workbench docs`) |
-| **[Arquitectura (`docs/arquitectura.md`)](docs/arquitectura.md)** | Núcleo puro `core/`, contratos `Result`/`Exit`/`Effect`, motor y exportador Multi-stage |
-| **[Distribución para equipos (`docs/team-distribution.md`)](docs/team-distribution.md)** | Empaquetado wheel/sdist, instalación con `uv tool`/`pipx` y verificación |
-| **[Motor e instalación técnica (`docs/odoo-dev.md`)](docs/odoo-dev.md)** | Uso desde Python, laboratorio Docker y enlace de agentes |
+| **[Casos de uso (`docs/casos-de-uso.md`)](https://github.com/sourboy/odoo-workbench/blob/main/docs/casos-de-uso.md)** | Mapa unificado de los 6 flujos en TUI, CLI, Panel y MCP, perfiles y roles |
+| **[Manual de uso (`docs/manual-de-uso.md`)](https://github.com/sourboy/odoo-workbench/blob/main/docs/manual-de-uso.md)** | Recorrido completo paso a paso (disponible offline con `odoo-workbench docs`) |
+| **[Arquitectura (`docs/arquitectura.md`)](https://github.com/sourboy/odoo-workbench/blob/main/docs/arquitectura.md)** | Núcleo puro `core/`, contratos `Result`/`Exit`/`Effect`, motor y exportador Multi-stage |
+| **[Distribución para equipos (`docs/team-distribution.md`)](https://github.com/sourboy/odoo-workbench/blob/main/docs/team-distribution.md)** | Empaquetado wheel/sdist, instalación con `uv tool`/`pipx` y verificación |
+| **[Motor e instalación técnica (`docs/odoo-dev.md`)](https://github.com/sourboy/odoo-workbench/blob/main/docs/odoo-dev.md)** | Uso desde Python, laboratorio Docker y enlace de agentes |
 
 ---
 
@@ -204,4 +204,4 @@ PYTHONPATH=tests .venv/bin/python -m unittest discover -s tests
 
 ## Licencia
 
-Dual: `AGPL-3.0-only OR LicenseRef-Commercial` (ver [LICENSE](LICENSE)).
+Dual: `AGPL-3.0-only OR LicenseRef-Commercial` (ver [LICENSE](https://github.com/sourboy/odoo-workbench/blob/main/LICENSE) y [COMMERCIAL-LICENSE.md](https://github.com/sourboy/odoo-workbench/blob/main/COMMERCIAL-LICENSE.md)).
